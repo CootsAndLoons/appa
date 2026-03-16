@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="APPA/APPA.csproj" />
+  <Project Path="OllamaAPI/OllamaAPI.csproj" />
+</Solution>
