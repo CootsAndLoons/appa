@@ -1,6 +1,6 @@
-using System.ClientModel;
-using OpenAI;
-using OpenAI.Chat;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.AI;
+using OllamaSharp;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,17 +20,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-var client = new OpenAIClient(new ApiKeyCredential("ollama"), new OpenAIClientOptions
-{
-    Endpoint = new Uri("http://localhost:11434/v1")
-});
+IChatClient client = new OllamaApiClient(new Uri("http://localhost:11434/"), "llama3.2");
 
-ChatClient chatClient = client.GetChatClient(model: "llama3.2");
-
-app.MapPost("/", (ChatRequest request) =>
+app.MapPost("/", async (ChatRequest request) =>
 {
-    var response = chatClient.CompleteChat(request.Message);
-    return Results.Ok(new { reply = response.Value.Content[0].Text });
+    var response = await client.GetResponseAsync(request.Message);
+    return Results.Ok(new { reply = response.Text });
 });
 
 app.Run();
