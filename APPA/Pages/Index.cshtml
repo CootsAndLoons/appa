@@ -5,6 +5,15 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <form action="" method="post">
+        <input asp-for="Query" placeholder="Type your question here" type="text">
+        <button> Submit </button>
+    </form>
 </div>
+
+@if (!string.IsNullOrEmpty(Model.Result)){
+    <div style="margin-top:20px; padding:10px; border:1px solid #ccc;">
+        <strong>Respuesta:</strong>
+        <p>@Model.Result</p>
+    </div>
+}
