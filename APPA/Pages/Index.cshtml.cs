@@ -8,6 +8,13 @@ namespace APPA.Pages;
 
 public class IndexModel : PageModel
 {
+    private readonly HttpClient _httpClient;
+
+    public IndexModel(IHttpClientFactory httpClientFactory)
+    {
+        _httpClient = httpClientFactory.CreateClient("api");
+    }
+
     [BindProperty]
     public string Query { get; set; }
     public string? Result { get; set; }
@@ -17,18 +24,17 @@ public class IndexModel : PageModel
     }
     public async Task<IActionResult> OnPost()
     {
-        var uri = new Uri("http://localhost:11434");
+        var response = await _httpClient.PostAsJsonAsync("/", new { Message = Query });
 
-        var client = new OllamaApiClient(uri);
-
-        client.SelectedModel = "llama3.2";
-
-        var result = await client.GenerateAsync(Query).StreamToEndAsync();
-
-        Result = result.Response;
+        if (response.IsSuccessStatusCode)
+        {
+            var result = await response.Content.ReadFromJsonAsync<ChatReply>();
+            Result = result?.Reply;
+        }
 
         return Page();
     }
 
 
 }
+record ChatReply(string Reply);
