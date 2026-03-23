@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\APPA.BLL\APPA.BLL.csproj" />
+  </ItemGroup>
+
 </Project>
