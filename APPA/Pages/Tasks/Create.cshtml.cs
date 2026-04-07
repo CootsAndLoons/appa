@@ -25,7 +25,7 @@ namespace APPA.Pages.Tasks
         }
 
         [BindProperty]
-        public Taskitem Taskitem { get; set; } = default!;
+        public TaskItem Taskitem { get; set; } = default!;
 
         // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()

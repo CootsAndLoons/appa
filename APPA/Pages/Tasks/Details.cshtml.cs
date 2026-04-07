@@ -19,7 +19,7 @@ namespace APPA.Pages.Tasks
             _context = context;
         }
 
-        public Taskitem Taskitem { get; set; } = default!;
+        public TaskItem Taskitem { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {

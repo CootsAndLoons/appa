@@ -21,7 +21,7 @@ namespace APPA.Pages.Tasks
         }
 
         [BindProperty]
-        public Taskitem Taskitem { get; set; } = default!;
+        public TaskItem Taskitem { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
