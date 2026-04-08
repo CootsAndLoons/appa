@@ -8,7 +8,7 @@ namespace APPA.Domain;
 public class ApplicationUser : IdentityUser
 {
     public string? Name { get; set; }
-    public DateTime Birthday { get; set; }
+    public DateOnly Birthday { get; set; }
     public string City { get; set; }
     public string Gender { get; set; }
     public ICollection<Events> TaskItems { get; set; } = new List<Events>();
