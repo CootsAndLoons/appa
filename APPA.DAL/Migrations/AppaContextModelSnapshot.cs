@@ -100,7 +100,7 @@ namespace APPA.DAL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("APPA.Domain.TaskItem", b =>
+            modelBuilder.Entity("APPA.Domain.Events", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -134,7 +134,7 @@ namespace APPA.DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Taskitems");
+                    b.ToTable("Taskitems", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -269,7 +269,7 @@ namespace APPA.DAL.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("APPA.Domain.TaskItem", b =>
+            modelBuilder.Entity("APPA.Domain.Events", b =>
                 {
                     b.HasOne("APPA.Domain.ApplicationUser", "User")
                         .WithMany("TaskItems")
