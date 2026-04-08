@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="APPA.BLL/APPA.BLL.csproj" Id="65a5ddc5-23ec-41a2-b1fa-029ee320bdf4" />
+  <Project Path="APPA.DAL/APPA.DAL.csproj" Id="97dbe6e4-b1e5-4b11-bf3a-dd9a76c29b69" />
+  <Project Path="APPA.Domain/APPA.Domain.csproj" Id="c9bbc236-de75-457e-99fe-526c608a338a" />
+  <Project Path="APPA/APPA.csproj" />
+  <Project Path="OllamaAPI/OllamaAPI.csproj" />
+</Solution>

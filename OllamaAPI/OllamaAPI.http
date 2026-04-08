@@ -1,0 +1,16 @@
+@OllamaAPI_HostAddress = http://localhost:5092
+
+GET {{OllamaAPI_HostAddress}}/
+Accept: application/json
+
+###
+GET {{OllamaAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+POST {{OllamaAPI_HostAddress}}/
+Content-Type: application/json
+
+{
+"message": "How many R's are in the word strawberry"
+}

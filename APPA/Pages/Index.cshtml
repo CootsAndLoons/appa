@@ -1,0 +1,20 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <form action="" method="post">
+        <input asp-for="Query" placeholder="Type your question here" type="text">
+            <button> Submit </button>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Result))
+    {
+        <div style="margin-top:20px; padding:10px; border:1px solid #ccc;">
+            <strong>Response:</strong>
+            <p>@Model.Result</p>
+        </div>
+    }
