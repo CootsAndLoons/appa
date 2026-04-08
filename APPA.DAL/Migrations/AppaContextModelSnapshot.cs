@@ -30,8 +30,8 @@ namespace APPA.DAL.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Birthday")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("Birthday")
+                        .HasColumnType("date");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -134,7 +134,7 @@ namespace APPA.DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Taskitems", (string)null);
+                    b.ToTable("Taskitems");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

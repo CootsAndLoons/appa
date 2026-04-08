@@ -14,7 +14,7 @@ namespace APPA.DAL
         {
             // Build configuration to read appsettings.json
             IConfigurationRoot configuration = new ConfigurationBuilder()
-                .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "..\\APPA"))
+                .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "..", "APPA"))
                 .AddJsonFile("appsettings.json")
                 .Build();
 
