@@ -16,7 +16,7 @@ namespace APPA
         }
 
         [BindProperty]
-        public TaskItem Taskitem { get; set; }
+        public Events Taskitem { get; set; }
 
         public void OnGet()
         {
