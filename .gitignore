@@ -4,3 +4,4 @@ obj/
 .vs/
 .env/
 appsettings.json
+.venv/
