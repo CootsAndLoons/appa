@@ -141,7 +141,7 @@ retry_policy Exponential {
   }
 }
 
-client<llm> CopilotGOAT {
+client<llm> CustomOllama {
   provider openai-generic
   options {
     base_url "http://localhost:4141/v1"

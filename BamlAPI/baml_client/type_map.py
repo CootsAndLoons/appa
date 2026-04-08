@@ -19,5 +19,10 @@ type_map = {
     "types.Message": types.Message,
     "stream_types.Message": stream_types.Message,
 
+    "types.Task": types.Task,
+    "stream_types.Task": stream_types.Task,
+
+
+    "types.Objective": types.Objective,
 
 }

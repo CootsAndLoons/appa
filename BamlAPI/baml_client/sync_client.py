@@ -108,6 +108,20 @@ class BamlSyncClient:
                 "history": history,"user_message": user_message,
             })
             return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
+    def Chat2(self, history: typing.List["types.Message"],user_message: str,
+        baml_options: BamlCallOptions = {},
+    ) -> types.Task:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            __stream__ = self.stream.Chat2(history=history,user_message=user_message,
+                baml_options=baml_options)
+            return __stream__.get_final_response()
+        else:
+            # Original non-streaming code
+            __result__ = self.__options.merge_options(baml_options).call_function_sync(function_name="Chat2", args={
+                "history": history,"user_message": user_message,
+            })
+            return typing.cast(types.Task, __result__.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -129,6 +143,18 @@ class BamlStreamClient:
           lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
+    def Chat2(self, history: typing.List["types.Message"],user_message: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlSyncStream[stream_types.Task, types.Task]:
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_sync_stream(function_name="Chat2", args={
+            "history": history,"user_message": user_message,
+        })
+        return baml_py.BamlSyncStream[stream_types.Task, types.Task](
+          __result__,
+          lambda x: typing.cast(stream_types.Task, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.Task, x.cast_to(types, types, stream_types, False, __runtime__)),
+          __ctx__,
+        )
     
 
 class BamlHttpRequestClient:
@@ -144,6 +170,13 @@ class BamlHttpRequestClient:
             "history": history,"user_message": user_message,
         }, mode="request")
         return __result__
+    def Chat2(self, history: typing.List["types.Message"],user_message: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Chat2", args={
+            "history": history,"user_message": user_message,
+        }, mode="request")
+        return __result__
     
 
 class BamlHttpStreamRequestClient:
@@ -156,6 +189,13 @@ class BamlHttpStreamRequestClient:
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Chat", args={
+            "history": history,"user_message": user_message,
+        }, mode="stream")
+        return __result__
+    def Chat2(self, history: typing.List["types.Message"],user_message: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Chat2", args={
             "history": history,"user_message": user_message,
         }, mode="stream")
         return __result__

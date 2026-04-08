@@ -37,16 +37,28 @@ def get_checks(checks: typing.Dict[CheckName, Check]) -> typing.List[Check]:
 def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
     return all(check.status == "succeeded" for check in get_checks(checks))
 # #########################################################################
-# Generated enums (0)
+# Generated enums (1)
 # #########################################################################
 
+class Objective(str, Enum):
+    Chat = "Chat"
+    CreateEvent = "CreateEvent"
+    UpdateEvent = "UpdateEvent"
+
 # #########################################################################
-# Generated classes (1)
+# Generated classes (2)
 # #########################################################################
 
 class Message(BaseModel):
     role: str
     content: str
+
+class Task(BaseModel):
+    objective: Objective = Field(description='The user\'s objective. One of: Chat, CreateEvent, UpdateEvent.')
+    who: typing.List[str]
+    what: str
+    where: str
+    when: str
 
 # #########################################################################
 # Generated type aliases (0)

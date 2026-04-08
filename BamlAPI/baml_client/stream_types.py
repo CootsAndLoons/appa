@@ -23,12 +23,19 @@ class StreamState(BaseModel, typing.Generic[StreamStateValueT]):
     value: StreamStateValueT
     state: typing_extensions.Literal["Pending", "Incomplete", "Complete"]
 # #########################################################################
-# Generated classes (1)
+# Generated classes (2)
 # #########################################################################
 
 class Message(BaseModel):
     role: typing.Optional[str] = None
     content: typing.Optional[str] = None
+
+class Task(BaseModel):
+    objective: typing.Optional[types.Objective] = Field(default=None, description='The user\'s objective. One of: Chat, CreateEvent, UpdateEvent.')
+    who: typing.List[str]
+    what: typing.Optional[str] = None
+    where: typing.Optional[str] = None
+    when: typing.Optional[str] = None
 
 # #########################################################################
 # Generated type aliases (0)
