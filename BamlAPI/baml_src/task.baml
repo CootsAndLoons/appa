@@ -4,6 +4,11 @@ enum Objective {
    UpdateEvent @description(#"The user's intention is to update an existing task"#)
 }
 
+class Chatting {
+  objective Objective
+  message string @description(#"The assistant's reply to the user"#)
+}
+
 class Task {
    objective Objective @description(#"The user's objective. One of: Chat, CreateEvent, UpdateEvent."#)
    who string[]
@@ -12,7 +17,7 @@ class Task {
    when string
 }
 
-function Chat2(history: Message[], user_message: string) -> Task {
+function Chat2(history: Message[], user_message: string) -> Task | Chatting{
   client CustomOllama 
   prompt #"
     You are a smart assistant that parses a user's natural language message

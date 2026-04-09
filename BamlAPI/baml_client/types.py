@@ -46,8 +46,12 @@ class Objective(str, Enum):
     UpdateEvent = "UpdateEvent"
 
 # #########################################################################
-# Generated classes (2)
+# Generated classes (3)
 # #########################################################################
+
+class Chatting(BaseModel):
+    objective: Objective
+    message: str = Field(description='The assistant\'s reply to the user')
 
 class Message(BaseModel):
     role: str

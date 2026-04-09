@@ -16,6 +16,9 @@ from . import stream_types
 
 type_map = {
 
+    "types.Chatting": types.Chatting,
+    "stream_types.Chatting": stream_types.Chatting,
+
     "types.Message": types.Message,
     "stream_types.Message": stream_types.Message,
 

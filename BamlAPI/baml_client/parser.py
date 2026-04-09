@@ -31,9 +31,9 @@ class LlmResponseParser:
 
     def Chat2(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> types.Task:
+    ) -> typing.Union["types.Task", "types.Chatting"]:
         __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat2", llm_response=llm_response, mode="request")
-        return typing.cast(types.Task, __result__)
+        return typing.cast(typing.Union["types.Task", "types.Chatting"], __result__)
 
     
 
@@ -51,8 +51,8 @@ class LlmStreamParser:
 
     def Chat2(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> stream_types.Task:
+    ) -> typing.Union["stream_types.Task", "stream_types.Chatting"]:
         __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat2", llm_response=llm_response, mode="stream")
-        return typing.cast(stream_types.Task, __result__)
+        return typing.cast(typing.Union["stream_types.Task", "stream_types.Chatting"], __result__)
 
     
