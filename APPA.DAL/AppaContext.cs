@@ -2,22 +2,26 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using APPA.Domain;
+using APPA.DAL;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace APPA.DAL;
 
-public partial class AppaContext : IdentityDbContext
+public partial class AppaContext : IdentityDbContext<ApplicationUser>
 {
     public AppaContext(DbContextOptions<AppaContext> options)
         : base(options)
     {
     }
 
-    public virtual DbSet<Taskitem> Taskitems { get; set; }
-
+    public virtual DbSet<Events> Taskitems { get; set; }
+    public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.Entity<Events>()
+            .HasOne(e => e.User);
     }
 
 }
