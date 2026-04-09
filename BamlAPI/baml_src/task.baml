@@ -1,7 +1,6 @@
 enum Objective {
    Chat @description(#"The user's intention is to chat"#)
    CreateEvent @description(#"The user's intention is to add a new task to his calendar."#)
-   UpdateEvent @description(#"The user's intention is to update an existing task"#)
 }
 
 class Chatting {

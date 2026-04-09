@@ -43,7 +43,6 @@ def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
 class Objective(str, Enum):
     Chat = "Chat"
     CreateEvent = "CreateEvent"
-    UpdateEvent = "UpdateEvent"
 
 # #########################################################################
 # Generated classes (3)

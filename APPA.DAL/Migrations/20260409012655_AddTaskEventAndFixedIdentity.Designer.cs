@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace APPA.DAL.Migrations
 {
     [DbContext(typeof(AppaContext))]
-    [Migration("20260408182954_AddEventAndFixedIdentity")]
-    partial class AddEventAndFixedIdentity
+    [Migration("20260409012655_AddTaskEventAndFixedIdentity")]
+    partial class AddTaskEventAndFixedIdentity
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -103,7 +103,7 @@ namespace APPA.DAL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("APPA.Domain.Events", b =>
+            modelBuilder.Entity("APPA.Domain.TaskEvent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -111,26 +111,27 @@ namespace APPA.DAL.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Description")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("DueTime")
-                        .HasColumnType("timestamp with time zone");
-
                     b.Property<bool>("IsCompleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Location")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime?>("StartTime")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Title")
+                    b.Property<string>("Objective")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("UserId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("What")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("When")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Where")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Who")
                         .HasColumnType("text");
 
                     b.HasKey("Id");
@@ -272,7 +273,7 @@ namespace APPA.DAL.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("APPA.Domain.Events", b =>
+            modelBuilder.Entity("APPA.Domain.TaskEvent", b =>
                 {
                     b.HasOne("APPA.Domain.ApplicationUser", "User")
                         .WithMany("TaskItems")

@@ -15,12 +15,12 @@ public partial class AppaContext : IdentityDbContext<ApplicationUser>
     {
     }
 
-    public virtual DbSet<Events> Taskitems { get; set; }
+    public virtual DbSet<TaskEvent> Taskitems { get; set; }
     public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-        builder.Entity<Events>()
+        builder.Entity<TaskEvent>()
             .HasOne(e => e.User);
     }
 

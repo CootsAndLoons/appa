@@ -1,5 +1,6 @@
 using APPA.DAL;
 using APPA.Domain;
+using APPA.BLL;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -27,6 +28,20 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 builder.Services.AddHttpClient("api", client =>
 {
     client.BaseAddress = new Uri("http://localhost:5092");
+});
+
+builder.Services.AddHttpClient("BamlAPI", client =>
+{
+    client.BaseAddress = new Uri("http://localhost:8000/");
+});
+
+builder.Services.AddScoped<TaskEventRepository>();
+builder.Services.AddScoped<TaskEventService>(provider =>
+{
+    var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
+    var repository = provider.GetRequiredService<TaskEventRepository>();
+    var httpClient = httpClientFactory.CreateClient("BamlAPI");
+    return new TaskEventService(repository, httpClient);
 });
 
 // Add services to the container.

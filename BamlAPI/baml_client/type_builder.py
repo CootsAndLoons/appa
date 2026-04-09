@@ -60,7 +60,7 @@ class ObjectiveAst:
     def __init__(self, tb: type_builder.TypeBuilder):
         _tb = tb._tb # type: ignore (we know how to use this private attribute)
         self._bldr = _tb.enum("Objective")
-        self._values: typing.Set[str] = set([  "Chat",  "CreateEvent",  "UpdateEvent",  ])
+        self._values: typing.Set[str] = set([  "Chat",  "CreateEvent",  ])
         self._vals = ObjectiveValues(self._bldr, self._values)
 
     def type(self) -> baml_py.FieldType:
@@ -94,10 +94,6 @@ class ObjectiveValues:
     @property
     def CreateEvent(self) -> type_builder.EnumValueViewer:
         return type_builder.EnumValueViewer(self.__bldr.value("CreateEvent"))
-    
-    @property
-    def UpdateEvent(self) -> type_builder.EnumValueViewer:
-        return type_builder.EnumValueViewer(self.__bldr.value("UpdateEvent"))
     
     
 

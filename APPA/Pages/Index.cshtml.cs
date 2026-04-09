@@ -1,40 +1,36 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Net.Http;
-using System.Net.Http.Json;
-using OllamaSharp;
+using APPA.BLL;
+using System.Security.Claims;
 
 namespace APPA.Pages;
 
 public class IndexModel : PageModel
 {
-    private readonly HttpClient _httpClient;
+    private readonly TaskEventService _taskEventService;
 
-    public IndexModel(IHttpClientFactory httpClientFactory)
+    public IndexModel(TaskEventService taskEventService)
     {
-        _httpClient = httpClientFactory.CreateClient("api");
+        _taskEventService = taskEventService;
     }
 
     [BindProperty]
     public string Query { get; set; }
     public string? Result { get; set; }
+    
     public void OnGet()
     {
 
     }
+    
     public async Task<IActionResult> OnPost()
     {
-        var response = await _httpClient.PostAsJsonAsync("/", new { Message = Query });
+        if (string.IsNullOrEmpty(Query))
+            return Page();
 
-        if (response.IsSuccessStatusCode)
-        {
-            var result = await response.Content.ReadFromJsonAsync<ChatReply>();
-            Result = result?.Reply;
-        }
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        Result = await _taskEventService.HandleUserInput(Query, userId);
 
         return Page();
     }
-
-
 }
-record ChatReply(string Reply);

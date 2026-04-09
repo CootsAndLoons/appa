@@ -1,11 +1,10 @@
-﻿using System;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using APPA.Domain;
 
 namespace APPA.Domain;
 
-public class Events
+public class TaskEvent
 {
     [Key]
     public int Id { get; set; }
@@ -16,11 +15,16 @@ public class Events
     public ApplicationUser? User { get; set; }
 
     [Required]
-    public string Title { get; set; } = null!;
+    public string What { get; set; }
 
-    public string? Description { get; set; }
-    public DateTime? StartTime { get; set; }
-    public DateTime? DueTime { get; set; }
-    public string? Location { get; set; }
+    [Required]
+    public string Objective { get; set; }
+
+    public string? Who { get; set; }
+
+    public string? Where { get; set; }
+
+    public string? When { get; set; }
+
     public bool IsCompleted { get; set; }
 }
