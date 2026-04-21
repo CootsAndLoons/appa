@@ -13,6 +13,10 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
+                <button id="menuBtn" class="btn btn-outline-secondary me-2">
+                    ☰
+                </button>
+
                 <a class="navbar-brand" asp-area="" asp-page="/Index">APPA</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +39,16 @@
             </div>
         </nav>
     </header>
+    <div id="sidebar" class="sidebar">
+
+        <button id="closeSidebar" class="close-btn">
+            ×
+        </button>
+
+        <a asp-page="/Index">Home</a>
+        <a asp-page="/LandingPage">Chat</a>
+        <a asp-page="/Privacy">Privacy</a>
+    </div>
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()

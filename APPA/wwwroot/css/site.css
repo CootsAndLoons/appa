@@ -29,3 +29,38 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* SIDEBAR BASE */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden off screen */
+    width: 250px;
+    height: 100%;
+    background: #f8f9fa;
+    padding-top: 60px; /* push below navbar */
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+    /* WHEN OPEN */
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* LINKS */
+    .sidebar a {
+        display: block;
+        padding: 10px 15px;
+        text-decoration: none;
+        color: #333;
+    }
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
