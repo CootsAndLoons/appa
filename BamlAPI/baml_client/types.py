@@ -45,7 +45,7 @@ class Objective(str, Enum):
     CreateEvent = "CreateEvent"
 
 # #########################################################################
-# Generated classes (3)
+# Generated classes (4)
 # #########################################################################
 
 class Chatting(BaseModel):
@@ -55,6 +55,11 @@ class Chatting(BaseModel):
 class Message(BaseModel):
     role: str
     content: str
+
+class Result(BaseModel):
+    objectives: typing.List[Objective]
+    tasks: typing.List["Task"]
+    message: typing.Optional[str] = Field(default=None, description='Chat reply if any objective is Chat')
 
 class Task(BaseModel):
     objective: Objective = Field(description='The user\'s objective. One of: Chat, CreateEvent, UpdateEvent.')

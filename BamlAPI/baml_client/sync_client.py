@@ -110,7 +110,7 @@ class BamlSyncClient:
             return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
     def Chat2(self, history: typing.List["types.Message"],user_message: str,
         baml_options: BamlCallOptions = {},
-    ) -> typing.Union["types.Task", "types.Chatting"]:
+    ) -> types.Result:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             __stream__ = self.stream.Chat2(history=history,user_message=user_message,
@@ -121,7 +121,7 @@ class BamlSyncClient:
             __result__ = self.__options.merge_options(baml_options).call_function_sync(function_name="Chat2", args={
                 "history": history,"user_message": user_message,
             })
-            return typing.cast(typing.Union["types.Task", "types.Chatting"], __result__.cast_to(types, types, stream_types, False, __runtime__))
+            return typing.cast(types.Result, __result__.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -145,14 +145,14 @@ class BamlStreamClient:
         )
     def Chat2(self, history: typing.List["types.Message"],user_message: str,
         baml_options: BamlCallOptions = {},
-    ) -> baml_py.BamlSyncStream[typing.Union["stream_types.Task", "stream_types.Chatting"], typing.Union["types.Task", "types.Chatting"]]:
+    ) -> baml_py.BamlSyncStream[stream_types.Result, types.Result]:
         __ctx__, __result__ = self.__options.merge_options(baml_options).create_sync_stream(function_name="Chat2", args={
             "history": history,"user_message": user_message,
         })
-        return baml_py.BamlSyncStream[typing.Union["stream_types.Task", "stream_types.Chatting"], typing.Union["types.Task", "types.Chatting"]](
+        return baml_py.BamlSyncStream[stream_types.Result, types.Result](
           __result__,
-          lambda x: typing.cast(typing.Union["stream_types.Task", "stream_types.Chatting"], x.cast_to(types, types, stream_types, True, __runtime__)),
-          lambda x: typing.cast(typing.Union["types.Task", "types.Chatting"], x.cast_to(types, types, stream_types, False, __runtime__)),
+          lambda x: typing.cast(stream_types.Result, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.Result, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
     
