@@ -1,0 +1,21 @@
+﻿@model (string Query, string Result)
+
+<!-- Outgoing: user's question -->
+<div class="outgoing-chats">
+    <div class="outgoing-msg">
+        <div class="outgoing-chats-msg">
+            <p>@Model.Query</p>
+            <span class="time">You</span>
+        </div>
+    </div>
+</div>
+
+<!-- Incoming: AI response -->
+<div class="received-chats">
+    <div class="received-msg">
+        <div class="received-msg-inbox">
+            <p>@Model.Result</p>
+            <span class="time">AI Assistant</span>
+        </div>
+    </div>
+</div>

@@ -12,44 +12,26 @@
     <title>AI Chat</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/css/index.css" />
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
 </head>
 
 <body>
     <div class="chat-container">
+
         <!-- Message Area -->
         <div class="msg-page" id="msg-page">
-            @if (!string.IsNullOrEmpty(Model.Query))
-            {
-                <!-- Outgoing: user's question -->
-                <div class="outgoing-chats">
-                    <div class="outgoing-msg">
-                        <div class="outgoing-chats-msg">
-                            <p>@Model.Query</p>
-                            <span class="time">You</span>
-                        </div>
-                    </div>
-                </div>
-            }
-            @if (!string.IsNullOrEmpty(Model.Result))
-            {
-                <!-- Incoming: AI response -->
-                <div class="received-chats">
-                    <div class="received-msg">
-                        <div class="received-msg-inbox">
-                            <p>@Model.Result</p>
-                            <span class="time">AI Assistant</span>
-                        </div>
-                    </div>
-                </div>
-            }
-
+           
         </div>
 
         <!-- Input Bar -->
         <div class="msg-bottom">
-            <form action="" method="post">
+            <form hx-post="/Index?handler=Chat"
+                  hx-target="#msg-page"
+                  hx-swap="beforeend"
+                  hx-on::after-request="this.reset()">
+                @Html.AntiForgeryToken()
                 <div class="input-group">
-                    <input asp-for="Query"
+                    <input name="Query"
                            type="text"
                            placeholder="Type your message..."
                            autocomplete="off" />
@@ -63,11 +45,16 @@
     </div>
 
     <script>
-            // Auto-scroll to bottom after page load
-            window.onload = function () {
-                const page = document.getElementById('msg-page');
-                page.scrollTop = page.scrollHeight;
-            };
+        document.getElementById('msg-page').addEventListener('htmx:afterSwap', function () {
+        this.scrollTop = this.scrollHeight;
+        });
+    </script>
+
+    <script>
+        document.addEventListener("htmx:configRequest", (e) => {
+        e.detail.headers["RequestVerificationToken"] =
+        document.querySelector('input[name="__RequestVerificationToken"]').value;
+        });
     </script>
 </body>
 </html>
