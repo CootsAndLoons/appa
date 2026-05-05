@@ -1,6 +1,16 @@
 ﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+:root {
+    --color-black: #030117;
+    --color-purple: #1D013C;
+    --color-dark-green: #07282D;
+    --color-green: #0F4341;
+    --color-light-green: #44806C;
+    --color-dark-blue: #12648A;
+    --color-light-blue: #3CB0D7;
+}
+
 a.navbar-brand {
   white-space: normal;
   text-align: center;
@@ -24,10 +34,10 @@ a {
 }
 
 .border-top {
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--color-black);
 }
 .border-bottom {
-  border-bottom: 1px solid #e5e5e5;
+    border-bottom: 1px solid var(--color-black);
 }
 
 .box-shadow {
