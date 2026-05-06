@@ -1,0 +1,14 @@
+﻿body {
+    background-image: url('/images/login-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.form-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 10px;
+}
+title {
+    color: var(--color-light-blue);
+}
