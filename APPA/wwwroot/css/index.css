@@ -8,6 +8,38 @@
     --color-light-blue: #3CB0D7;
 }
 
+/* Animation keyframes */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 
 * {
     margin: 0;
@@ -20,21 +52,20 @@ html {
     height: 100%;
 }
 
-body {
-    background: var(--color-black);
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-    overflow: hidden;
+.container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+main {
+    padding: 0 !important;
 }
 
 .chat-container {
-    width: 100%;
-    height: 100vh;
-    background: var(--color-purple);
+    height: calc(100vh - 57px);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
 }
 
 .msg-header h4 {
@@ -55,7 +86,7 @@ body {
 
     /* Scrollbar styling */
     .msg-page::-webkit-scrollbar {
-        width: 4px;
+        width: 8px;
     }
 
     .msg-page::-webkit-scrollbar-track {
@@ -67,8 +98,13 @@ body {
         border-radius: 4px;
     }
 
+        .msg-page::-webkit-scrollbar-thumb:hover {
+            background: var(--color-light-blue);
+        }
+
 .received-chats {
     display: flex;
+    animation: slideInDown 0.3s ease-out;
 }
 
 .received-msg-inbox {
@@ -89,6 +125,7 @@ body {
 .outgoing-chats {
     display: flex;
     justify-content: flex-end;
+    animation: slideInUp 0.3s ease-out;
 }
 
 .outgoing-chats-msg {
@@ -156,12 +193,18 @@ body {
         align-items: center;
         justify-content: center;
         font-size: 16px;
-        transition: background 0.2s, color 0.2s;
+        transition: background 0.2s, color 0.2s, opacity 0.2s;
     }
 
         .input-group button:hover {
             background: none;
             color: var(--color-dark-blue);
+        }
+
+        .input-group button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            animation: spin 1s linear infinite;
         }
 
 @media (max-width: 480px) {

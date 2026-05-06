@@ -16,21 +16,21 @@ public class IndexModel : PageModel
 
     [BindProperty]
     public string Query { get; set; }
-    public string? Result { get; set; }
+    
     
     public void OnGet()
     {
 
     }
     
-    public async Task<IActionResult> OnPost()
+    public async Task<IActionResult> OnPostChat()
     {
         if (string.IsNullOrEmpty(Query))
-            return Page();
+            return BadRequest();
 
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        Result = await _taskEventService.HandleUserInput(Query, userId);
+        var result = await _taskEventService.HandleUserInput(Query, userId);
 
-        return Page();
+        return Partial("_ChatMessage", (Query, result));
     }
 }

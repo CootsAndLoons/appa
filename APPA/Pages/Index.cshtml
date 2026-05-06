@@ -1,59 +1,40 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "AI Chat";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <title>AI Chat</title>
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="~/css/index.css" />
-</head>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
-<body>
+}
+
+
     <div class="chat-container">
+
         <!-- Message Area -->
         <div class="msg-page" id="msg-page">
-            @if (!string.IsNullOrEmpty(Model.Query))
-            {
-                <!-- Outgoing: user's question -->
-                <div class="outgoing-chats">
-                    <div class="outgoing-msg">
-                        <div class="outgoing-chats-msg">
-                            <p>@Model.Query</p>
-                            <span class="time">You</span>
-                        </div>
-                    </div>
-                </div>
-            }
-            @if (!string.IsNullOrEmpty(Model.Result))
-            {
-                <!-- Incoming: AI response -->
-                <div class="received-chats">
-                    <div class="received-msg">
-                        <div class="received-msg-inbox">
-                            <p>@Model.Result</p>
-                            <span class="time">AI Assistant</span>
-                        </div>
-                    </div>
-                </div>
-            }
 
         </div>
 
         <!-- Input Bar -->
         <div class="msg-bottom">
-            <form action="" method="post">
+            <form hx-post="/Index?handler=Chat"
+                  hx-target="#msg-page"
+                  hx-swap="beforeend"
+                  hx-on::before-request="document.getElementById('myBtn').disabled = true"
+                  hx-on::after-request="this.reset(); document.getElementById('myBtn').disabled = false">
+                @Html.AntiForgeryToken()
                 <div class="input-group">
-                    <input asp-for="Query"
+                    <input id="myInput"
+                           name="Query"
                            type="text"
                            placeholder="Type your message..."
                            autocomplete="off" />
-                    <button type="submit">
+                    <button id="myBtn"
+                            type="submit">
                         <i>></i>
                     </button>
                 </div>
@@ -62,12 +43,28 @@
 
     </div>
 
+    <script src="~/js/site.js"></script>
     <script>
-            // Auto-scroll to bottom after page load
-            window.onload = function () {
-                const page = document.getElementById('msg-page');
-                page.scrollTop = page.scrollHeight;
-            };
+        document.getElementById('msg-page').addEventListener('htmx:afterSwap', function () {
+            setTimeout(() => {
+                this.scrollTop = this.scrollHeight;
+            }, 0);
+        });
     </script>
-</body>
-</html>
+
+    <script>
+        document.addEventListener("htmx:configRequest", (e) => {
+        e.detail.headers["RequestVerificationToken"] =
+        document.querySelector('input[name="__RequestVerificationToken"]').value;
+        });
+    </script>
+
+    <script>
+        var input = document.getElementById("myInput");
+        input.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("myBtn").click();
+        }
+        });
+    </script>

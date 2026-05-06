@@ -1,3 +1,44 @@
+:root {
+    --color-black: #030117;
+    --color-purple: #1D013C;
+    --color-dark-green: #07282D;
+    --color-green: #0F4341;
+    --color-light-green: #44806C;
+    --color-dark-blue: #12648A;
+    --color-light-blue: #3CB0D7;
+}
+
+/* Navbar styling */
+.navbar-custom {
+    background: var(--color-dark-green) !important;
+    border-color: var(--color-green) !important;
+}
+
+.navbar-custom .navbar-brand {
+    color: var(--color-light-blue) !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link {
+    color: var(--color-light-green) !important;
+    transition: color 0.2s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--color-light-blue) !important;
+}
+
+.navbar-custom .btn-outline-light {
+    color: var(--color-light-blue);
+    border-color: var(--color-light-blue);
+}
+
+.navbar-custom .btn-outline-light:hover {
+    background: var(--color-light-blue);
+    border-color: var(--color-light-blue);
+    color: var(--color-dark-green);
+}
+
 html {
   font-size: 14px;
 }
@@ -9,7 +50,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem var(--color-light-green), 0 0 0 0.25rem var(--color-light-blue);
 }
 
 html {
@@ -18,11 +59,13 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
+  color: var(--color-dark-green);
   text-align: end;
 }
 
@@ -37,7 +80,7 @@ body {
     left: -250px; /* hidden off screen */
     width: 250px;
     height: 100%;
-    background: #f8f9fa;
+    background: var(--color-black);
     padding-top: 60px; /* push below navbar */
     transition: 0.3s;
     z-index: 1000;
@@ -53,7 +96,7 @@ body {
         display: block;
         padding: 10px 15px;
         text-decoration: none;
-        color: #333;
+        color: var(--color-light-green);
     }
 .close-btn {
     position: absolute;
