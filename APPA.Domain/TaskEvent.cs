@@ -24,7 +24,7 @@ public class TaskEvent
 
     public string? Where { get; set; }
 
-    public string? When { get; set; } //no longer in DB needs change
+    public string? When { get; set; } //no longer used, could be deleted from DB and this model but that requires EntityFramework migrations
 
     public bool IsCompleted { get; set; }
 
