@@ -1,0 +1,10 @@
+﻿html, body {
+    height: 100%;
+    margin: 0;
+    background-color: azure
+}
+
+#calendar {
+    height: calc(100vh - 120px);
+    padding: 10px,10px,10px,10px;
+}
