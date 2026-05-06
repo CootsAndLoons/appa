@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using APPA.DAL;
 using APPA.Domain;
+using Microsoft.AspNetCore.Http.Timeouts;
 
 namespace APPA.BLL;
 
@@ -64,5 +65,10 @@ public class TaskEventService
         {
             return $"Error: {ex.Message}";
         }
+    }
+
+    public async Task<List<TaskEvent>> GetTaskEvents()
+    {
+        return await _taskEventRepository.GetTaskEvents();
     }
 }

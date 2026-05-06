@@ -1,0 +1,22 @@
+﻿@page
+@model APPA.Pages.CalendarModel
+@{
+}
+@{
+    ViewData["Title"] = "Calendar";
+}
+
+<!-- FullCalendar CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.css" rel="stylesheet" />
+
+<h2>Calendar</h2>
+
+<div id="calendar"></div>
+
+<!-- FullCalendar JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.js"></script>
+
+<script src="~/js/calendar.js"></script>
+
+<!-- CSRF token (required by Razor Pages anti-forgery) -->
+@Html.AntiForgeryToken()
