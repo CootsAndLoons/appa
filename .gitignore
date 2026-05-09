@@ -10,7 +10,7 @@ JSON_SERIALIZATION_GUIDE.md
 __pycache__/
 *.py[codz]
 *$py.class
-
+.vscode
 # C extensions
 *.so
 

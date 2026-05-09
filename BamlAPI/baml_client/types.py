@@ -45,28 +45,36 @@ class Objective(str, Enum):
     CreateEvent = "CreateEvent"
 
 # #########################################################################
-# Generated classes (4)
+# Generated classes (6)
 # #########################################################################
 
-class Chatting(BaseModel):
-    objective: Objective
-    message: str = Field(description='The assistant\'s reply to the user')
+class AgentResponse(BaseModel):
+    message: typing.Optional[str] = None
+    tool_call: typing.Optional["ToolCall"] = None
 
 class Message(BaseModel):
     role: str
     content: str
 
+class Question(BaseModel):
+    field: str
+    message: str
+
 class Result(BaseModel):
-    objectives: typing.List[Objective]
+    objectives: typing.List[Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent.')
     tasks: typing.List["Task"]
     message: typing.Optional[str] = Field(default=None, description='Chat reply if any objective is Chat')
 
 class Task(BaseModel):
-    objective: Objective = Field(description='The user\'s objective. One of: Chat, CreateEvent, UpdateEvent.')
-    who: typing.List[str]
-    what: str
-    where: str
-    when: str
+    who: typing.Optional[typing.List[str]] = Field(default=None, description='People involved. Empty array if not mentioned.')
+    what: typing.Optional[str] = Field(default=None, description='Description of the event')
+    where: typing.Optional[str] = Field(default=None, description='Location. Null if not mentioned.')
+    start_time: typing.Optional[str] = Field(default=None, description='ISO 8601 formatted string without timezone (e.g., 2026-05-06T14:30:00)')
+    end_time: typing.Optional[str] = Field(default=None, description='ISO 8601 formatted string without timezone (e.g., 2026-05-06T15:30:00)')
+
+class ToolCall(BaseModel):
+    tool: str
+    args: typing.Dict[str, str]
 
 # #########################################################################
 # Generated type aliases (0)

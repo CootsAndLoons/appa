@@ -34,17 +34,17 @@ wheels = [
 
 [[package]]
 name = "baml-py"
-version = "0.220.0"
+version = "0.222.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/ba/7684ad7c0742439c872e55d4c44f1206bf232cb8b5603a66808dc6f33dca/baml_py-0.220.0-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:edf4112d1b1da5765ebfcadab7f9eee48ac337e5b06ff8286c970e27cd87e28e", size = 21731462, upload-time = "2026-03-11T05:11:30.61Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/a1/8a1aa018034b5a0c93aece104d369bcf17047c82bfb7b9b6ad2a4f458742/baml_py-0.220.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:5e72466c12d9b6597d3dbe16a364699307911483bffc07e0b66d701cdefecf6d", size = 20617760, upload-time = "2026-03-11T05:11:34.225Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/7a/079a2a62f5ad4d8ec0dc824621fb0bb11711297ede1039323777cfc3daac/baml_py-0.220.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:1da0548281e0d21d56886a46aaeef0680e660fc1b36a9bdbc11d04efad96cfcc", size = 24374095, upload-time = "2026-03-11T05:11:37.637Z" },
-    { url = "https://files.pythonhosted.org/packages/b5/ab/3c84bac43ec1b504d44763c9d2c655dbe35c75e65c21a98ffa834df509a5/baml_py-0.220.0-cp38-abi3-manylinux_2_24_aarch64.whl", hash = "sha256:0895a3633b061505a3d48d259ca6a480dd37f2a9dade6ea3bf5b8fb1f7632d11", size = 23730399, upload-time = "2026-03-11T05:11:41.287Z" },
-    { url = "https://files.pythonhosted.org/packages/80/b3/8a8642f354f8e5d3cd35a7663dc854b13fafa135465b127009cbb75c16f2/baml_py-0.220.0-cp38-abi3-musllinux_1_1_aarch64.whl", hash = "sha256:52ba7755026322fd73dd70087c09745aae86df47306b1dde06cf731266b55c34", size = 24102622, upload-time = "2026-03-11T05:11:45.152Z" },
-    { url = "https://files.pythonhosted.org/packages/88/ca/376e18d65d68c6159498db725bf57998026552cd026da8e94f24e82d3f8f/baml_py-0.220.0-cp38-abi3-musllinux_1_1_x86_64.whl", hash = "sha256:a240cdc76455f8bd8aa5a5b3ad805369edb27320111bb915df543c55a846b916", size = 24629359, upload-time = "2026-03-11T05:11:49.122Z" },
-    { url = "https://files.pythonhosted.org/packages/29/f6/8290b6bf74bb9e6e3ca35cca15015010b905d90d7ea84e6c6c41aa28e434/baml_py-0.220.0-cp38-abi3-win_amd64.whl", hash = "sha256:a5b6d1374eec1225bc76444fc2e5dbb0b7f14ed5a1a043e20beef778475ff8d4", size = 21982867, upload-time = "2026-03-11T05:11:52.714Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/ab/5fa351b54b124c7131aae231d8945b00c9878f9599f6c952160f808876cb/baml_py-0.220.0-cp38-abi3-win_arm64.whl", hash = "sha256:76fe51528ac5cd07ea2bd8ab2ccd0fd302cd9fc1f5c5c3236c35edfede2d8b48", size = 20401712, upload-time = "2026-03-11T05:11:56.683Z" },
+    { url = "https://files.pythonhosted.org/packages/52/ec/9c8958b0e1a661c60900a94e2b8d13e7b4b6d09511837dfa3d59732d4e02/baml_py-0.222.0-cp38-abi3-macosx_10_12_x86_64.whl", hash = "sha256:1270fa6ceaa2093bec7d4bf7f857d33ce4547849eaca8aa21c5518b498832e25", size = 21808749, upload-time = "2026-04-27T23:29:18.126Z" },
+    { url = "https://files.pythonhosted.org/packages/30/b8/73f2d43dcf1fab0d79fbb91132f3ca184b44891ebb98bd0def431999dbb1/baml_py-0.222.0-cp38-abi3-macosx_11_0_arm64.whl", hash = "sha256:bfd00afed25f939d10f99d555de2900930fc462ebb20b8d46e99c1aabadba7e9", size = 20668661, upload-time = "2026-04-27T23:29:20.87Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/79/f452e52abdea0f971e835c9ca6e95833f8ea1bcbbd9ae65089e32200151c/baml_py-0.222.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:174ef4e713da23d6a9d6dc2d55b6a28a88c5030edf55060dfc42f1c7eccfc7db", size = 24360345, upload-time = "2026-04-27T23:29:23.5Z" },
+    { url = "https://files.pythonhosted.org/packages/6c/b2/f5b9437e236c418b22de3e1fc247d72109843391cb52186f7170cbde51c6/baml_py-0.222.0-cp38-abi3-manylinux_2_24_aarch64.whl", hash = "sha256:a4a3c0f249e398be48eefc8f4f8dd78a54b0ec73f1e44c23062f549884e921a3", size = 23738386, upload-time = "2026-04-27T23:29:25.822Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/08/9696bf70bec78b7a158b1d0dbdc043581170c4d8988aaf9ed7966aae4527/baml_py-0.222.0-cp38-abi3-musllinux_1_1_aarch64.whl", hash = "sha256:5e3ac35992dbb7ef8fe60e4f7ad15623fac9fb008255394c436b9514c2fd0287", size = 24109751, upload-time = "2026-04-27T23:29:27.999Z" },
+    { url = "https://files.pythonhosted.org/packages/46/05/32053db7478b94d3e98295bcceae5e043d54e7d32eaa3decd6318fbcf7ce/baml_py-0.222.0-cp38-abi3-musllinux_1_1_x86_64.whl", hash = "sha256:84a2af099a78d337bb053fd84fd126bfffc96d0338a356627d63ff4d7a85972b", size = 24614675, upload-time = "2026-04-27T23:29:30.507Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/89/ac76b9f6fe2d663b91f05c08bbdb47bbed0c5211d1ed3f188ee4483556e4/baml_py-0.222.0-cp38-abi3-win_amd64.whl", hash = "sha256:d4d769f4c6cd8a4605f549aa519b3d68aa93e0f6d5b7f42172ac16bae95ad820", size = 22008363, upload-time = "2026-04-27T23:29:33.451Z" },
+    { url = "https://files.pythonhosted.org/packages/05/62/9cfa9c35e9544ce56a41ca63b5d0cd35d655cb60a8f6ddead408b8c25fc9/baml_py-0.222.0-cp38-abi3-win_arm64.whl", hash = "sha256:c26a7c71268fb18ea5d3f56b2693c55aca18cc422bce630486c3ef20b409daf3", size = 20417604, upload-time = "2026-04-27T23:29:35.704Z" },
 ]
 
 [[package]]
@@ -59,7 +59,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "baml-py", specifier = ">=0.220.0" },
+    { name = "baml-py", specifier = "==0.222.0" },
     { name = "fastapi", specifier = ">=0.135.3" },
     { name = "uvicorn", specifier = ">=0.44.0" },
 ]

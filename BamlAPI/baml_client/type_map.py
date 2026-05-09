@@ -16,17 +16,23 @@ from . import stream_types
 
 type_map = {
 
-    "types.Chatting": types.Chatting,
-    "stream_types.Chatting": stream_types.Chatting,
+    "types.AgentResponse": types.AgentResponse,
+    "stream_types.AgentResponse": stream_types.AgentResponse,
 
     "types.Message": types.Message,
     "stream_types.Message": stream_types.Message,
+
+    "types.Question": types.Question,
+    "stream_types.Question": stream_types.Question,
 
     "types.Result": types.Result,
     "stream_types.Result": stream_types.Result,
 
     "types.Task": types.Task,
     "stream_types.Task": stream_types.Task,
+
+    "types.ToolCall": types.ToolCall,
+    "stream_types.ToolCall": stream_types.ToolCall,
 
 
     "types.Objective": types.Objective,

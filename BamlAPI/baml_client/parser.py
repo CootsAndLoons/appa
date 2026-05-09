@@ -23,17 +23,23 @@ class LlmResponseParser:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    def Chat(
+    def Clarify(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> str:
-        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat", llm_response=llm_response, mode="request")
-        return typing.cast(str, __result__)
+    ) -> types.Question:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Clarify", llm_response=llm_response, mode="request")
+        return typing.cast(types.Question, __result__)
 
-    def Chat2(
+    def Extract(
         self, llm_response: str, baml_options: BamlCallOptions = {},
     ) -> types.Result:
-        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat2", llm_response=llm_response, mode="request")
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Extract", llm_response=llm_response, mode="request")
         return typing.cast(types.Result, __result__)
+
+    def RunAgent(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> types.AgentResponse:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="RunAgent", llm_response=llm_response, mode="request")
+        return typing.cast(types.AgentResponse, __result__)
 
     
 
@@ -43,16 +49,22 @@ class LlmStreamParser:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    def Chat(
+    def Clarify(
         self, llm_response: str, baml_options: BamlCallOptions = {},
-    ) -> str:
-        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat", llm_response=llm_response, mode="stream")
-        return typing.cast(str, __result__)
+    ) -> stream_types.Question:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Clarify", llm_response=llm_response, mode="stream")
+        return typing.cast(stream_types.Question, __result__)
 
-    def Chat2(
+    def Extract(
         self, llm_response: str, baml_options: BamlCallOptions = {},
     ) -> stream_types.Result:
-        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Chat2", llm_response=llm_response, mode="stream")
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Extract", llm_response=llm_response, mode="stream")
         return typing.cast(stream_types.Result, __result__)
+
+    def RunAgent(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> stream_types.AgentResponse:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="RunAgent", llm_response=llm_response, mode="stream")
+        return typing.cast(stream_types.AgentResponse, __result__)
 
     

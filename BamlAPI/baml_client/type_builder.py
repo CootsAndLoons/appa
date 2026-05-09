@@ -20,7 +20,7 @@ from .globals import DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIM
 class TypeBuilder(type_builder.TypeBuilder):
     def __init__(self):
         super().__init__(classes=set(
-          ["Chatting","Message","Result","Task",]
+          ["AgentResponse","Message","Question","Result","Task","ToolCall",]
         ), enums=set(
           ["Objective",]
         ), runtime=DO_NOT_USE_DIRECTLY_UNLESS_YOU_KNOW_WHAT_YOURE_DOING_RUNTIME)
@@ -35,16 +35,20 @@ class TypeBuilder(type_builder.TypeBuilder):
 
 
     # #########################################################################
-    # Generated classes 4
+    # Generated classes 6
     # #########################################################################
 
     @property
-    def Chatting(self) -> "ChattingViewer":
-        return ChattingViewer(self)
+    def AgentResponse(self) -> "AgentResponseViewer":
+        return AgentResponseViewer(self)
 
     @property
     def Message(self) -> "MessageViewer":
         return MessageViewer(self)
+
+    @property
+    def Question(self) -> "QuestionViewer":
+        return QuestionViewer(self)
 
     @property
     def Result(self) -> "ResultViewer":
@@ -53,6 +57,10 @@ class TypeBuilder(type_builder.TypeBuilder):
     @property
     def Task(self) -> "TaskViewer":
         return TaskViewer(self)
+
+    @property
+    def ToolCall(self) -> "ToolCallViewer":
+        return ToolCallViewer(self)
 
 
 
@@ -104,25 +112,25 @@ class ObjectiveValues:
 
 
 # #########################################################################
-# Generated classes 4
+# Generated classes 6
 # #########################################################################
 
-class ChattingAst:
+class AgentResponseAst:
     def __init__(self, tb: type_builder.TypeBuilder):
         _tb = tb._tb # type: ignore (we know how to use this private attribute)
-        self._bldr = _tb.class_("Chatting")
-        self._properties: typing.Set[str] = set([  "objective",  "message",  ])
-        self._props = ChattingProperties(self._bldr, self._properties)
+        self._bldr = _tb.class_("AgentResponse")
+        self._properties: typing.Set[str] = set([  "message",  "tool_call",  ])
+        self._props = AgentResponseProperties(self._bldr, self._properties)
 
     def type(self) -> baml_py.FieldType:
         return self._bldr.field()
 
     @property
-    def props(self) -> "ChattingProperties":
+    def props(self) -> "AgentResponseProperties":
         return self._props
 
 
-class ChattingViewer(ChattingAst):
+class AgentResponseViewer(AgentResponseAst):
     def __init__(self, tb: type_builder.TypeBuilder):
         super().__init__(tb)
 
@@ -132,7 +140,7 @@ class ChattingViewer(ChattingAst):
     
 
 
-class ChattingProperties:
+class AgentResponseProperties:
     def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
         self.__bldr = bldr
         self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
@@ -140,12 +148,12 @@ class ChattingProperties:
     
     
     @property
-    def objective(self) -> type_builder.ClassPropertyViewer:
-        return type_builder.ClassPropertyViewer(self.__bldr.property("objective"))
-    
-    @property
     def message(self) -> type_builder.ClassPropertyViewer:
         return type_builder.ClassPropertyViewer(self.__bldr.property("message"))
+    
+    @property
+    def tool_call(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("tool_call"))
     
     
 
@@ -189,6 +197,49 @@ class MessageProperties:
     @property
     def content(self) -> type_builder.ClassPropertyViewer:
         return type_builder.ClassPropertyViewer(self.__bldr.property("content"))
+    
+    
+
+
+class QuestionAst:
+    def __init__(self, tb: type_builder.TypeBuilder):
+        _tb = tb._tb # type: ignore (we know how to use this private attribute)
+        self._bldr = _tb.class_("Question")
+        self._properties: typing.Set[str] = set([  "field",  "message",  ])
+        self._props = QuestionProperties(self._bldr, self._properties)
+
+    def type(self) -> baml_py.FieldType:
+        return self._bldr.field()
+
+    @property
+    def props(self) -> "QuestionProperties":
+        return self._props
+
+
+class QuestionViewer(QuestionAst):
+    def __init__(self, tb: type_builder.TypeBuilder):
+        super().__init__(tb)
+
+    
+    def list_properties(self) -> typing.List[typing.Tuple[str, type_builder.ClassPropertyViewer]]:
+        return [(name, type_builder.ClassPropertyViewer(self._bldr.property(name))) for name in self._properties]
+    
+
+
+class QuestionProperties:
+    def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
+        self.__bldr = bldr
+        self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
+
+    
+    
+    @property
+    def field(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("field"))
+    
+    @property
+    def message(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("message"))
     
     
 
@@ -244,7 +295,7 @@ class TaskAst:
     def __init__(self, tb: type_builder.TypeBuilder):
         _tb = tb._tb # type: ignore (we know how to use this private attribute)
         self._bldr = _tb.class_("Task")
-        self._properties: typing.Set[str] = set([  "objective",  "who",  "what",  "where",  "when",  ])
+        self._properties: typing.Set[str] = set([  "who",  "what",  "where",  "start_time",  "end_time",  ])
         self._props = TaskProperties(self._bldr, self._properties)
 
     def type(self) -> baml_py.FieldType:
@@ -273,10 +324,6 @@ class TaskProperties:
     
     
     @property
-    def objective(self) -> type_builder.ClassPropertyViewer:
-        return type_builder.ClassPropertyViewer(self.__bldr.property("objective"))
-    
-    @property
     def who(self) -> type_builder.ClassPropertyViewer:
         return type_builder.ClassPropertyViewer(self.__bldr.property("who"))
     
@@ -289,8 +336,55 @@ class TaskProperties:
         return type_builder.ClassPropertyViewer(self.__bldr.property("where"))
     
     @property
-    def when(self) -> type_builder.ClassPropertyViewer:
-        return type_builder.ClassPropertyViewer(self.__bldr.property("when"))
+    def start_time(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("start_time"))
+    
+    @property
+    def end_time(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("end_time"))
+    
+    
+
+
+class ToolCallAst:
+    def __init__(self, tb: type_builder.TypeBuilder):
+        _tb = tb._tb # type: ignore (we know how to use this private attribute)
+        self._bldr = _tb.class_("ToolCall")
+        self._properties: typing.Set[str] = set([  "tool",  "args",  ])
+        self._props = ToolCallProperties(self._bldr, self._properties)
+
+    def type(self) -> baml_py.FieldType:
+        return self._bldr.field()
+
+    @property
+    def props(self) -> "ToolCallProperties":
+        return self._props
+
+
+class ToolCallViewer(ToolCallAst):
+    def __init__(self, tb: type_builder.TypeBuilder):
+        super().__init__(tb)
+
+    
+    def list_properties(self) -> typing.List[typing.Tuple[str, type_builder.ClassPropertyViewer]]:
+        return [(name, type_builder.ClassPropertyViewer(self._bldr.property(name))) for name in self._properties]
+    
+
+
+class ToolCallProperties:
+    def __init__(self, bldr: baml_py.ClassBuilder, properties: typing.Set[str]):
+        self.__bldr = bldr
+        self.__properties = properties # type: ignore (we know how to use this private attribute) # noqa: F821
+
+    
+    
+    @property
+    def tool(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("tool"))
+    
+    @property
+    def args(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("args"))
     
     
 

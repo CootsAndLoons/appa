@@ -82,36 +82,51 @@ class BamlAsyncClient:
     def parse_stream(self):
       return self.__llm_stream_parser
 
-    async def Chat(self, history: typing.List["types.Message"],user_message: str,
+    async def Clarify(self, field: str,
         baml_options: BamlCallOptions = {},
-    ) -> str:
+    ) -> types.Question:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             # Use streaming internally when on_tick is provided
-            __stream__ = self.stream.Chat(history=history,user_message=user_message,
+            __stream__ = self.stream.Clarify(field=field,
                 baml_options=baml_options)
             return await __stream__.get_final_response()
         else:
             # Original non-streaming code
-            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="Chat", args={
-                "history": history,"user_message": user_message,
+            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="Clarify", args={
+                "field": field,
             })
-            return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
-    async def Chat2(self, history: typing.List["types.Message"],user_message: str,
+            return typing.cast(types.Question, __result__.cast_to(types, types, stream_types, False, __runtime__))
+    async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> types.Result:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             # Use streaming internally when on_tick is provided
-            __stream__ = self.stream.Chat2(history=history,user_message=user_message,
+            __stream__ = self.stream.Extract(history=history,user_message=user_message,today=today,
                 baml_options=baml_options)
             return await __stream__.get_final_response()
         else:
             # Original non-streaming code
-            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="Chat2", args={
-                "history": history,"user_message": user_message,
+            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="Extract", args={
+                "history": history,"user_message": user_message,"today": today,
             })
             return typing.cast(types.Result, __result__.cast_to(types, types, stream_types, False, __runtime__))
+    async def RunAgent(self, history: str,
+        baml_options: BamlCallOptions = {},
+    ) -> types.AgentResponse:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            # Use streaming internally when on_tick is provided
+            __stream__ = self.stream.RunAgent(history=history,
+                baml_options=baml_options)
+            return await __stream__.get_final_response()
+        else:
+            # Original non-streaming code
+            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="RunAgent", args={
+                "history": history,
+            })
+            return typing.cast(types.AgentResponse, __result__.cast_to(types, types, stream_types, False, __runtime__))
     
 
 
@@ -121,28 +136,40 @@ class BamlStreamClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    def Chat(self, history: typing.List["types.Message"],user_message: str,
+    def Clarify(self, field: str,
         baml_options: BamlCallOptions = {},
-    ) -> baml_py.BamlStream[str, str]:
-        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="Chat", args={
-            "history": history,"user_message": user_message,
+    ) -> baml_py.BamlStream[stream_types.Question, types.Question]:
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="Clarify", args={
+            "field": field,
         })
-        return baml_py.BamlStream[str, str](
+        return baml_py.BamlStream[stream_types.Question, types.Question](
           __result__,
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, True, __runtime__)),
-          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
+          lambda x: typing.cast(stream_types.Question, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.Question, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
-    def Chat2(self, history: typing.List["types.Message"],user_message: str,
+    def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlStream[stream_types.Result, types.Result]:
-        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="Chat2", args={
-            "history": history,"user_message": user_message,
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="Extract", args={
+            "history": history,"user_message": user_message,"today": today,
         })
         return baml_py.BamlStream[stream_types.Result, types.Result](
           __result__,
           lambda x: typing.cast(stream_types.Result, x.cast_to(types, types, stream_types, True, __runtime__)),
           lambda x: typing.cast(types.Result, x.cast_to(types, types, stream_types, False, __runtime__)),
+          __ctx__,
+        )
+    def RunAgent(self, history: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlStream[stream_types.AgentResponse, types.AgentResponse]:
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="RunAgent", args={
+            "history": history,
+        })
+        return baml_py.BamlStream[stream_types.AgentResponse, types.AgentResponse](
+          __result__,
+          lambda x: typing.cast(stream_types.AgentResponse, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(types.AgentResponse, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
     
@@ -153,18 +180,25 @@ class BamlHttpRequestClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    async def Chat(self, history: typing.List["types.Message"],user_message: str,
+    async def Clarify(self, field: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
-        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Chat", args={
-            "history": history,"user_message": user_message,
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Clarify", args={
+            "field": field,
         }, mode="request")
         return __result__
-    async def Chat2(self, history: typing.List["types.Message"],user_message: str,
+    async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
-        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Chat2", args={
-            "history": history,"user_message": user_message,
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Extract", args={
+            "history": history,"user_message": user_message,"today": today,
+        }, mode="request")
+        return __result__
+    async def RunAgent(self, history: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="RunAgent", args={
+            "history": history,
         }, mode="request")
         return __result__
     
@@ -175,18 +209,25 @@ class BamlHttpStreamRequestClient:
     def __init__(self, options: DoNotUseDirectlyCallManager):
         self.__options = options
 
-    async def Chat(self, history: typing.List["types.Message"],user_message: str,
+    async def Clarify(self, field: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
-        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Chat", args={
-            "history": history,"user_message": user_message,
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Clarify", args={
+            "field": field,
         }, mode="stream")
         return __result__
-    async def Chat2(self, history: typing.List["types.Message"],user_message: str,
+    async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
-        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Chat2", args={
-            "history": history,"user_message": user_message,
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Extract", args={
+            "history": history,"user_message": user_message,"today": today,
+        }, mode="stream")
+        return __result__
+    async def RunAgent(self, history: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="RunAgent", args={
+            "history": history,
         }, mode="stream")
         return __result__
     
