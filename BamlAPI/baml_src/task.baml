@@ -1,6 +1,9 @@
 enum Objective {
   Chat @description(#"The user's intention is to chat"#)
-  CreateEvent @description(#"The user's intention is to create a new task."#)
+  CreateEvent @description(#"The user's intention is to create a new task"#)
+  QueryEvent @description(#"The user's intention is to search for specific event"#)
+  DeleteEvent @description(#"The user's intention is to delete an event"#)
+  UpdateEvent @description(#"The user's intention is to update an event"#)
   //UpdateEvent @description(#"The user's intention is to update an existing task."#)
 }
 
@@ -13,7 +16,7 @@ class Task {
 }
 
 class Result {
-  objectives Objective[] @description(#"The user's objectives. One of: Chat, CreateEvent."#)
+  objectives Objective[] @description(#"The user's objectives. One of: Chat, CreateEvent, QueryEvent."#)
   tasks Task[]
   message string? @description(#"Chat reply if any objective is Chat"#)
 }

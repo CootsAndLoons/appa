@@ -43,6 +43,9 @@ def all_succeeded(checks: typing.Dict[CheckName, Check]) -> bool:
 class Objective(str, Enum):
     Chat = "Chat"
     CreateEvent = "CreateEvent"
+    QueryEvent = "QueryEvent"
+    DeleteEvent = "DeleteEvent"
+    UpdateEvent = "UpdateEvent"
 
 # #########################################################################
 # Generated classes (6)
@@ -61,7 +64,7 @@ class Question(BaseModel):
     message: str
 
 class Result(BaseModel):
-    objectives: typing.List[Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent.')
+    objectives: typing.List[Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent, QueryEvent.')
     tasks: typing.List["Task"]
     message: typing.Optional[str] = Field(default=None, description='Chat reply if any objective is Chat')
 

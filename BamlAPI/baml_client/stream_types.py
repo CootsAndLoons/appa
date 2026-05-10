@@ -39,7 +39,7 @@ class Question(BaseModel):
     message: typing.Optional[str] = None
 
 class Result(BaseModel):
-    objectives: typing.List[types.Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent.')
+    objectives: typing.List[types.Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent, QueryEvent.')
     tasks: typing.List["Task"]
     message: typing.Optional[str] = Field(default=None, description='Chat reply if any objective is Chat')
 
