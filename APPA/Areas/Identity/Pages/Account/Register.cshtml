@@ -4,12 +4,17 @@
     ViewData["Title"] = "Register";
 }
 
-<h1>@ViewData["Title"]</h1>
+<head>
+    <link rel="stylesheet" href="~/css/Register.css" asp-append-version="true" />
+
+</head>
+
+<h1 style="color: #3CB0D7;">@ViewData["Title"]</h1>
 
 <div class="row">
     <div class="col-md-6">
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="box1">
+            <h2 style="color: #3CB0D7;">Create a new account.</h2>
             <hr />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             
@@ -42,12 +47,13 @@
                 <label asp-for="Input.Gender">Gender</label>
                 <span asp-validation-for="Input.Gender" class="text-danger"></span>
             </div>
-            
+
             <div class="form-floating mb-3">
                 <input asp-for="Input.Birthday" class="form-control" type="date" aria-required="true" />
                 <label asp-for="Input.Birthday">Birthday</label>
                 <span asp-validation-for="Input.Birthday" class="text-danger"></span>
             </div>
+          
             
             <div class="form-floating mb-3">
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
@@ -61,14 +67,20 @@
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
             
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary" style="background-color: #12648A; color: #030117;">Register</button>
         </form>
     </div>
-    <div class="col-md-6 col-md-offset-2">
-       
-    </div>
+    <div class="col-md-6 col-md-offset-2" style="display:flex; align-items:center; justify-content:center;">
+        <div id="zodiac-display" style="display:none; text-align:center;">
+            <img id="zodiac-img" alt="Your zodiac sign" />
+            <p id="zodiac-name" style="font-size:1.2rem;"></p>
+        </div>
+    </div> 
 </div>
+
+
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="/js/zodiaclogic.js"></script>
 }
