@@ -15,16 +15,16 @@ public class TaskEvent
     public ApplicationUser? User { get; set; }
 
     [Required]
-    public string What { get; set; }
+    public string? Title { get; set; }
 
     [Required]
-    public string Objective { get; set; }
+    public string? Objective { get; set; }
 
-    public string? Who { get; set; }
+    public List<string?> Who { get; set; }
 
     public string? Where { get; set; }
 
-    public string? When { get; set; }
-
+    public DateTime? StartTime { get; set; }
+    public DateTime? EndTime { get; set; }
     public bool IsCompleted { get; set; }
 }

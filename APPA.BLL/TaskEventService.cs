@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using APPA.DAL;
 using APPA.Domain;
+using Microsoft.AspNetCore.Http;
 
 namespace APPA.BLL;
 
@@ -57,13 +58,36 @@ public class TaskEventService
                         return chatResponse?.message ?? "No message";
                     }
                 */
-                System.Console.WriteLine(response);
                 AiResponse result = await response.Content.ReadFromJsonAsync<AiResponse>();
                 List<string> intents = result.Answer.Response.Objectives;
+                List<TaskItem> taskevents = result.Answer.Response.Tasks;
                 foreach (string item in intents)
                 {
-                    Console.WriteLine(item);
+                    switch (item)
+                    {
+                        case "CreateEvent":
+                            foreach (var taskevent in taskevents)
+                            {
+                                var newtask = new TaskEvent
+                                {
+                                    UserId = userId,
+                                    Title = taskevent.What,
+                                    Objective = item,
+                                    Who = taskevent.Who,
+                                    Where = taskevent.Where,
+                                    StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : (DateTime?)null,
+                                    EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : (DateTime?)null,
+                                    IsCompleted = false
+                                };
+                                await _taskEventRepository.AddAsync(newtask);
+                                Console.WriteLine("yipeeee");
+                            }
+                            break;
+
+
+                    }
                 }
+
 
 
                 return result.Answer.Response.Message ?? "Empty response.";
