@@ -94,15 +94,15 @@ client<llm> CustomHaiku {
 // }
 
 // Example Ollama client for local models (uncomment to use)
-// client<llm> CustomOllama {
-//   provider openai-generic
-//   options {
-//     base_url "http://localhost:11434/v1"
-//     model "llama4"
-//     default_role "user" // Most local models prefer the user role
-//     // No API key needed for local Ollama
-//   }
-// }
+client<llm> CustomOllama1 {
+  provider openai-generic
+  options {
+    base_url "http://localhost:11434/v1"
+    model "llama3.2"
+    default_role "user" // Most local models prefer the user role
+    // No API key needed for local Ollama
+  }
+}
 
 // https://docs.boundaryml.com/docs/snippets/clients/round-robin
 client<llm> CustomFast {

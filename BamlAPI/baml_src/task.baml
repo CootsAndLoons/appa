@@ -31,7 +31,7 @@ class Message {
 }
 
 function Extract(history: Message[], user_message: string, today: string) -> Result{
-  client CustomOllama 
+  client CustomOllama1 
   prompt #"
     You are a smart assistant that parses a user's natural language message
     into a structured calendar intent. Use the conversation history for context.
@@ -48,7 +48,7 @@ function Extract(history: Message[], user_message: string, today: string) -> Res
 }
 
 function Clarify(field: string) -> Question{
-  client CustomOllama 
+  client CustomOllama1 
   prompt #"
     The following field was missed by the user, please ask him a question to clarify. 
     {{field}}

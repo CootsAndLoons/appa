@@ -4,6 +4,8 @@ using System.Text.Json;
 using APPA.DAL;
 using APPA.Domain;
 using Microsoft.AspNetCore.Http;
+using Microsoft.CodeAnalysis.Elfie.Serialization;
+using NuGet.Common;
 
 namespace APPA.BLL;
 
@@ -11,11 +13,14 @@ public class TaskEventService
 {
     private readonly HttpClient _httpClient;
     private readonly TaskEventRepository _taskEventRepository;
+    private readonly EmbeddingService _embeddingService;
     public AiResponse? AiResult { get; set; }
-    public TaskEventService(TaskEventRepository taskEventRepository, HttpClient httpClient)
+    public TaskEventService(TaskEventRepository taskEventRepository, HttpClient httpClient, EmbeddingService embeddingService)
     {
         _taskEventRepository = taskEventRepository;
         _httpClient = httpClient;
+        _embeddingService = embeddingService;
+
     }
 
     public async Task<string> HandleUserInput(string input, string userId)
@@ -27,37 +32,7 @@ public class TaskEventService
             var response = await _httpClient.PostAsJsonAsync("Create/", requestBody);
             if (response.IsSuccessStatusCode)
             {
-                /*
-                    var content = await response.Content.ReadAsStringAsync();
-                    using var doc = JsonDocument.Parse(content);
-                    var answerElement = doc.RootElement.GetProperty("answer");
-                    var answerJson = answerElement.GetRawText();
-                    if (answerElement.TryGetProperty("objective", out var objectiveElement))
-                    {
-                        var createResponse = JsonSerializer.Deserialize<CreateEventResponse>(answerJson);
-                        if (createResponse != null)
-                        {
-                            var taskEvent = new TaskEvent
-                            {
-                                UserId = userId,
-                                What = createResponse.what,
-                                Objective = createResponse.objective,
-                                Who = string.Join(", ", createResponse.who ?? []),
-                                Where = createResponse.where,
-                                When = createResponse.when,
-                                IsCompleted = false
-                            };
 
-                            await _taskEventRepository.AddAsync(taskEvent);
-                            return $"Event created: {taskEvent.What}";
-                        }
-                    }
-                    else if (answerElement.TryGetProperty("message", out var messageElement))
-                    {
-                        var chatResponse = JsonSerializer.Deserialize<ChatResponse>(answerJson);
-                        return chatResponse?.message ?? "No message";
-                    }
-                */
                 AiResponse result = await response.Content.ReadFromJsonAsync<AiResponse>();
                 List<string> intents = result.Answer.Response.Objectives;
                 List<TaskItem> taskevents = result.Answer.Response.Tasks;
@@ -71,13 +46,15 @@ public class TaskEventService
                                 var newtask = new TaskEvent
                                 {
                                     UserId = userId,
-                                    Title = taskevent.What,
+                                    Title = taskevent.What ?? "soccer game",
                                     Objective = item,
-                                    Who = taskevent.Who,
-                                    Where = taskevent.Where,
-                                    StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : (DateTime?)null,
-                                    EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : (DateTime?)null,
-                                    IsCompleted = false
+                                    Who = taskevent.Who ?? ["mom"],
+                                    Where = taskevent.Where ?? "Eindhoven",
+                                    StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
+                                    EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
+                                    IsCompleted = false,
+                                    Embedding = await _embeddingService.Embed($"Title:{taskevent.What} Participants: {taskevent.Who} Location: {taskevent.Where} Start time: {taskevent.StartTime} End time: {taskevent.EndTime}")
+
                                 };
                                 await _taskEventRepository.AddAsync(newtask);
                                 Console.WriteLine("yipeeee");
