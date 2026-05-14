@@ -24,7 +24,11 @@ public class TaskEvent
 
     public string? Where { get; set; }
 
-    public string? When { get; set; }
+    public string? When { get; set; } //no longer used, could be deleted from DB and this model but that requires EntityFramework migrations
 
     public bool IsCompleted { get; set; }
+
+    public DateTime StartTime { get; set; }
+
+    public DateTime EndTime {  get; set; }
 }

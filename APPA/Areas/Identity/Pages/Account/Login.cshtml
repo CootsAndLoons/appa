@@ -1,6 +1,12 @@
 ﻿@page
 @model LoginModel
+@{
+    Layout = null;
+}
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="~/css/site.css" />
 <link rel="stylesheet" href="~/css/login.css" />
+
 @{
     ViewData["Title"] = "Log in";
 }
@@ -11,7 +17,7 @@
         <section>
             <div class="form-box">
                 <form id="account" method="post">
-                <h2>Use a local account to log in.</h2>
+                <h2>Log in using your account</h2>
                 <hr />
                 <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
                 <div class="form-floating mb-3">
@@ -47,8 +53,7 @@
             </form>
         </section>
     </div>
-    <div class="col-md-6 col-md-offset-2">
-    </div>
+    
 </div>
 
 @section Scripts {

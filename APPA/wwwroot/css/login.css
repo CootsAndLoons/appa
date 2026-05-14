@@ -1,87 +1,89 @@
-﻿:root {
-    --color-black: #030117;
-    --color-purple: #1D013C;
-    --color-dark-green: #07282D;
-    --color-green: #0F4341;
-    --color-light-green: #44806C;
-    --color-dark-blue: #12648A;
-    --color-light-blue: #3CB0D7;
+:root {
+  --color-black: #030117;
+  --color-purple: #1d013c;
+  --color-dark-green: #07282d;
+  --color-green: #0f4341;
+  --color-light-green: #44806c;
+  --color-dark-blue: #12648a;
+  --color-light-blue: #3cb0d7;
 }
 
 body {
-    background-image: url('/images/login-background.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    min-height: 100vh;
+  background-image: url("/images/login-background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 .form-box {
-    background-color: transparent;
-    padding: 25px;
-    border-radius: 10px;
+  background-color: transparent;
+  padding: 25px;
+  border-radius: 10px;
 }
 
 h1 {
-    color: var(--color-light-blue);
+  color: var(--color-light-blue);
 }
 
 h2 {
-    color: var(--color-light-blue);
+  color: var(--color-light-blue);
 }
 
 /* Form Control Styling */
-.form-control, .form-select {
-    background-color: white !important;
-    color: var(--color-black) !important;
-    border-color: var(--color-dark-blue) !important;
+.form-control,
+.form-select {
+  background-color: white !important;
+  color: var(--color-black) !important;
+  border-color: var(--color-dark-blue) !important;
 }
 
 .form-floating label {
-    color: var(--color-light-green);
+  color: var(--color-light-green);
 }
 
-.form-control:focus, .form-select:focus {
-    background-color: white !important;
-    color: var(--color-black) !important;
-    border-color: var(--color-dark-blue) !important;
-    box-shadow: 0 0 0 0.2rem var(--color-purple) !important;
+.form-control:focus,
+.form-select:focus {
+  background-color: white !important;
+  color: var(--color-black) !important;
+  border-color: var(--color-dark-blue) !important;
+  box-shadow: 0 0 0 0.2rem var(--color-purple) !important;
 }
 
 .form-control:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0px 1000px white inset !important;
-    -webkit-text-fill-color: var(--color-black) !important;
+  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
+  -webkit-text-fill-color: var(--color-black) !important;
 }
 
 /* Button styling to match registration */
 .btn-primary {
-    background-color: var(--color-dark-blue);
-    border-color: var(--color-dark-blue);
-    color: var(--color-black);
+  background-color: var(--color-dark-blue);
+  border-color: var(--color-dark-blue);
+  color: var(--color-black);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-light-blue);
-    border-color: var(--color-light-blue);
-    color: var(--color-black);
+  background-color: var(--color-light-blue);
+  border-color: var(--color-light-blue);
+  color: var(--color-black);
 }
 
 /* Link styling */
 a {
-    color: var(--color-light-blue);
+  color: var(--color-light-blue);
 }
 
 a:hover {
-    color: var(--color-light-green);
+  color: var(--color-light-green);
 }
 
 /* Text styling */
 .text-danger {
-    color: #dc3545 !important;
+  color: #dc3545 !important;
 }
 
 hr {
-    border-color: var(--color-light-green);
-    opacity: 0.5;
+  border-color: var(--color-light-green);
+  opacity: 0.5;
 }
