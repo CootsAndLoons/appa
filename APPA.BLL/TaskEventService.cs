@@ -53,8 +53,12 @@ public class TaskEventService
                                     StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
                                     EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
                                     IsCompleted = false,
-                                    Embedding = await _embeddingService.Embed($"Title:{taskevent.What} Participants: {taskevent.Who} Location: {taskevent.Where} Start time: {taskevent.StartTime} End time: {taskevent.EndTime}")
-
+                                    Embedding = await _embeddingService.Embed(
+                                                                                $"Task: {taskevent.What} " +
+                                                                                $"Location: {taskevent.Where} " +
+                                                                                $"Participants: {string.Join(", ", taskevent.Who)} " +
+                                                                                $"Time: {taskevent.StartTime:yyyy-MM-dd HH:mm} - {taskevent.EndTime:yyyy-MM-dd HH:mm}"
+                                                                            )
                                 };
                                 await _taskEventRepository.AddAsync(newtask);
                                 Console.WriteLine("yipeeee");
