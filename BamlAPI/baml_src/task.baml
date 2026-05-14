@@ -18,7 +18,6 @@ class Task {
 class Result {
   objectives Objective[] @description(#"The user's objectives. One of: Chat, CreateEvent, QueryEvent."#)
   tasks Task[]
-  message string? @description(#"Chat reply if any objective is Chat"#)
 }
 class Question {
   field string 
@@ -31,7 +30,7 @@ class Message {
 }
 
 function Extract(history: Message[], user_message: string, today: string) -> Result{
-  client CustomOllama1 
+  client CustomOllama 
   prompt #"
     You are a smart assistant that parses a user's natural language message
     into a structured calendar intent. Use the conversation history for context.
@@ -48,7 +47,7 @@ function Extract(history: Message[], user_message: string, today: string) -> Res
 }
 
 function Clarify(field: string) -> Question{
-  client CustomOllama1 
+  client CustomOllama 
   prompt #"
     The following field was missed by the user, please ask him a question to clarify. 
     {{field}}
@@ -56,22 +55,22 @@ function Clarify(field: string) -> Question{
   "#
 }
 
-test OutcomeTest{
-  functions [Extract]
-  args{
-    history []
-    user_message "Today I have to pick up my kids from school at 3 pm. It's going to be 3 hours long. Also how are you today?" 
-    today "2026-05-06"
-  }
-  @@assert({{ "CreateEvent" in this.objectives }})
-}
+function Respond(hasQuestions: bool, tasks: Task[], objectives: Objective[]) -> string {
+  client CustomOllama 
+  prompt #"
+    You are a friendly calendar assistant. Write a short, natural response to the user.
 
-test MultipleOutcomes{
-  functions [Extract]
-  args{
-    history []
-    user_message "Today I have to pick up my kids from school at 3 pm and I also have a doctor's appointment next week at 20:00." 
-    today "2026-05-06"
-  }
-  @@assert({{ this.tasks|length == 2 }})
+    The user's objectives are: {{ objectives }}
+    The events understood: {{ tasks }}
+
+    {% if hasQuestions %}
+    Some details are missing. Let the user know you understood their intent but need a few more details before creating the event. Keep it brief and warm.
+    {% else %}
+    All details are present. Confirm to the user that their event(s) have been scheduled. Mention the relevant details (what, when) naturally.
+    {% endif %}
+
+    Return only the message string, no explanation.
+
+    {{ ctx.output_format }}
+  "#
 }

@@ -35,6 +35,12 @@ class LlmResponseParser:
         __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Extract", llm_response=llm_response, mode="request")
         return typing.cast(types.Result, __result__)
 
+    def Respond(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> str:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Respond", llm_response=llm_response, mode="request")
+        return typing.cast(str, __result__)
+
     def RunAgent(
         self, llm_response: str, baml_options: BamlCallOptions = {},
     ) -> types.AgentResponse:
@@ -61,10 +67,16 @@ class LlmStreamParser:
         __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Extract", llm_response=llm_response, mode="stream")
         return typing.cast(stream_types.Result, __result__)
 
+    def Respond(
+        self, llm_response: str, baml_options: BamlCallOptions = {},
+    ) -> str:
+        __result__ = self.__options.merge_options(baml_options).parse_response(function_name="Respond", llm_response=llm_response, mode="stream")
+        return typing.cast(str, __result__)
+
     def RunAgent(
         self, llm_response: str, baml_options: BamlCallOptions = {},
     ) -> stream_types.AgentResponse:
         __result__ = self.__options.merge_options(baml_options).parse_response(function_name="RunAgent", llm_response=llm_response, mode="stream")
         return typing.cast(stream_types.AgentResponse, __result__)
 
-    
+    

@@ -41,7 +41,6 @@ class Question(BaseModel):
 class Result(BaseModel):
     objectives: typing.List[types.Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent, QueryEvent.')
     tasks: typing.List["Task"]
-    message: typing.Optional[str] = Field(default=None, description='Chat reply if any objective is Chat')
 
 class Task(BaseModel):
     who: typing.Optional[typing.List[str]] = Field(default=None, description='People involved. Empty array if not mentioned.')

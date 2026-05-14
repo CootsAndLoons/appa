@@ -122,6 +122,20 @@ class BamlSyncClient:
                 "history": history,"user_message": user_message,"today": today,
             })
             return typing.cast(types.Result, __result__.cast_to(types, types, stream_types, False, __runtime__))
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[types.Objective],
+        baml_options: BamlCallOptions = {},
+    ) -> str:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            __stream__ = self.stream.Respond(hasQuestions=hasQuestions,tasks=tasks,objectives=objectives,
+                baml_options=baml_options)
+            return __stream__.get_final_response()
+        else:
+            # Original non-streaming code
+            __result__ = self.__options.merge_options(baml_options).call_function_sync(function_name="Respond", args={
+                "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,
+            })
+            return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
     def RunAgent(self, history: str,
         baml_options: BamlCallOptions = {},
     ) -> types.AgentResponse:
@@ -169,6 +183,18 @@ class BamlStreamClient:
           lambda x: typing.cast(types.Result, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[types.Objective],
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlSyncStream[str, str]:
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_sync_stream(function_name="Respond", args={
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,
+        })
+        return baml_py.BamlSyncStream[str, str](
+          __result__,
+          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
+          __ctx__,
+        )
     def RunAgent(self, history: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlSyncStream[stream_types.AgentResponse, types.AgentResponse]:
@@ -203,6 +229,13 @@ class BamlHttpRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="request")
         return __result__
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[types.Objective],
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Respond", args={
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,
+        }, mode="request")
+        return __result__
     def RunAgent(self, history: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
@@ -232,6 +265,13 @@ class BamlHttpStreamRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="stream")
         return __result__
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[types.Objective],
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Respond", args={
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,
+        }, mode="stream")
+        return __result__
     def RunAgent(self, history: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
@@ -241,4 +281,4 @@ class BamlHttpStreamRequestClient:
         return __result__
     
 
-b = BamlSyncClient(DoNotUseDirectlyCallManager({}))
+b = BamlSyncClient(DoNotUseDirectlyCallManager({}))
