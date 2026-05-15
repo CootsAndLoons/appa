@@ -260,7 +260,7 @@ class ResultAst:
     def __init__(self, tb: type_builder.TypeBuilder):
         _tb = tb._tb # type: ignore (we know how to use this private attribute)
         self._bldr = _tb.class_("Result")
-        self._properties: typing.Set[str] = set([  "objectives",  "tasks",  ])
+        self._properties: typing.Set[str] = set([  "objectives",  "create_tasks",  "update_tasks",  "delete_tasks",  "query_tasks",  ])
         self._props = ResultProperties(self._bldr, self._properties)
 
     def type(self) -> baml_py.FieldType:
@@ -293,8 +293,20 @@ class ResultProperties:
         return type_builder.ClassPropertyViewer(self.__bldr.property("objectives"))
     
     @property
-    def tasks(self) -> type_builder.ClassPropertyViewer:
-        return type_builder.ClassPropertyViewer(self.__bldr.property("tasks"))
+    def create_tasks(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("create_tasks"))
+    
+    @property
+    def update_tasks(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("update_tasks"))
+    
+    @property
+    def delete_tasks(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("delete_tasks"))
+    
+    @property
+    def query_tasks(self) -> type_builder.ClassPropertyViewer:
+        return type_builder.ClassPropertyViewer(self.__bldr.property("query_tasks"))
     
     
 

@@ -64,8 +64,11 @@ class Question(BaseModel):
     message: str
 
 class Result(BaseModel):
-    objectives: typing.List[Objective] = Field(description='The user\'s objectives. One of: Chat, CreateEvent, QueryEvent.')
-    tasks: typing.List["Task"]
+    objectives: typing.List[Objective]
+    create_tasks: typing.List["Task"] = Field(description='Tasks the user wants to create')
+    update_tasks: typing.List["Task"] = Field(description='Tasks the user wants to update')
+    delete_tasks: typing.List["Task"] = Field(description='Tasks the user wants to delete')
+    query_tasks: typing.List["Task"] = Field(description='Tasks the user wants to list')
 
 class Task(BaseModel):
     who: typing.Optional[typing.List[str]] = Field(default=None, description='People involved. Empty array if not mentioned.')

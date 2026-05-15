@@ -4,7 +4,6 @@ enum Objective {
   QueryEvent @description(#"The user's intention is to search for specific event"#)
   DeleteEvent @description(#"The user's intention is to delete an event"#)
   UpdateEvent @description(#"The user's intention is to update an event"#)
-  //UpdateEvent @description(#"The user's intention is to update an existing task."#)
 }
 
 class Task {
@@ -16,9 +15,13 @@ class Task {
 }
 
 class Result {
-  objectives Objective[] @description(#"The user's objectives. One of: Chat, CreateEvent, QueryEvent."#)
-  tasks Task[]
+  objectives Objective[]
+  create_tasks Task[] @description(#"Tasks the user wants to create"#)
+  update_tasks Task[] @description(#"Tasks the user wants to update"#)
+  delete_tasks Task[] @description(#"Tasks the user wants to delete"#)
+  query_tasks Task[] @description(#"Tasks the user wants to list"#)
 }
+
 class Question {
   field string 
   message string  
@@ -35,6 +38,13 @@ function Extract(history: Message[], user_message: string, today: string) -> Res
     You are a smart assistant that parses a user's natural language message
     into a structured calendar intent. Use the conversation history for context.
     Today's date is: {{today}}
+
+    Classify each event into the correct list:
+    - create_tasks: new events the user wants to add
+    - update_tasks: existing events the user wants to modify
+    - delete_tasks: existing events the user wants to remove
+    - query_tasks: existing events the user wawnts to list
+
     History:
     {% for msg in history %}
     {{ msg.role }}: {{ msg.content }}
@@ -55,13 +65,15 @@ function Clarify(field: string) -> Question{
   "#
 }
 
-function Respond(hasQuestions: bool, tasks: Task[], objectives: Objective[]) -> string {
+function Respond(hasQuestions: bool, tasks: Task[]) -> string {
   client CustomOllama 
   prompt #"
     You are a friendly calendar assistant. Write a short, natural response to the user.
 
-    The user's objectives are: {{ objectives }}
-    The events understood: {{ tasks }}
+    The events understood:
+    {% for task in tasks %}
+    - {{ task.what }} at {{ task.start_time }}
+    {% endfor %}
 
     {% if hasQuestions %}
     Some details are missing. Let the user know you understood their intent but need a few more details before creating the event. Keep it brief and warm.
