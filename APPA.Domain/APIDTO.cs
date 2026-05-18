@@ -28,32 +28,32 @@ public record class AiResponse
 
 public class Answer
 {
-    [JsonPropertyName("response")]
-    public Response Response { get; set; }
-
-    [JsonPropertyName("Questions")]
-    public List<Question> Questions { get; set; }
-}
-
-public class Response
-{
-    [JsonPropertyName("objectives")]
-    public List<string> Objectives { get; set; }
-
-    [JsonPropertyName("tasks")]
-    public List<TaskItem> Tasks { get; set; }
+    [JsonPropertyName("ParsedTasks")]
+    public List<ParsedTask> ParsedTasks { get; set; }
 
     [JsonPropertyName("message")]
     public string? Message { get; set; }
 }
 
+public class ParsedTask
+{
+    [JsonPropertyName("Objective")]
+    public string Objective { get; set; }
+
+    [JsonPropertyName("task")]
+    public TaskItem Task { get; set; }
+
+    [JsonPropertyName("questions")]
+    public List<Question> Questions { get; set; }
+}
+
 public class TaskItem
 {
     [JsonPropertyName("who")]
-    public List<string> Who { get; set; }
+    public List<string>? Who { get; set; }
 
     [JsonPropertyName("what")]
-    public string What { get; set; }
+    public string? What { get; set; }
 
     [JsonPropertyName("where")]
     public string? Where { get; set; }

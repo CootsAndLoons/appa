@@ -29,49 +29,47 @@ public class TaskEventService
         {
             // don't forget to do the history
             var requestBody = new AiRequest { Prompt = input, History = [] };
-            var response = await _httpClient.PostAsJsonAsync("Create/", requestBody);
+            var response = await _httpClient.PostAsJsonAsync("Parse/", requestBody);
             if (response.IsSuccessStatusCode)
             {
-
+                Console.WriteLine("Yipepeeeee");
                 AiResponse result = await response.Content.ReadFromJsonAsync<AiResponse>();
-                List<string> intents = result.Answer.Response.Objectives;
-                List<TaskItem> taskevents = result.Answer.Response.Tasks;
-                foreach (string item in intents)
+
+                foreach (var parsed in result.Answer.ParsedTasks)
                 {
-                    switch (item)
+                    if (parsed.Questions.Count > 0)
+                        continue;
+
+                    var taskevent = parsed.Task;
+                    switch (parsed.Objective)
                     {
                         case "CreateEvent":
-                            foreach (var taskevent in taskevents)
+                            Console.WriteLine("---------");
+                            Console.WriteLine(userId);
+                            Console.WriteLine("---------");
+                            var newtask = new TaskEvent
                             {
-                                var newtask = new TaskEvent
-                                {
-                                    UserId = userId,
-                                    Title = taskevent.What ?? "soccer game",
-                                    Objective = item,
-                                    Who = taskevent.Who ?? ["mom"],
-                                    Where = taskevent.Where ?? "Eindhoven",
-                                    StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
-                                    EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
-                                    IsCompleted = false,
-                                    Embedding = await _embeddingService.Embed(
-                                                                                $"Task: {taskevent.What} " +
-                                                                                $"Location: {taskevent.Where} " +
-                                                                                $"Participants: {string.Join(", ", taskevent.Who)} " +
-                                                                                $"Time: {taskevent.StartTime:yyyy-MM-dd HH:mm} - {taskevent.EndTime:yyyy-MM-dd HH:mm}"
-                                                                            )
-                                };
-                                await _taskEventRepository.AddAsync(newtask);
-                                Console.WriteLine("yipeeee");
-                            }
+                                UserId = userId,
+                                Title = taskevent.What,
+                                Objective = parsed.Objective,
+                                Who = taskevent.Who ?? [],
+                                Where = taskevent.Where,
+                                StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
+                                EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
+                                IsCompleted = false,
+                                Embedding = await _embeddingService.Embed(
+                                    $"Task: {taskevent.What} " +
+                                    $"Location: {taskevent.Where} " +
+                                    $"Participants: {string.Join(", ", taskevent.Who ?? [])} " +
+                                    $"Time: {taskevent.StartTime:yyyy-MM-dd HH:mm} - {taskevent.EndTime:yyyy-MM-dd HH:mm}"
+                                )
+                            };
+                            await _taskEventRepository.AddAsync(newtask);
                             break;
-
-
                     }
                 }
 
-
-
-                return result.Answer.Response.Message ?? "Empty response.";
+                return result.Answer.Message ?? "Empty response.";
             }
             return "Sorry, I couldn't process your request.";
         }
