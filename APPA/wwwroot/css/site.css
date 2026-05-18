@@ -8,6 +8,13 @@
     --color-light-blue: #3CB0D7;
 }
 
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+}
+
 /* Navbar styling */
 .navbar-custom {
     background: var(--color-dark-green) !important;
@@ -40,7 +47,8 @@
 }
 
 html {
-  font-size: 14px;
+    font-size: 14px;
+    scrollbar-width: none;
 }
 
 @media (min-width: 768px) {
@@ -76,6 +84,8 @@ body {
 /* SIDEBAR BASE */
 .sidebar {
     position: fixed;
+    display: flex;
+    flex-direction: column;
     top: 0;
     left: -250px; /* hidden off screen */
     width: 250px;
@@ -107,4 +117,44 @@ body {
     background: none;
     cursor: pointer;
     color: #3CB0D7;
+}
+
+.New-Chat-Button {
+    margin: 1rem;
+    align-self: center;
+    border-radius: 8px;
+    width: 40%;
+    height: 3rem;
+    color: var(--color-light-green);
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.New-Chat-Button:hover {
+    transform: scale(1.05);
+    opacity: 0.75;
+}
+
+.New-Chat-Button:active{
+    opacity: 0.5;
+}
+
+.Last-Chats {
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    height: 50%;
+}
+
+.Last-Chats-Title {
+    background-color: var(--color-dark-green);
+    color: var(--color-light-green);
+    border: 2px solid var(--color-green);
+    cursor: pointer;
+    padding: 3px;
+    transition: opacity 0.5s;
+}
+
+.Last-Chats-Title:hover{
+    opacity: 0.75;
 }
