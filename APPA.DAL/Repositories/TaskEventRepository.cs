@@ -14,9 +14,11 @@ public class TaskEventRepository
     private readonly AppaContext _appaContext;
     private readonly IConfiguration _configuration;
     private readonly EmbeddingEngine _embeddingEngine;
-    public TaskEventRepository(AppaContext appaContext)
+    public TaskEventRepository(AppaContext appaContext, IConfiguration configuration, EmbeddingEngine embeddingEngine)
     {
         _appaContext = appaContext;
+        _configuration = configuration;
+        _embeddingEngine = embeddingEngine;
     }
 
     public async Task AddAsync(TaskEvent taskEvent)
@@ -25,100 +27,91 @@ public class TaskEventRepository
         await _appaContext.SaveChangesAsync();
     }
 
-    public async Task<List<TaskEvent>> GetTasks(
-        string? what,
-        string? who,
-        DateTime? startTime,
-        DateTime? endTime,
-        string? location)
+    public async Task<List<TaskEvent>> GetTasks(TaskItem taskItem)
     {
-        var sql = @"SELECT Id, UserId, Title, Objective, Who, ""Where"", StartTime, EndTime, IsCompleted 
-                FROM Taskitems e WHERE 1=1";
+        var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
+                FROM ""Taskitems"" e WHERE 1=1";
 
-        string[]? whoArray = null;
-
-        if (!string.IsNullOrWhiteSpace(who))
+        string[]? whoArray = taskItem.Who?.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+        if (whoArray != null && whoArray.Length > 0)
         {
-            sql += " AND e.\"Who\" && @who ";
-
-            whoArray = who
-                .Split(',', StringSplitOptions.RemoveEmptyEntries)
-                .Select(x => x.Trim())
-                .ToArray();
+            sql += @" AND e.""Who"" && @who ";
         }
 
-        if (!string.IsNullOrWhiteSpace(location))
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
         {
-            sql += " AND e.Where ILIKE @location ";
+            sql += @" AND e.""Where"" ILIKE @location ";
         }
 
-        if (startTime.HasValue)
-            sql += " AND e.EndTime >= @startTime ";
+        if (taskItem.StartTime.HasValue)
+            sql += @" AND e.""EndTime"" >= @startTime ";
 
-        if (endTime.HasValue)
-            sql += " AND e.StartTime <= @endTime ";
+        if (taskItem.EndTime.HasValue)
+            sql += @" AND e.""StartTime"" <= @endTime ";
 
-        bool useVector = !string.IsNullOrWhiteSpace(what);
+        bool useVector = !string.IsNullOrWhiteSpace(taskItem.What);
 
         if (useVector)
         {
-            sql += " ORDER BY e.embedding <=> @embedding ";
+            sql += @" ORDER BY e.""Embedding"" <=> @embedding ";
             sql += " LIMIT 3";
         }
         else
         {
-            sql += " ORDER BY e.StartTime ASC ";
+            sql += @" ORDER BY e.""StartTime"" ASC ";
         }
-        await using var connection =
-            new NpgsqlConnection(_configuration.GetConnectionString("DefaultConnection"));
-
-        await connection.OpenAsync();
+        // we use a builder because the standard NpgsqlConnection() doesn't know about extensions and here we are using vector
+        var dataSourceBuilder = new NpgsqlDataSourceBuilder(_configuration.GetConnectionString("DefaultConnection"));
+        dataSourceBuilder.UseVector();
+        await using var dataSource = dataSourceBuilder.Build();
+        await using var connection = await dataSource.OpenConnectionAsync();
 
         await using var cmd = new NpgsqlCommand(sql, connection);
 
         if (whoArray != null)
             cmd.Parameters.AddWithValue("who", whoArray);
 
-        if (!string.IsNullOrWhiteSpace(location))
-            cmd.Parameters.AddWithValue("location", $"%{location.ToLower()}%");
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
+            cmd.Parameters.AddWithValue("location", $"%{taskItem.Where.ToLower()}%");
 
-        if (startTime.HasValue)
-            cmd.Parameters.AddWithValue("startTime", startTime.Value);
+        if (taskItem.StartTime.HasValue)
+            cmd.Parameters.AddWithValue("startTime", taskItem.StartTime.Value);
 
-        if (endTime.HasValue)
-            cmd.Parameters.AddWithValue("endTime", endTime.Value);
+        if (taskItem.EndTime.HasValue)
+            cmd.Parameters.AddWithValue("endTime", taskItem.EndTime.Value);
 
         if (useVector)
         {
             var parts = new List<string>();
 
-            if (!string.IsNullOrWhiteSpace(what))
-                parts.Add($"Task: {what}");
+            if (!string.IsNullOrWhiteSpace(taskItem.What))
+                parts.Add($"Task: {taskItem.What}");
 
-            if (!string.IsNullOrWhiteSpace(who))
-                parts.Add($"Participants: {who}");
+            if (taskItem.Who != null && taskItem.Who.Count > 0)
+            {
+                parts.Add($" Participants: {string.Join(", ", taskItem.Who)}");
+            }
+            if (!string.IsNullOrWhiteSpace(taskItem.Where))
+                parts.Add($"Location: {taskItem.Where}");
 
-            if (!string.IsNullOrWhiteSpace(location))
-                parts.Add($"Location: {location}");
-
-            if (startTime.HasValue || endTime.HasValue)
+            if (taskItem.StartTime.HasValue || taskItem.EndTime.HasValue)
             {
                 string timeText;
 
-                if (startTime.HasValue && endTime.HasValue)
+                if (taskItem.StartTime.HasValue && taskItem.EndTime.HasValue)
                 {
                     timeText =
-                        $"Time: {startTime:yyyy-MM-dd HH:mm} - {endTime:yyyy-MM-dd HH:mm}";
+                        $"Time: {taskItem.StartTime:yyyy-MM-dd HH:mm} - {taskItem.EndTime:yyyy-MM-dd HH:mm}";
                 }
-                else if (startTime.HasValue)
+                else if (taskItem.StartTime.HasValue)
                 {
                     timeText =
-                        $"Time: {startTime:yyyy-MM-dd HH:mm}";
+                        $"Time: {taskItem.StartTime:yyyy-MM-dd HH:mm}";
                 }
                 else
                 {
                     timeText =
-                        $"Time: {endTime:yyyy-MM-dd HH:mm}";
+                        $"Time: {taskItem.EndTime:yyyy-MM-dd HH:mm}";
                 }
 
                 parts.Add(timeText);
@@ -127,7 +120,7 @@ public class TaskEventRepository
             var embeddingText = string.Join(" ", parts);
 
             var embeddingArray = await _embeddingEngine.Embed(embeddingText);
-            cmd.Parameters.AddWithValue("embedding", new Vector(embeddingArray));
+            cmd.Parameters.AddWithValue("embedding", new Vector(embeddingArray)).DataTypeName = "vector";
         }
 
         var results = new List<TaskEvent>();

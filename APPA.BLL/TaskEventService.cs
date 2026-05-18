@@ -37,9 +37,10 @@ public class TaskEventService
 
                 foreach (var parsed in result.Answer.ParsedTasks)
                 {
+                    /*
                     if (parsed.Questions.Count > 0)
                         continue;
-
+                    */
                     var taskevent = parsed.Task;
                     switch (parsed.Objective)
                     {
@@ -65,7 +66,17 @@ public class TaskEventService
                             break;
 
                         case "QueryEvent":
-                            Console.WriteLine("Querrryyryryr");
+                            /// RAG
+                            /// TF-IDF (not implemented W's)
+                            /// formula RRF_score = 1/(k + rank_from_embedding) + 1/(k + rank_from_tfidf)
+                            ///  cw 0.0325
+                            Console.WriteLine("we are here let's goooooo");
+                            Console.WriteLine("---------------------");
+                            List<TaskEvent> ragResults = await _taskEventRepository.GetTasks(parsed.Task);
+                            foreach (var item in ragResults)
+                            {
+                                Console.WriteLine(item.Title);
+                            }
                             break;
 
                     }
