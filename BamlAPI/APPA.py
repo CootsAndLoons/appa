@@ -19,29 +19,37 @@ class AiService:
             history=history, user_message=user_message, today=date_today
         )
 
+        task_groups = [
+            ("CreateEvent", response.create_tasks),
+            ("UpdateEvent", response.update_tasks),
+            ("DeleteEvent", response.delete_tasks),
+            ("QueryEvent", response.query_tasks),
+        ]
+
         tasks_with_questions = []
-
-        for task in response.create_tasks:
-            missing_fields = []
-            question_list = []
-            for key, value in vars(task).items():
-                if value is None:
-                    missing_fields.append(key)
-
-            if len(missing_fields) > 0:
-                for missing_field in missing_fields:
-                    question_list.append(self.b.Clarify(missing_field))
-                tasks_with_questions.append({"task": task, "questions": question_list})
-
-        # iterate over the other lists with different logic, discuss with group
+        for objective, tasks in task_groups:
+            for task in tasks:
+                # what are the missing fields
+                missing_fields = []
+                for k, v in vars(task).items():
+                    if v is None:
+                        missing_fields.append(k)
+                # write question for each field
+                questions = []
+                for field in missing_fields:
+                    print(field)
+                    questions.append(self.b.Clarify(field))
+                # json
+                tasks_with_questions.append(
+                    {
+                        "Objective": objective,
+                        "task": task,
+                        "questions": questions,
+                    }
+                )
 
         hasQuestions = any(len(item["questions"]) > 0 for item in tasks_with_questions)
-        all_tasks = (
-            response.create_tasks
-            + response.update_tasks
-            + response.delete_tasks
-            + response.query_tasks
-        )
+        all_tasks = [item["task"] for item in tasks_with_questions]
 
         message = self.b.Respond(
             hasQuestions=hasQuestions,
@@ -52,7 +60,6 @@ class AiService:
         history.append(Message(role="assistant", content=message))
 
         return {
-            "Objectives": response.objectives,
             "ParsedTasks": tasks_with_questions,
             "message": message,
         }
