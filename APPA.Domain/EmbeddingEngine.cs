@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace APPA.DAL
+namespace APPA.Domain
 {
-    public class EmbeddingService
+    public class EmbeddingEngine
     {
         private readonly HttpClient _http = new();
 

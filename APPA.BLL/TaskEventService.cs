@@ -13,14 +13,13 @@ public class TaskEventService
 {
     private readonly HttpClient _httpClient;
     private readonly TaskEventRepository _taskEventRepository;
-    private readonly EmbeddingService _embeddingService;
+    private readonly EmbeddingEngine _embeddingEngine;
     public AiResponse? AiResult { get; set; }
-    public TaskEventService(TaskEventRepository taskEventRepository, HttpClient httpClient, EmbeddingService embeddingService)
+    public TaskEventService(TaskEventRepository taskEventRepository, HttpClient httpClient, EmbeddingEngine embeddingEngine)
     {
         _taskEventRepository = taskEventRepository;
         _httpClient = httpClient;
-        _embeddingService = embeddingService;
-
+        _embeddingEngine = embeddingEngine;
     }
 
     public async Task<string> HandleUserInput(string input, string userId)
@@ -57,7 +56,7 @@ public class TaskEventService
                                 StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
                                 EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
                                 IsCompleted = false,
-                                Embedding = await _embeddingService.Embed(
+                                Embedding = await _embeddingEngine.Embed(
                                     $"Task: {taskevent.What} " +
                                     $"Location: {taskevent.Where} " +
                                     $"Participants: {string.Join(", ", taskevent.Who ?? [])} " +

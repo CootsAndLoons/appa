@@ -36,12 +36,12 @@ builder.Services.AddHttpClient("BamlAPI", client =>
 });
 
 builder.Services.AddScoped<TaskEventRepository>();
-builder.Services.AddScoped<EmbeddingService>();
+builder.Services.AddScoped<EmbeddingEngine>();
 builder.Services.AddScoped<TaskEventService>(provider =>
 {
     var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
     var repository = provider.GetRequiredService<TaskEventRepository>();
-    var embedding = provider.GetRequiredService<EmbeddingService>();
+    var embedding = provider.GetRequiredService<EmbeddingEngine>();
     var httpClient = httpClientFactory.CreateClient("BamlAPI");
     return new TaskEventService(repository, httpClient, embedding);
 });

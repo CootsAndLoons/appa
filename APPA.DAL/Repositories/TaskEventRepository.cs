@@ -13,7 +13,7 @@ public class TaskEventRepository
 {
     private readonly AppaContext _appaContext;
     private readonly IConfiguration _configuration;
-    private readonly EmbeddingService _embeddingService;
+    private readonly EmbeddingEngine _embeddingEngine;
     public TaskEventRepository(AppaContext appaContext)
     {
         _appaContext = appaContext;
@@ -126,7 +126,7 @@ public class TaskEventRepository
 
             var embeddingText = string.Join(" ", parts);
 
-            var embeddingArray = await _embeddingService.Embed(embeddingText);
+            var embeddingArray = await _embeddingEngine.Embed(embeddingText);
             cmd.Parameters.AddWithValue("embedding", new Vector(embeddingArray));
         }
 
