@@ -31,8 +31,9 @@ public class TaskEventService
             var response = await _httpClient.PostAsJsonAsync("Parse/", requestBody);
             if (response.IsSuccessStatusCode)
             {
-                Console.WriteLine("Yipepeeeee");
-                AiResponse result = await response.Content.ReadFromJsonAsync<AiResponse>();
+                var raw = await response.Content.ReadAsStringAsync();
+                Console.WriteLine("RAW JSON: " + raw);
+                AiResponse result = JsonSerializer.Deserialize<AiResponse>(raw);
 
                 foreach (var parsed in result.Answer.ParsedTasks)
                 {
@@ -43,9 +44,6 @@ public class TaskEventService
                     switch (parsed.Objective)
                     {
                         case "CreateEvent":
-                            Console.WriteLine("---------");
-                            Console.WriteLine(userId);
-                            Console.WriteLine("---------");
                             var newtask = new TaskEvent
                             {
                                 UserId = userId,
@@ -65,6 +63,11 @@ public class TaskEventService
                             };
                             await _taskEventRepository.AddAsync(newtask);
                             break;
+
+                        case "QueryEvent":
+                            Console.WriteLine("Querrryyryryr");
+                            break;
+
                     }
                 }
 
