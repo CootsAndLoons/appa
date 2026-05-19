@@ -1,5 +1,5 @@
 ﻿@page
-@model IndexModel
+@model ChatPageModel
 @{
     ViewData["Title"] = "AI Chat";
 }
@@ -21,11 +21,12 @@
 
         <!-- Input Bar -->
         <div class="msg-bottom">
-            <form hx-post="/ChatPage?handler=Chat"
+            <form id="chat-form"
+                  hx-post="/ChatPage?handler=Chat"
                   hx-target="#msg-page"
                   hx-swap="beforeend"
-                  hx-on::before-request="document.getElementById('myBtn').disabled = true, document.getElementById('myInput').disabled = true, document.getElementById('myInput').style.opacity = 0.5"
-                  hx-on::after-request="this.reset(); document.getElementById('myBtn').disabled = false, document.getElementById('myInput').disabled = false, document.getElementById('myInput').style.opacity = 1">
+                  hx-on::before-request="onBeforeChat(this)"
+                  hx-on::after-request="onAfterChat(this)">
                 @Html.AntiForgeryToken()
                 <div class="input-group">
                     <input id="myInput"
@@ -43,27 +44,6 @@
 
     </div>
 
-    <script>
-        document.getElementById('msg-page').addEventListener('htmx:afterSwap', function () {
-            setTimeout(() => {
-                this.scrollTop = this.scrollHeight;
-            }, 0);
-        });
-    </script>
-
-    <script>
-        document.addEventListener("htmx:configRequest", (e) => {
-        e.detail.headers["RequestVerificationToken"] =
-        document.querySelector('input[name="__RequestVerificationToken"]').value;
-        });
-    </script>
-
-    <script>
-        var input = document.getElementById("myInput");
-        input.addEventListener("keypress", function (event) {
-        if (event.key === "Enter") {
-        event.preventDefault();
-        document.getElementById("myBtn").click();
-        }
-        });
-    </script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/csr.js"></script>
+        

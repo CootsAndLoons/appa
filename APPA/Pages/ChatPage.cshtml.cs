@@ -5,11 +5,11 @@ using System.Security.Claims;
 
 namespace APPA.Pages;
 
-public class IndexModel : PageModel
+public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
 
-    public IndexModel(TaskEventService taskEventService)
+    public ChatPageModel(TaskEventService taskEventService)
     {
         _taskEventService = taskEventService;
     }
