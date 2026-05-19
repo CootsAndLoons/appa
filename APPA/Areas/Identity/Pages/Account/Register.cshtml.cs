@@ -104,16 +104,16 @@ namespace APPA.Areas.Identity.Pages.Account
             [StringLength(100)]
             public string Name { get; set; }
 
-            [Required]
+            
             [Display(Name = "City")]
             [StringLength(100)]
             public string City { get; set; }
 
-            [Required]
+            
             [Display(Name = "Gender")]
             public string Gender { get; set; }
 
-            [Required]
+            
             [Display(Name = "Birthday")]
             [DataType(DataType.Date)]
             public DateOnly Birthday { get; set; }
