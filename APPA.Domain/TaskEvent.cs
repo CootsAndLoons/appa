@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using NpgsqlTypes;
 
 namespace APPA.Domain;
 
@@ -27,5 +28,6 @@ public class TaskEvent
     public DateTime? StartTime { get; set; }
     public DateTime? EndTime { get; set; }
     public bool IsCompleted { get; set; }
-    public float[]? Embedding {get; set;}
+    public float[]? Embedding { get; set; }
+    public NpgsqlTsVector? SearchVector { get; set; }
 }

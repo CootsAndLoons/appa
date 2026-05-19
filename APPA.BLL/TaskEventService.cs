@@ -45,6 +45,7 @@ public class TaskEventService
                     switch (parsed.Objective)
                     {
                         case "CreateEvent":
+                            var searchText = BuildSearchText(taskevent);
                             var newtask = new TaskEvent
                             {
                                 UserId = userId,
@@ -55,12 +56,8 @@ public class TaskEventService
                                 StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
                                 EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
                                 IsCompleted = false,
-                                Embedding = await _embeddingEngine.Embed(
-                                    $"Task: {taskevent.What} " +
-                                    $"Location: {taskevent.Where} " +
-                                    $"Participants: {string.Join(", ", taskevent.Who ?? [])} " +
-                                    $"Time: {taskevent.StartTime:yyyy-MM-dd HH:mm} - {taskevent.EndTime:yyyy-MM-dd HH:mm}"
-                                )
+                                Embedding = await _embeddingEngine.Embed(searchText),
+                                SearchVector = await _taskEventRepository.ComputeSearchVectorAsync(searchText)
                             };
                             await _taskEventRepository.AddAsync(newtask);
                             break;
@@ -90,5 +87,13 @@ public class TaskEventService
         {
             return $"Error: {ex.Message}";
         }
+    }
+
+    private static string BuildSearchText(TaskItem task)
+    {
+        return $"Task: {task.What} " +
+               $"Location: {task.Where} " +
+               $"Participants: {string.Join(", ", task.Who ?? [])} " +
+               $"Time: {task.StartTime:yyyy-MM-dd HH:mm} - {task.EndTime:yyyy-MM-dd HH:mm}";
     }
 }

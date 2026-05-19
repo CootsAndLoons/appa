@@ -10,11 +10,8 @@ namespace APPA.DAL.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AddColumn<float[]>(
-                name: "Embedding",
-                table: "Taskitems",
-                type: "real[]",
-                nullable: true);
+            migrationBuilder.Sql(
+                @"ALTER TABLE ""Taskitems"" ADD COLUMN IF NOT EXISTS ""Embedding"" real[]");
         }
 
         /// <inheritdoc />

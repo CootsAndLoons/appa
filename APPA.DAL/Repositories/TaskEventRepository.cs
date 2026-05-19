@@ -1,6 +1,7 @@
 using APPA;
 using APPA.Domain;
 using Npgsql;
+using NpgsqlTypes;
 using Pgvector;
 
 namespace APPA.DAL;
@@ -15,6 +16,14 @@ public class TaskEventRepository
         _appaContext = appaContext;
         _dataSource = dataSource;
         _embeddingEngine = embeddingEngine;
+    }
+
+    public async Task<NpgsqlTsVector> ComputeSearchVectorAsync(string text)
+    {
+        await using var cmd = _dataSource.CreateCommand("SELECT to_tsvector('english', @text)");
+        cmd.Parameters.AddWithValue("text", text);
+        var result = await cmd.ExecuteScalarAsync();
+        return (NpgsqlTsVector)result!;
     }
 
     public async Task AddAsync(TaskEvent taskEvent)
