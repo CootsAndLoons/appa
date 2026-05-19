@@ -19,6 +19,8 @@
 
 function onBeforeChat(form) {
     document.getElementById('myBtn').disabled = true;
+    document.getElementById('myInput').disabled = true;
+    document.getElementById('myInput').style.opacity = 0.5;
 
     const loader = document.createElement('div');
     loader.id = 'chat-loader';
@@ -44,6 +46,8 @@ function onBeforeChat(form) {
 
 function onAfterChat(form) {
     document.getElementById('myBtn').disabled = false;
+    document.getElementById('myInput').disabled = false;
+    document.getElementById('myInput').style.opacity = 1;
     const loader = document.getElementById('chat-loader');
     if (loader) loader.remove();
     form.reset();
