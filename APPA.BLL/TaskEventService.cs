@@ -63,18 +63,35 @@ public class TaskEventService
                             break;
 
                         case "QueryEvent":
-                            /// RAG
-                            /// TF-IDF (not implemented W's)
-                            /// formula RRF_score = 1/(k + rank_from_embedding) + 1/(k + rank_from_tfidf)
-                            ///  cw 0.0325
-                            Console.WriteLine("we are here let's goooooo");
-                            Console.WriteLine("---------------------");
+                            Console.WriteLine();
                             List<TaskEvent> ragResults = await _taskEventRepository.GetTasks(parsed.Task);
-                            foreach (var item in ragResults)
+                            List<TaskEvent> tfidfResults = await _taskEventRepository.GetTasksByTextRank(parsed.Task);
+
+                            double k = 0.60;
+                            double threshold = 0.0325;
+                            var scored = new List<(TaskEvent Event, double Score)>();
+                            for (int i = 0; i < ragResults.Count; i++)
                             {
-                                Console.WriteLine(item.Title);
+                                for (int j = 0; j < tfidfResults.Count; j++)
+                                {
+                                    if (ragResults[i].Id == tfidfResults[j].Id)
+                                    {
+                                        double rrfScore = 1.0 / (k + (i + 1)) + 1.0 / (k + (j + 1));
+                                        if (rrfScore > threshold)
+                                            scored.Add((ragResults[i], rrfScore));
+                                        break;
+                                    }
+                                }
+                            }
+
+                            scored.Sort((a, b) => b.Score.CompareTo(a.Score));
+
+                            foreach (var (item, score) in scored)
+                            {
+                                Console.WriteLine($"{item.Title} (RRF: {score:F4})");
                             }
                             break;
+
 
                     }
                 }

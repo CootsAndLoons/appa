@@ -149,6 +149,108 @@ public class TaskEventRepository
         return results;
     }
 
+    public async Task<List<TaskEvent>> GetTasksByTextRank(TaskItem taskItem)
+    {
+        var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
+                FROM ""Taskitems"" e WHERE 1=1";
+
+        string[]? whoArray = taskItem.Who?.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
+        if (whoArray != null && whoArray.Length > 0)
+        {
+            sql += @" AND e.""Who"" && @who ";
+        }
+
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
+        {
+            sql += @" AND e.""Where"" ILIKE @location ";
+        }
+
+        if (taskItem.StartTime.HasValue)
+            sql += @" AND e.""EndTime"" >= @startTime ";
+
+        if (taskItem.EndTime.HasValue)
+            sql += @" AND e.""StartTime"" <= @endTime ";
+
+        sql += @" ORDER BY ts_rank(COALESCE(e.""SearchVector"", ''::tsvector), plainto_tsquery('english', @searchText)) DESC";
+        sql += " LIMIT 3";
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var cmd = new NpgsqlCommand(sql, connection);
+
+        if (whoArray != null)
+            cmd.Parameters.AddWithValue("who", whoArray);
+
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
+            cmd.Parameters.AddWithValue("location", $"%{taskItem.Where.ToLower()}%");
+
+        if (taskItem.StartTime.HasValue)
+            cmd.Parameters.AddWithValue("startTime", taskItem.StartTime.Value);
+
+        if (taskItem.EndTime.HasValue)
+            cmd.Parameters.AddWithValue("endTime", taskItem.EndTime.Value);
+
+        var parts = new List<string>();
+
+        if (!string.IsNullOrWhiteSpace(taskItem.What))
+            parts.Add($"Task: {taskItem.What}");
+
+        if (taskItem.Who != null && taskItem.Who.Count > 0)
+        {
+            parts.Add($" Participants: {string.Join(", ", taskItem.Who)}");
+        }
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
+            parts.Add($"Location: {taskItem.Where}");
+
+        if (taskItem.StartTime.HasValue || taskItem.EndTime.HasValue)
+        {
+            string timeText;
+
+            if (taskItem.StartTime.HasValue && taskItem.EndTime.HasValue)
+            {
+                timeText =
+                    $"Time: {taskItem.StartTime:yyyy-MM-dd HH:mm} - {taskItem.EndTime:yyyy-MM-dd HH:mm}";
+            }
+            else if (taskItem.StartTime.HasValue)
+            {
+                timeText =
+                    $"Time: {taskItem.StartTime:yyyy-MM-dd HH:mm}";
+            }
+            else
+            {
+                timeText =
+                    $"Time: {taskItem.EndTime:yyyy-MM-dd HH:mm}";
+            }
+
+            parts.Add(timeText);
+        }
+
+        var searchText = string.Join(" ", parts);
+        cmd.Parameters.AddWithValue("searchText", searchText);
+
+        var results = new List<TaskEvent>();
+        await using var reader = await cmd.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            var dbWho = reader.GetFieldValue<string[]>(4);
+
+            results.Add(new TaskEvent
+            {
+                Id = reader.GetInt32(0),
+                UserId = reader.GetString(1),
+                Title = reader.GetString(2),
+                Objective = reader.GetString(3),
+                Who = dbWho?.ToList() ?? new List<string?>(),
+                Where = reader.GetString(5),
+                StartTime = reader.GetDateTime(6),
+                EndTime = reader.GetDateTime(7),
+                IsCompleted = reader.GetBoolean(8)
+            });
+        }
+
+        return results;
+    }
+
     public async Task UpdateAsync(TaskEvent taskEvent)
     {
         var existing = await _appaContext.Taskitems.FindAsync(taskEvent.Id);
