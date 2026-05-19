@@ -37,13 +37,17 @@ public class TaskEventRepository
         var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
                 FROM ""Taskitems"" e WHERE 1=1";
 
-        string[]? whoArray = taskItem.Who?.Where(x => !string.IsNullOrWhiteSpace(x)).ToArray();
-        if (whoArray != null && whoArray.Length > 0)
+        string[]? whoArray = taskItem.Who?
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => x.Trim())
+            .ToArray();
+
+        if (whoArray?.Length > 0)
         {
-            sql += @" AND e.""Who"" && @who ";
+            sql += @" AND EXISTS (SELECT 1 FROM unnest(e.""Who"") AS w WHERE EXISTS (SELECT 1 FROM unnest(@who) AS input WHERE w ILIKE '%' || input || '%'))";
         }
 
-        if (!string.IsNullOrWhiteSpace(taskItem.Where))
+            if (!string.IsNullOrWhiteSpace(taskItem.Where))
         {
             sql += @" AND e.""Where"" ILIKE @location ";
         }
@@ -70,16 +74,16 @@ public class TaskEventRepository
         await using var cmd = new NpgsqlCommand(sql, connection);
 
         if (whoArray != null)
-            cmd.Parameters.AddWithValue("who", whoArray);
+            cmd.Parameters.AddWithValue("@who", whoArray);
 
         if (!string.IsNullOrWhiteSpace(taskItem.Where))
-            cmd.Parameters.AddWithValue("location", $"%{taskItem.Where.ToLower()}%");
+            cmd.Parameters.AddWithValue("@location", $"%{taskItem.Where.ToLower()}%");
 
         if (taskItem.StartTime.HasValue)
-            cmd.Parameters.AddWithValue("startTime", taskItem.StartTime.Value);
+            cmd.Parameters.AddWithValue("@startTime", taskItem.StartTime.Value);
 
         if (taskItem.EndTime.HasValue)
-            cmd.Parameters.AddWithValue("endTime", taskItem.EndTime.Value);
+            cmd.Parameters.AddWithValue("@endTime", taskItem.EndTime.Value);
 
         if (useVector)
         {
