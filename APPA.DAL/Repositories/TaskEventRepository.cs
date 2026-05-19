@@ -1,10 +1,6 @@
 using APPA;
 using APPA.Domain;
-using Microsoft.Extensions.Configuration;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages.Manage;
 using Npgsql;
-using System;
-using System.Configuration;
 using Pgvector;
 
 namespace APPA.DAL;
@@ -12,12 +8,12 @@ namespace APPA.DAL;
 public class TaskEventRepository
 {
     private readonly AppaContext _appaContext;
-    private readonly IConfiguration _configuration;
+    private readonly NpgsqlDataSource _dataSource;
     private readonly EmbeddingEngine _embeddingEngine;
-    public TaskEventRepository(AppaContext appaContext, IConfiguration configuration, EmbeddingEngine embeddingEngine)
+    public TaskEventRepository(AppaContext appaContext, NpgsqlDataSource dataSource, EmbeddingEngine embeddingEngine)
     {
         _appaContext = appaContext;
-        _configuration = configuration;
+        _dataSource = dataSource;
         _embeddingEngine = embeddingEngine;
     }
 
@@ -60,11 +56,7 @@ public class TaskEventRepository
         {
             sql += @" ORDER BY e.""StartTime"" ASC ";
         }
-        // we use a builder because the standard NpgsqlConnection() doesn't know about extensions and here we are using vector
-        var dataSourceBuilder = new NpgsqlDataSourceBuilder(_configuration.GetConnectionString("DefaultConnection"));
-        dataSourceBuilder.UseVector();
-        await using var dataSource = dataSourceBuilder.Build();
-        await using var connection = await dataSource.OpenConnectionAsync();
+        await using var connection = await _dataSource.OpenConnectionAsync();
 
         await using var cmd = new NpgsqlCommand(sql, connection);
 
@@ -162,6 +154,8 @@ public class TaskEventRepository
         existing.StartTime = taskEvent.StartTime;
         existing.EndTime = taskEvent.EndTime;
         existing.IsCompleted = taskEvent.IsCompleted;
+
+        //We should calculate the vector before saving
 
         await _appaContext.SaveChangesAsync();
     }
