@@ -1,5 +1,5 @@
 ﻿@page
-@model IndexModel
+@model ChatPageModel
 @{
     ViewData["Title"] = "AI Chat";
 }
@@ -22,7 +22,7 @@
         <!-- Input Bar -->
         <div class="msg-bottom">
             <form id="chat-form"
-                  hx-post="/Index?handler=Chat"
+                  hx-post="/ChatPage?handler=Chat"
                   hx-target="#msg-page"
                   hx-swap="beforeend"
                   hx-on::before-request="onBeforeChat(this)"
@@ -46,4 +46,4 @@
 
     <script src="~/js/site.js"></script>
     <script src="~/js/csr.js"></script>
-        </script>
+        
