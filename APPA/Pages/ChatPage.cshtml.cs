@@ -15,9 +15,7 @@ public class IndexModel : PageModel
     }
 
     [BindProperty]
-    public string Query { get; set; }
-    
-    
+    public string? Query { get; set; }
     public void OnGet()
     {
 

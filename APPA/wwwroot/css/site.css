@@ -138,7 +138,7 @@ body {
     opacity: 0.5;
 }
 
-.Last-Chats {
+#Last-Chats {
     display: flex;
     flex-direction: column;
     overflow-y: scroll;

@@ -21,11 +21,11 @@
 
         <!-- Input Bar -->
         <div class="msg-bottom">
-            <form hx-post="/Index?handler=Chat"
+            <form hx-post="/ChatPage?handler=Chat"
                   hx-target="#msg-page"
                   hx-swap="beforeend"
-                  hx-on::before-request="document.getElementById('myBtn').disabled = true"
-                  hx-on::after-request="this.reset(); document.getElementById('myBtn').disabled = false">
+                  hx-on::before-request="document.getElementById('myBtn').disabled = true, document.getElementById('myInput').disabled = true, document.getElementById('myInput').style.opacity = 0.5"
+                  hx-on::after-request="this.reset(); document.getElementById('myBtn').disabled = false, document.getElementById('myInput').disabled = false, document.getElementById('myInput').style.opacity = 1">
                 @Html.AntiForgeryToken()
                 <div class="input-group">
                     <input id="myInput"

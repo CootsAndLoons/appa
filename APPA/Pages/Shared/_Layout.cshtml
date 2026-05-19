@@ -44,8 +44,8 @@
         <a asp-page="/ChatPage">Chat</a>
         <a asp-page="/Calendar">Calendar</a>
 
-        <button class="New-Chat-Button" type="button"> New Chat </button>
-        <div class="Last-Chats">
+        <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
+        <div id="Last-Chats">
             <h5 class="Last-Chats-Title"> Meeting in Australia</h5>
         </div>
         <div class="Sidebar-User-Account">
@@ -61,6 +61,30 @@
     
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function NewChat() {
+            const lastChatsOnChat = document.querySelectorAll(".outgoing-chats")
+        const receivedChatsOnChat = document.querySelectorAll(".received-chats")
+
+            console.log(lastChatsOnChat.length)
+
+            if (lastChatsOnChat.length === 0) {
+            return
+            }
+            const LastChats = document.getElementById("Last-Chats")
+            const newChat = document.createElement("h5")
+            newChat.classList.add("Last-Chats-Title")
+            newChat.textContent = "AI Title"
+            LastChats.appendChild(newChat)
+            lastChatsOnChat.forEach(Chats => {
+                Chats.remove()
+            })
+            receivedChatsOnChat.forEach(Chats => {
+            Chats.remove()
+            })
+        }
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
