@@ -59,6 +59,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.MapGet("/", context =>
+{
+    context.Response.Redirect("/LandingPage");
+    return Task.CompletedTask;
+});
+
 app.UseRouting();
 
 app.UseAuthentication();
