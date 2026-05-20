@@ -1,5 +1,54 @@
+:root {
+    --color-black: #030117;
+    --color-purple: #1D013C;
+    --color-dark-green: #07282D;
+    --color-green: #0F4341;
+    --color-light-green: #44806C;
+    --color-dark-blue: #12648A;
+    --color-light-blue: #3CB0D7;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+}
+
+/* Navbar styling */
+.navbar-custom {
+    background: var(--color-dark-green) !important;
+    border-color: var(--color-green) !important;
+}
+
+.navbar-custom .navbar-brand {
+    color: var(--color-light-blue) !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link {
+    color: var(--color-light-green) !important;
+    transition: color 0.2s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--color-light-blue) !important;
+}
+
+.navbar-custom .btn-outline-light {
+    color: var(--color-light-blue);
+    border-color: var(--color-light-blue);
+}
+
+.navbar-custom .btn-outline-light:hover {
+    background: var(--color-light-blue);
+    border-color: var(--color-light-blue);
+    color: var(--color-dark-green);
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    scrollbar-width: none;
 }
 
 @media (min-width: 768px) {
@@ -9,7 +58,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem var(--color-light-green), 0 0 0 0.25rem var(--color-light-blue);
 }
 
 html {
@@ -18,14 +67,94 @@ html {
 }
 
 body {
-  margin-bottom: 60px;
+  margin-bottom: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
+  color: var(--color-dark-green);
   text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
+}
+
+/* SIDEBAR BASE */
+.sidebar {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    left: -250px; /* hidden off screen */
+    width: 250px;
+    height: 100%;
+    background: var(--color-black);
+    padding-top: 60px; /* push below navbar */
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+    /* WHEN OPEN */
+    .sidebar.open {
+        left: 0;
+    }
+
+    /* LINKS */
+    .sidebar a {
+        display: block;
+        padding: 10px 15px;
+        text-decoration: none;
+        color: var(--color-light-green);
+    }
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #3CB0D7;
+}
+
+.New-Chat-Button {
+    margin: 1rem;
+    align-self: center;
+    border-radius: 8px;
+    width: 40%;
+    height: 3rem;
+    color: var(--color-light-green);
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.New-Chat-Button:hover {
+    transform: scale(1.05);
+    opacity: 0.75;
+}
+
+.New-Chat-Button:active{
+    opacity: 0.5;
+}
+
+#Last-Chats {
+    display: flex;
+    flex-direction: column;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    height: 50%;
+}
+
+.Last-Chats-Title {
+    background-color: var(--color-dark-green);
+    color: var(--color-light-green);
+    border: 2px solid var(--color-green);
+    cursor: pointer;
+    padding: 3px;
+    transition: opacity 0.5s;
+}
+
+.Last-Chats-Title:hover{
+    opacity: 0.75;
 }

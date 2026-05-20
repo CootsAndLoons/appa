@@ -7,49 +7,84 @@
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/APPA.styles.css" asp-append-version="true" />
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    @await RenderSectionAsync("Styles", required: false)
+
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark navbar-custom border-bottom box-shadow">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">APPA</a>
+                <button id="menuBtn" class="btn btn-outline-light me-2">
+                    ☰
+                </button>
+
+                <a class="navbar-brand" asp-area="" asp-page="/LandingPage">APPA</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/LandingPage">Landing Page</a>
-                        </li>
-                    </ul>
+                    <a class="nav-link text-light" asp-area="" asp-page="/ChatPage">Chat</a>
+                    <a asp-page="/LandingPage" class="nav-link text-light">Home</a>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
     </header>
+    <div id="sidebar" class="sidebar">
+
+        <button id="closeSidebar" class="close-btn">
+            ✗
+        </button>
+
+        <a asp-page="/LandingPage">Home</a>
+        <a asp-page="/ChatPage">Chat</a>
+        <a asp-page="/Calendar">Calendar</a>
+
+        <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
+        <div id="Last-Chats">
+            <h5 class="Last-Chats-Title"> Meeting in Australia</h5>
+        </div>
+        <div class="Sidebar-User-Account">
+            <h4> Jose Garcia Acosta </h4>
+        </div>
+    </div>
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - APPA - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
-
+    
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function NewChat() {
+            const lastChatsOnChat = document.querySelectorAll(".outgoing-chats")
+        const receivedChatsOnChat = document.querySelectorAll(".received-chats")
+
+            console.log(lastChatsOnChat.length)
+
+            if (lastChatsOnChat.length === 0) {
+            return
+            }
+            const LastChats = document.getElementById("Last-Chats")
+            const newChat = document.createElement("h5")
+            newChat.classList.add("Last-Chats-Title")
+            newChat.textContent = "AI Title"
+            LastChats.appendChild(newChat)
+            lastChatsOnChat.forEach(Chats => {
+                Chats.remove()
+            })
+            receivedChatsOnChat.forEach(Chats => {
+            Chats.remove()
+            })
+        }
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

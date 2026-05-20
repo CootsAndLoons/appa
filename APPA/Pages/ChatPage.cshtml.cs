@@ -6,12 +6,12 @@ using System.Security.Claims;
 
 namespace APPA.Pages;
 
-public class IndexModel : PageModel
+public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
     private readonly ChatSessionRepository _chatSessionRepository;
 
-    public IndexModel(TaskEventService taskEventService, ChatSessionRepository chatSessionRepository)
+    public ChatPageModel(TaskEventService taskEventService, ChatSessionRepository chatSessionRepository)
     {
         _taskEventService = taskEventService;
         _chatSessionRepository = chatSessionRepository;
@@ -33,10 +33,12 @@ public class IndexModel : PageModel
         }
     }
 
-    public async Task<IActionResult> OnPost()
+
+
+    public async Task<IActionResult> OnPostChat()
     {
         if (string.IsNullOrEmpty(Query))
-            return Page();
+            return BadRequest();
 
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         var (message, sessionId) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
@@ -44,6 +46,6 @@ public class IndexModel : PageModel
         SessionId = sessionId;
         ModelState.Remove("SessionId");
 
-        return Page();
+        return Partial("_ChatMessage", (Query, Result));
     }
 }

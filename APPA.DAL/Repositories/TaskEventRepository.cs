@@ -3,6 +3,9 @@ using APPA.Domain;
 using Npgsql;
 using NpgsqlTypes;
 using Pgvector;
+using APPA.Domain;
+using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace APPA.DAL;
 

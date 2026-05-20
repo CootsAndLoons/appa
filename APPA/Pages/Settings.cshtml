@@ -1,0 +1,110 @@
+﻿@page
+@model APPA.Pages.SettingsModel
+@{
+    ViewData["Title"] = "Settings";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/settings.css" asp-append-version="true" />
+}
+
+<div class="settings-container">
+    <div class="settings-header">
+        <h1>@ViewData["Title"]</h1>
+        <p class="settings-subtitle">Manage your profile information</p>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <form method="post" class="settings-form">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert"></div>
+
+                
+                <div class="settings-section">
+                    <h3 class="section-title">Email Address</h3>
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" value="@Model.Email" disabled />
+                        <label class="form-label">Email (Cannot be changed)</label>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section">
+                    <h3 class="section-title">Profile Information</h3>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Name" class="form-control" placeholder="Your Name" />
+                        <label asp-for="Input.Name">Name</label>
+                        <span asp-validation-for="Input.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.City" class="form-control" placeholder="Your City" />
+                        <label asp-for="Input.City">City</label>
+                        <span asp-validation-for="Input.City" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <select asp-for="Input.Gender" class="form-select">
+                            <option value="">Select Gender</option>
+                            <option value="Male" selected="@(Model.Input?.Gender == "Male")">Male</option>
+                            <option value="Female" selected="@(Model.Input?.Gender == "Female")">Female</option>
+                            <option value="Other" selected="@(Model.Input?.Gender == "Other")">Other</option>
+                            <option value="Prefer not to say" selected="@(Model.Input?.Gender == "Prefer not to say")">Prefer not to say</option>
+                        </select>
+                        <label asp-for="Input.Gender">Gender</label>
+                        <span asp-validation-for="Input.Gender" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Birthday" class="form-control" type="date" />
+                        <label asp-for="Input.Birthday">Birthday</label>
+                        <span asp-validation-for="Input.Birthday" class="text-danger"></span>
+                    </div>
+                </div>
+
+                
+                <div class="settings-section">
+                    <h3 class="section-title">Change Password</h3>
+                    <p class="section-description">Leave blank if you don't want to change your password</p>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.CurrentPassword" class="form-control" placeholder="Current Password" data-val="false" />
+                        <label asp-for="Input.CurrentPassword">Current Password</label>
+                        <span asp-validation-for="Input.CurrentPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.NewPassword" class="form-control" placeholder="New Password" data-val="false" />
+                        <label asp-for="Input.NewPassword">New Password</label>
+                        <span asp-validation-for="Input.NewPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.ConfirmNewPassword" class="form-control" placeholder="Confirm New Password" data-val="false" />
+                        <label asp-for="Input.ConfirmNewPassword">Confirm New Password</label>
+                        <span asp-validation-for="Input.ConfirmNewPassword" class="text-danger"></span>
+                    </div>
+                </div>
+
+                
+                <div class="settings-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">Save Changes</button>
+                    <a asp-page="/ChatPage" class="btn btn-secondary btn-lg">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
