@@ -12,37 +12,29 @@
 }
 
 
-    <div class="chat-container">
+<div class="chat-container">
 
-        <!-- Message Area -->
-        <div class="msg-page" id="msg-page">
-
-        </div>
-
-        <!-- Input Bar -->
-        <div class="msg-bottom">
-            <form id="chat-form"
-                  hx-post="/ChatPage?handler=Chat"
-                  hx-target="#msg-page"
-                  hx-swap="beforeend"
-                  hx-on::before-request="onBeforeChat(this)"
-                  hx-on::after-request="onAfterChat(this)">
-                @Html.AntiForgeryToken()
-                <div class="input-group">
-                    <input id="myInput"
-                           name="Query"
-                           type="text"
-                           placeholder="Type your message..."
-                           autocomplete="off" />
-                    <button id="myBtn"
-                            type="submit">
-                        <i>></i>
-                    </button>
-                </div>
-            </form>
-        </div>
+    <!-- Message Area -->
+    <div class="msg-page" id="msg-page">
 
     </div>
 
-    <script src="~/js/csr.js"></script>
+    <!-- Input Bar -->
+    <div class="msg-bottom">
+        <form id="chat-form" hx-post="/ChatPage?handler=Chat" hx-target="#msg-page" hx-swap="beforeend"
+              hx-on::before-request="onBeforeChat(this)" hx-on::after-request="onAfterChat(this)">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="sessionId" name="SessionId" value="@Model.SessionId" />
+            <div class="input-group">
+                <input id="myInput" name="Query" type="text" placeholder="Type your message..." autocomplete="off" />
+                <button id="myBtn" type="submit">
+                    <i>></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<script src="~/js/csr.js"></script>
         

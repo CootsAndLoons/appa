@@ -127,6 +127,11 @@ public class TaskEventService
         }
     }
 
+    public async Task<List<TaskEvent>> GetTaskEvents()
+    {
+        return await _taskEventRepository.GetAllAsync();
+    }
+
     private static string BuildSearchText(TaskItem task)
     {
         return $"Task: {task.What} " +

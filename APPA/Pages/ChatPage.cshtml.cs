@@ -44,7 +44,7 @@ public class ChatPageModel : PageModel
         var (message, sessionId) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
         Result = message;
         SessionId = sessionId;
-        ModelState.Remove("SessionId");
+        Response.Headers["X-Session-Id"] = sessionId.ToString();
 
         return Partial("_ChatMessage", (Query, Result));
     }

@@ -50,6 +50,12 @@ function onAfterChat(form) {
     document.getElementById('myInput').style.opacity = 1;
     const loader = document.getElementById('chat-loader');
     if (loader) loader.remove();
+
+    var sessionId = event.detail.xhr.getResponseHeader('X-Session-Id');
+    if (sessionId) {
+        document.getElementById('sessionId').value = sessionId;
+    }
+
     form.reset();
 }
 

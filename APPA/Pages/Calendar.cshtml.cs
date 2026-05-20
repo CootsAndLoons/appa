@@ -23,9 +23,9 @@ namespace APPA.Pages
             var fcEvents = events.Select(e => new
             {
                 id = e.Id,
-                title = e.What,
-                start = e.StartTime.ToString("o"),
-                end = e.EndTime.ToString("o"),
+                title = e.Title,
+                start = e.StartTime?.ToString("o"),
+                end = e.EndTime?.ToString("o"),
                 extendedProps = new
                 {
                     who = e.Who,

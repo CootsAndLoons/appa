@@ -29,6 +29,11 @@ public class TaskEventRepository
         return (NpgsqlTsVector)result!;
     }
 
+    public async Task<List<TaskEvent>> GetAllAsync()
+    {
+        return await _appaContext.Taskitems.ToListAsync();
+    }
+
     public async Task AddAsync(TaskEvent taskEvent)
     {
         _appaContext.Add(taskEvent);
