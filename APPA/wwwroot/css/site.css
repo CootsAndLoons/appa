@@ -113,11 +113,6 @@ body {
             color: var(--color-light-blue);
         }
 
-.sidebar-bottom {
-    margin-top: auto;
-    
-}
-
 .close-btn {
     position: absolute;
     top: 10px;
@@ -198,3 +193,4 @@ body {
     opacity: 0;
     visibility: hidden;
 }
+

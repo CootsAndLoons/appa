@@ -117,6 +117,11 @@ namespace APPA.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
+                    // Redirect to LandingPage after successful login
+                    if (string.IsNullOrEmpty(returnUrl) || returnUrl == Url.Content("~/") || returnUrl == "/")
+                    {
+                        return RedirectToPage("/ChatPage");
+                    }
                     return LocalRedirect(returnUrl);
                 }
                 if (result.RequiresTwoFactor)
