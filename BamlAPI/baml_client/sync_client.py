@@ -136,18 +136,18 @@ class BamlSyncClient:
                 "history": history,"user_message": user_message,"today": today,
             })
             return typing.cast(types.Result, __result__.cast_to(types, types, stream_types, False, __runtime__))
-    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> str:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
-            __stream__ = self.stream.Respond(hasQuestions=hasQuestions,tasks=tasks,chatReply=chatReply,
+            __stream__ = self.stream.Respond(hasQuestions=hasQuestions,tasks=tasks,objectives=objectives,chatReply=chatReply,
                 baml_options=baml_options)
             return __stream__.get_final_response()
         else:
             # Original non-streaming code
             __result__ = self.__options.merge_options(baml_options).call_function_sync(function_name="Respond", args={
-                "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+                "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
             })
             return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
     def RunAgent(self, history: str,
@@ -209,11 +209,11 @@ class BamlStreamClient:
           lambda x: typing.cast(types.Result, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
-    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlSyncStream[str, str]:
         __ctx__, __result__ = self.__options.merge_options(baml_options).create_sync_stream(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         })
         return baml_py.BamlSyncStream[str, str](
           __result__,
@@ -262,11 +262,11 @@ class BamlHttpRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="request")
         return __result__
-    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         }, mode="request")
         return __result__
     def RunAgent(self, history: str,
@@ -305,11 +305,11 @@ class BamlHttpStreamRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="stream")
         return __result__
-    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = self.__options.merge_options(baml_options).create_http_request_sync(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         }, mode="stream")
         return __result__
     def RunAgent(self, history: str,
