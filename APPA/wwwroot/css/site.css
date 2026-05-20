@@ -21,30 +21,30 @@
     border-color: var(--color-green) !important;
 }
 
-.navbar-custom .navbar-brand {
-    color: var(--color-light-blue) !important;
-    font-weight: 600;
-}
+    .navbar-custom .navbar-brand {
+        color: var(--color-light-blue) !important;
+        font-weight: 600;
+    }
 
-.navbar-custom .nav-link {
-    color: var(--color-light-green) !important;
-    transition: color 0.2s;
-}
+    .navbar-custom .nav-link {
+        color: var(--color-light-green) !important;
+        transition: color 0.2s;
+    }
 
-.navbar-custom .nav-link:hover {
-    color: var(--color-light-blue) !important;
-}
+        .navbar-custom .nav-link:hover {
+            color: var(--color-light-blue) !important;
+        }
 
-.navbar-custom .btn-outline-light {
-    color: var(--color-light-blue);
-    border-color: var(--color-light-blue);
-}
+    .navbar-custom .btn-outline-light {
+        color: var(--color-light-blue);
+        border-color: var(--color-light-blue);
+    }
 
-.navbar-custom .btn-outline-light:hover {
-    background: var(--color-light-blue);
-    border-color: var(--color-light-blue);
-    color: var(--color-dark-green);
-}
+        .navbar-custom .btn-outline-light:hover {
+            background: var(--color-light-blue);
+            border-color: var(--color-light-blue);
+            color: var(--color-dark-green);
+        }
 
 html {
     font-size: 14px;
@@ -52,33 +52,33 @@ html {
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem var(--color-light-green), 0 0 0 0.25rem var(--color-light-blue);
+    box-shadow: 0 0 0 0.1rem var(--color-light-green), 0 0 0 0.25rem var(--color-light-blue);
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 0;
-  padding: 0;
-  margin: 0;
+    margin-bottom: 0;
+    padding: 0;
+    margin: 0;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--color-dark-green);
-  text-align: end;
+    color: var(--color-dark-green);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
 
 /* SIDEBAR BASE */
@@ -87,12 +87,12 @@ body {
     display: flex;
     flex-direction: column;
     top: 0;
-    left: -250px; /* hidden off screen */
+    left: -250px;
     width: 250px;
     height: 100%;
     background: var(--color-black);
-    padding-top: 60px; /* push below navbar */
-    transition: 0.3s;
+    padding-top: 60px;
+    transition: left 0.3s ease;
     z-index: 1000;
 }
 
@@ -108,6 +108,11 @@ body {
         text-decoration: none;
         color: var(--color-light-green);
     }
+
+        .sidebar a:hover {
+            color: var(--color-light-blue);
+        }
+
 .close-btn {
     position: absolute;
     top: 10px;
@@ -116,7 +121,17 @@ body {
     border: none;
     background: none;
     cursor: pointer;
-    color: #3CB0D7;
+    color: var(--color-light-blue);
+}
+
+/* MAIN CONTENT SHIFT */
+.main-content {
+    margin-left: 0;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.open ~ .main-content {
+    margin-left: 250px;
 }
 
 .New-Chat-Button {
@@ -129,14 +144,14 @@ body {
     transition: transform 0.5s, opacity 0.5s;
 }
 
-.New-Chat-Button:hover {
-    transform: scale(1.05);
-    opacity: 0.75;
-}
+    .New-Chat-Button:hover {
+        transform: scale(1.05);
+        opacity: 0.75;
+    }
 
-.New-Chat-Button:active{
-    opacity: 0.5;
-}
+    .New-Chat-Button:active {
+        opacity: 0.5;
+    }
 
 #Last-Chats {
     display: flex;
@@ -155,6 +170,6 @@ body {
     transition: opacity 0.5s;
 }
 
-.Last-Chats-Title:hover{
-    opacity: 0.75;
-}
+    .Last-Chats-Title:hover {
+        opacity: 0.75;
+    }
