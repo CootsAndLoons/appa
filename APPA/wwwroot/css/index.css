@@ -215,6 +215,34 @@ main {
             animation: spin 1s linear infinite;
         }
 
+/* Query result cards */
+.query-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: slideInDown 0.3s ease-out;
+}
+
+.query-result-card {
+    background: var(--color-green);
+    border: 1px solid var(--color-light-green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    max-width: 75%;
+}
+
+    .query-result-card strong {
+        color: var(--color-light-blue);
+        font-size: 14px;
+    }
+
+    .query-result-card p {
+        color: #d4f0e8;
+        font-size: 13px;
+        margin: 4px 0 0;
+        line-height: 1.4;
+    }
+
 @media (max-width: 480px) {
     .chat-container {
         width: 100%;

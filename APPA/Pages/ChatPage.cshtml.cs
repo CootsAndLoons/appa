@@ -85,7 +85,7 @@ public class ChatPageModel : PageModel
             return BadRequest();
 
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        var (message, sessionId, pendingTasks) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
+        var (message, sessionId, pendingTasks, queryResults) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
         Result = message;
         SessionId = sessionId;
         Response.Headers["X-Session-Id"] = sessionId.ToString();
@@ -107,7 +107,7 @@ public class ChatPageModel : PageModel
             return Partial("_QuestionPrompt", model);
         }
 
-        return Partial("_ChatMessage", (Query, Result));
+        return Partial("_ChatMessage", (Query, Result, queryResults));
     }
 
     public async Task<IActionResult> OnPostAnswer()
