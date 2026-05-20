@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using APPA.BLL;
+using APPA.DAL;
 using System.Security.Claims;
 
 namespace APPA.Pages;
@@ -8,28 +9,40 @@ namespace APPA.Pages;
 public class IndexModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
+    private readonly ChatSessionRepository _chatSessionRepository;
 
-    public IndexModel(TaskEventService taskEventService)
+    public IndexModel(TaskEventService taskEventService, ChatSessionRepository chatSessionRepository)
     {
         _taskEventService = taskEventService;
+        _chatSessionRepository = chatSessionRepository;
     }
 
     [BindProperty]
     public string Query { get; set; }
     public string? Result { get; set; }
-    
-    public void OnGet()
+    [BindProperty]
+    public Guid? SessionId { get; set; }
+    public async Task OnGet()
     {
-
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userId != null)
+        {
+            var sessions = await _chatSessionRepository.GetByUserIdAsync(userId);
+            if (sessions.Count > 0)
+                SessionId = sessions[0].Id;
+        }
     }
-    
+
     public async Task<IActionResult> OnPost()
     {
         if (string.IsNullOrEmpty(Query))
             return Page();
 
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        Result = await _taskEventService.HandleUserInput(Query, userId);
+        var (message, sessionId) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
+        Result = message;
+        SessionId = sessionId;
+        ModelState.Remove("SessionId");
 
         return Page();
     }

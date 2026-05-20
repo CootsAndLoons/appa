@@ -102,6 +102,29 @@ namespace APPA.DAL.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("APPA.Domain.ChatSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ChatSessions");
+                });
+
             modelBuilder.Entity("APPA.Domain.TaskEvent", b =>
                 {
                     b.Property<int>("Id")
@@ -280,6 +303,46 @@ namespace APPA.DAL.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("APPA.Domain.ChatSession", b =>
+                {
+                    b.HasOne("APPA.Domain.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("APPA.Domain.Message", "Messages", b1 =>
+                        {
+                            b1.Property<Guid>("ChatSessionId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<string>("Content")
+                                .IsRequired()
+                                .HasJsonPropertyName("content");
+
+                            b1.Property<string>("Role")
+                                .IsRequired()
+                                .HasJsonPropertyName("role");
+
+                            b1.HasKey("ChatSessionId", "__synthesizedOrdinal");
+
+                            b1.ToTable("ChatSessions");
+
+                            b1
+                                .ToJson("Messages")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ChatSessionId");
+                        });
+
+                    b.Navigation("Messages");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("APPA.Domain.TaskEvent", b =>

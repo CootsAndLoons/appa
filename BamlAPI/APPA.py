@@ -15,9 +15,14 @@ class AiService:
         self.b = baml_client
 
     def Parse(self, user_message: str, date_today: str, history: list[Message]) -> str:
+        print(history)
         response = self.b.Extract(
             history=history, user_message=user_message, today=date_today
         )
+
+        chat_reply = None
+        if "Chat" in [o.value for o in response.objectives]:
+            chat_reply = self.b.ChatReply(history=history, user_message=user_message)
 
         task_groups = [
             ("CreateEvent", response.create_tasks),
@@ -29,17 +34,14 @@ class AiService:
         tasks_with_questions = []
         for objective, tasks in task_groups:
             for task in tasks:
-                # what are the missing fields
                 missing_fields = []
                 for k, v in vars(task).items():
                     if v is None:
                         missing_fields.append(k)
-                # write question for each field
                 questions = []
                 for field in missing_fields:
                     print(field)
                     questions.append(self.b.Clarify(field))
-                # json
                 tasks_with_questions.append(
                     {
                         "Objective": objective,
@@ -51,10 +53,14 @@ class AiService:
         hasQuestions = any(len(item["questions"]) > 0 for item in tasks_with_questions)
         all_tasks = [item["task"] for item in tasks_with_questions]
 
-        message = self.b.Respond(
-            hasQuestions=hasQuestions,
-            tasks=all_tasks,
-        )
+        if chat_reply and len(all_tasks) == 0:
+            message = chat_reply
+        else:
+            message = self.b.Respond(
+                hasQuestions=hasQuestions,
+                tasks=all_tasks,
+                chatReply=chat_reply,
+            )
 
         history.append(Message(role="user", content=user_message))
         history.append(Message(role="assistant", content=message))

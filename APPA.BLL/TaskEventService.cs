@@ -13,21 +13,33 @@ public class TaskEventService
 {
     private readonly HttpClient _httpClient;
     private readonly TaskEventRepository _taskEventRepository;
+    private readonly ChatSessionRepository _chatSessionRepository;
     private readonly EmbeddingEngine _embeddingEngine;
     public AiResponse? AiResult { get; set; }
-    public TaskEventService(TaskEventRepository taskEventRepository, HttpClient httpClient, EmbeddingEngine embeddingEngine)
+    public TaskEventService(TaskEventRepository taskEventRepository, ChatSessionRepository chatSessionRepository, HttpClient httpClient, EmbeddingEngine embeddingEngine)
     {
         _taskEventRepository = taskEventRepository;
+        _chatSessionRepository = chatSessionRepository;
         _httpClient = httpClient;
         _embeddingEngine = embeddingEngine;
     }
 
-    public async Task<string> HandleUserInput(string input, string userId)
+    public async Task<(string Message, Guid SessionId)> HandleUserInput(string input, string userId, Guid? sessionId = null)
     {
         try
         {
-            // don't forget to do the history
-            var requestBody = new AiRequest { Prompt = input, History = [] };
+            ChatSession session;
+            if (sessionId.HasValue)
+            {
+                session = await _chatSessionRepository.GetByIdAsync(sessionId.Value)
+                    ?? await _chatSessionRepository.CreateAsync(userId);
+            }
+            else
+            {
+                session = await _chatSessionRepository.CreateAsync(userId);
+            }
+
+            var requestBody = new AiRequest { Prompt = input, History = session.Messages };
             var response = await _httpClient.PostAsJsonAsync("Parse/", requestBody);
             if (response.IsSuccessStatusCode)
             {
@@ -92,17 +104,25 @@ public class TaskEventService
                             }
                             break;
 
+                        case "Chat":
+                            break;
 
                     }
                 }
 
-                return result.Answer.Message ?? "Empty response.";
+                var assistantMessage = result.Answer.Message ?? "Empty response.";
+
+                session.Messages.Add(new Message { Role = "user", Content = input });
+                session.Messages.Add(new Message { Role = "assistant", Content = assistantMessage });
+                await _chatSessionRepository.UpdateAsync(session);
+
+                return (assistantMessage, session.Id);
             }
-            return "Sorry, I couldn't process your request.";
+            return ("Sorry, I couldn't process your request.", session.Id);
         }
         catch (Exception ex)
         {
-            return $"Error: {ex.Message}";
+            return ($"Error: {ex.Message}", sessionId ?? Guid.Empty);
         }
     }
 

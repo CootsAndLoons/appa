@@ -17,11 +17,21 @@ public partial class AppaContext : IdentityDbContext<ApplicationUser>
 
     public virtual DbSet<TaskEvent> Taskitems { get; set; }
     public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
+    public virtual DbSet<ChatSession> ChatSessions { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
         builder.Entity<TaskEvent>()
             .HasOne(e => e.User);
+
+        builder.Entity<ChatSession>()
+            .HasOne(s => s.User);
+
+        builder.Entity<ChatSession>()
+            .OwnsMany(s => s.Messages, m =>
+            {
+                m.ToJson();
+            });
     }
 
 }

@@ -47,7 +47,7 @@ public class TaskEventRepository
             sql += @" AND EXISTS (SELECT 1 FROM unnest(e.""Who"") AS w WHERE EXISTS (SELECT 1 FROM unnest(@who) AS input WHERE w ILIKE '%' || input || '%'))";
         }
 
-            if (!string.IsNullOrWhiteSpace(taskItem.Where))
+        if (!string.IsNullOrWhiteSpace(taskItem.Where))
         {
             sql += @" AND e.""Where"" ILIKE @location ";
         }
@@ -254,7 +254,7 @@ public class TaskEventRepository
                 IsCompleted = reader.GetBoolean(8)
             });
         }
-            return results;
+        return results;
     }
 
     public async Task UpdateAsync(TaskEvent taskEvent)
