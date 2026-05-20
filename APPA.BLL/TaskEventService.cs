@@ -25,7 +25,7 @@ public class TaskEventService
         _embeddingEngine = embeddingEngine;
     }
 
-    public async Task<(string Message, Guid SessionId)> HandleUserInput(string input, string userId, Guid? sessionId = null)
+    public async Task<(string Message, Guid SessionId, List<ParsedTask> PendingTasks)> HandleUserInput(string input, string userId, Guid? sessionId = null)
     {
         try
         {
@@ -48,31 +48,21 @@ public class TaskEventService
                 Console.WriteLine("RAW JSON: " + raw);
                 AiResponse result = JsonSerializer.Deserialize<AiResponse>(raw);
 
+                var pendingTasks = new List<ParsedTask>();
+
                 foreach (var parsed in result.Answer.ParsedTasks)
                 {
-                    /*
                     if (parsed.Questions.Count > 0)
+                    {
+                        pendingTasks.Add(parsed);
                         continue;
-                    */
+                    }
+
                     var taskevent = parsed.Task;
                     switch (parsed.Objective)
                     {
                         case "CreateEvent":
-                            var searchText = BuildSearchText(taskevent);
-                            var newtask = new TaskEvent
-                            {
-                                UserId = userId,
-                                Title = taskevent.What,
-                                Objective = parsed.Objective,
-                                Who = taskevent.Who ?? [],
-                                Where = taskevent.Where,
-                                StartTime = taskevent.StartTime.HasValue ? DateTime.SpecifyKind(taskevent.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
-                                EndTime = taskevent.EndTime.HasValue ? DateTime.SpecifyKind(taskevent.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
-                                IsCompleted = false,
-                                Embedding = await _embeddingEngine.Embed(searchText),
-                                SearchVector = await _taskEventRepository.ComputeSearchVectorAsync(searchText)
-                            };
-                            await _taskEventRepository.AddAsync(newtask);
+                            await CreateEventFromTask(taskevent, userId);
                             break;
 
                         case "QueryEvent":
@@ -85,8 +75,10 @@ public class TaskEventService
                             var scored = new List<(TaskEvent Event, double Score)>();
                             for (int i = 0; i < ragResults.Count; i++)
                             {
+                                Console.WriteLine(ragResults[i].Title);
                                 for (int j = 0; j < tfidfResults.Count; j++)
                                 {
+                                    Console.WriteLine(tfidfResults[i].Title);
                                     if (ragResults[i].Id == tfidfResults[j].Id)
                                     {
                                         double rrfScore = 1.0 / (k + (i + 1)) + 1.0 / (k + (j + 1));
@@ -117,14 +109,33 @@ public class TaskEventService
                 session.Messages.Add(new Message { Role = "assistant", Content = assistantMessage });
                 await _chatSessionRepository.UpdateAsync(session);
 
-                return (assistantMessage, session.Id);
+                return (assistantMessage, session.Id, pendingTasks);
             }
-            return ("Sorry, I couldn't process your request.", session.Id);
+            return ("Sorry, I couldn't process your request.", session.Id, new List<ParsedTask>());
         }
         catch (Exception ex)
         {
-            return ($"Error: {ex.Message}", sessionId ?? Guid.Empty);
+            return ($"Error: {ex.Message}", sessionId ?? Guid.Empty, new List<ParsedTask>());
         }
+    }
+
+    public async Task CreateEventFromTask(TaskItem task, string userId)
+    {
+        var searchText = BuildSearchText(task);
+        var newtask = new TaskEvent
+        {
+            UserId = userId,
+            Title = task.What,
+            Objective = "CreateEvent",
+            Who = task.Who ?? [],
+            Where = task.Where,
+            StartTime = task.StartTime.HasValue ? DateTime.SpecifyKind(task.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
+            EndTime = task.EndTime.HasValue ? DateTime.SpecifyKind(task.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
+            IsCompleted = false,
+            Embedding = await _embeddingEngine.Embed(searchText),
+            SearchVector = await _taskEventRepository.ComputeSearchVectorAsync(searchText)
+        };
+        await _taskEventRepository.AddAsync(newtask);
     }
 
     public async Task<List<TaskEvent>> GetTaskEvents()

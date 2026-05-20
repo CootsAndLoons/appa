@@ -56,6 +56,6 @@ function onAfterChat(form) {
         document.getElementById('sessionId').value = sessionId;
     }
 
-    form.reset();
+    document.getElementById('myInput').value = '';
 }
 
