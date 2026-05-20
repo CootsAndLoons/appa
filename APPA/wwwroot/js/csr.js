@@ -18,11 +18,26 @@
 });
 
 function onBeforeChat(form) {
-    document.getElementById('myBtn').disabled = true;
-    document.getElementById('myInput').disabled = true;
-    document.getElementById('myInput').style.opacity = 0.5;
+    var msgPage = document.getElementById('msg-page');
+    var input = document.getElementById('myInput');
 
-    const loader = document.createElement('div');
+    var userBubble = document.createElement('div');
+    userBubble.className = 'outgoing-chats';
+    userBubble.innerHTML = `
+        <div class="outgoing-msg">
+            <div class="outgoing-chats-msg">
+                <p>${input.value}</p>
+                <span class="time">You</span>
+            </div>
+        </div>
+    `;
+    msgPage.appendChild(userBubble);
+
+    document.getElementById('myBtn').disabled = true;
+    input.disabled = true;
+    input.style.opacity = 0.5;
+
+    var loader = document.createElement('div');
     loader.id = 'chat-loader';
     loader.className = 'received-chats';
     loader.innerHTML = `
@@ -40,8 +55,7 @@ function onBeforeChat(form) {
             </div>
         </div>
     `;
-
-    document.getElementById('msg-page').appendChild(loader);
+    msgPage.appendChild(loader);
 }
 
 function onAfterChat(form) {
