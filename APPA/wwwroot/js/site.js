@@ -6,6 +6,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("menuBtn");
     const closeBtn = document.getElementById("closeSidebar");
     const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("main"); 
+
+    
+    sidebar.classList.add("open");
 
     btn.addEventListener("click", function () {
         sidebar.classList.toggle("open");

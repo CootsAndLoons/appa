@@ -69,6 +69,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.MapStaticAssets();
+
+app.UseRouting();
 
 app.MapGet("/", context =>
 {
@@ -76,12 +80,8 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
-app.UseRouting();
-
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
