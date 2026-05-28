@@ -127,9 +127,9 @@ public class TaskEventService
         }
     }
 
-    public async Task<List<TaskEvent>> GetTaskEvents()
+    public async Task<List<TaskEvent>> GetTasksForCalendar()
     {
-        return await _taskEventRepository.GetAllAsync();
+        return await _taskEventRepository.GetTasksForCalendar();
     }
 
     private static string BuildSearchText(TaskItem task)

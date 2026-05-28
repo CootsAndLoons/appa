@@ -29,11 +29,20 @@ public class TaskEventRepository
         return (NpgsqlTsVector)result!;
     }
 
-    public async Task<List<TaskEvent>> GetAllAsync()
+    public async Task<List<TaskEvent>> GetTasksForCalendar()
     {
-        return await _appaContext.Taskitems.ToListAsync();
+        return await _appaContext.Taskitems
+            .Select(t => new TaskEvent
+            {
+                Id = t.Id,
+                Title = t.Title,
+                StartTime = t.StartTime,
+                EndTime = t.EndTime,
+                Who = t.Who,
+                Where = t.Where,
+            })
+            .ToListAsync();
     }
-
     public async Task AddAsync(TaskEvent taskEvent)
     {
         _appaContext.Add(taskEvent);

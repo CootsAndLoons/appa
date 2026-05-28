@@ -5,7 +5,43 @@
 @{
     ViewData["Title"] = "Calendar";
 }
+<div class="modal fade" id="eventModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
 
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-semibold">Event details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body pt-0">
+
+                <div class="mb-3">
+                    <div class="text-muted small">What</div>
+                    <div id="view-what" class="fw-semibold"></div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small">Who</div>
+                    <div id="view-who"></div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small">Where</div>
+                    <div id="view-where"></div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="text-muted small">When</div>
+                    <div id="view-when"></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>
 <!-- FullCalendar CSS -->
 <link rel="stylesheet" href="~/css/calendar.css"/>
 <h2>Calendar</h2>
@@ -13,6 +49,7 @@
 <div id="calendar"></div>
 
 <!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.js"></script>
 
 <script src="~/js/calendar.js"></script>

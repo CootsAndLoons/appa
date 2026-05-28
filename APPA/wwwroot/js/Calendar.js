@@ -14,20 +14,29 @@ document.addEventListener("DOMContentLoaded", function () {
         events: "/Calendar?handler=Events",
 
         eventClick: function (info) {
-            activeEventId = info.event.id;
-            document.getElementById("edit-what").value = info.event.title;
-            document.getElementById("edit-who").value = info.event.extendedProps.who;
-            document.getElementById("edit-where").value =
-                info.event.extendedProps.where;
+            const props = info.event.extendedProps || {};
 
-            const when = new Date(info.event.start);
-            const local = new Date(when - when.getTimezoneOffset() * 60000)
-                .toISOString()
-                .slice(0, 16);
-            document.getElementById("edit-when").value = local;
+            document.getElementById("view-what").innerText = info.event.title || "";
+            document.getElementById("view-who").innerText = props.who || "";
+            document.getElementById("view-where").innerText = props.where || "";
+
+            const start = info.event.start;
+            const end = info.event.end;
+
+            let timeText = "";
+
+            if (start) {
+                timeText += new Date(start).toLocaleString();
+            }
+
+            if (end) {
+                timeText += " until " + new Date(end).toLocaleString();
+            }
+
+            document.getElementById("view-when").innerText = timeText || "No time set";
 
             new bootstrap.Modal(document.getElementById("eventModal")).show();
-        },
+        }
     });
 
     calendar.render(); // inside DOMContentLoaded
