@@ -19,7 +19,7 @@ namespace APPA.Pages
         public async Task<JsonResult> OnGetEventsAsync()
         {
 
-            var events = await _taskEventService.GetTasksForCalendar();
+            var events = await _taskEventService.GetTaskEvents();
             var fcEvents = events.Select(e => new
             {
                 id = e.Id,
