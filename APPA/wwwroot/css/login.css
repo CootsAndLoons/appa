@@ -1,11 +1,9 @@
 :root {
-  --color-black: #030117;
-  --color-purple: #1d013c;
-  --color-dark-green: #07282d;
-  --color-green: #0f4341;
-  --color-light-green: #44806c;
-  --color-dark-blue: #12648a;
-  --color-light-blue: #3cb0d7;
+    --cffy-theme-synthetic-a0: #131C28;
+    --cffy-theme-synthetic-a10: #303438;
+    --cffy-theme-synthetic-a20: #454A4E;
+    --cffy-theme-synthetic-a30: #818486;
+    --cffy-theme-synthetic-a40: #BEB6B2;
 }
 
 body {

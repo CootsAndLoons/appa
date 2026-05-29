@@ -1,11 +1,13 @@
 :root {
-    --color-black: #030117;
-    --color-purple: #1D013C;
-    --color-dark-green: #07282D;
-    --color-green: #0F4341;
-    --color-light-green: #44806C;
-    --color-dark-blue: #12648A;
-    --color-light-blue: #3CB0D7;
+    --cffy-theme-synthetic-a0: #131C28;
+    --cffy-theme-synthetic-a10: #303438;
+    --cffy-theme-synthetic-a20: #454A4E;
+    --cffy-theme-synthetic-a30: #818486;
+    --cffy-theme-synthetic-a40: #BEB6B2;
+}
+
+body {
+    font-family: 'Saira Stencil', sans-serif;
 }
 
 .navbar-container {
@@ -17,33 +19,33 @@
 
 /* Navbar styling */
 .navbar-custom {
-    background: var(--color-dark-green) !important;
-    border-color: var(--color-green) !important;
+    background: var(--cffy-theme-synthetic-a0) !important;
+    border-color: var(--cffy-theme-synthetic-a30) !important;
 }
 
     .navbar-custom .navbar-brand {
-        color: var(--color-light-blue) !important;
+        color: var(--cffy-theme-synthetic-a30) !important;
         font-weight: 600;
     }
 
     .navbar-custom .nav-link {
-        color: var(--color-light-green) !important;
+        color: var(--cffy-theme-synthetic-a30) !important;
         transition: color 0.2s;
     }
 
         .navbar-custom .nav-link:hover {
-            color: var(--color-light-blue) !important;
+            color: var(--cffy-theme-synthetic-a30) !important;
         }
 
     .navbar-custom .btn-outline-light {
-        color: var(--color-light-blue);
-        border-color: var(--color-light-blue);
+        color: var(--cffy-theme-synthetic-a30);
+        border-color: var(--cffy-theme-synthetic-a30);
     }
 
         .navbar-custom .btn-outline-light:hover {
-            background: var(--color-light-blue);
-            border-color: var(--color-light-blue);
-            color: var(--color-dark-green);
+            background: var(--cffy-theme-synthetic-a20);
+            border-color: var(--cffy-theme-synthetic-a30);
+            color: var(--cffy-theme-synthetic-a10);
         }
 
 html {
@@ -58,7 +60,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem var(--color-light-green), 0 0 0 0.25rem var(--color-light-blue);
+    box-shadow: 0 0 0 0.1rem var(--cffy-theme-synthetic-a30), 0 0 0 0.25rem var(--cffy-theme-synthetic-a30);
 }
 
 html {
@@ -73,7 +75,7 @@ body {
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-    color: var(--color-dark-green);
+    color: var(--cffy-theme-synthetic-a30);
     text-align: end;
 }
 
@@ -90,7 +92,8 @@ body {
     left: -250px;
     width: 250px;
     height: 100%;
-    background: var(--color-black);
+    background: var(--cffy-theme-synthetic-a0);
+    border-right: 1px solid var(--cffy-theme-synthetic-a30);
     padding-top: 60px;
     transition: left 0.3s ease;
     z-index: 1000;
@@ -106,11 +109,11 @@ body {
         display: block;
         padding: 10px 15px;
         text-decoration: none;
-        color: var(--color-light-green);
+        color: var(--cffy-theme-synthetic-a30);
     }
 
         .sidebar a:hover {
-            color: var(--color-light-blue);
+            color: var(--cffy-theme-synthetic-a40);
         }
 
 .close-btn {
@@ -121,7 +124,7 @@ body {
     border: none;
     background: none;
     cursor: pointer;
-    color: var(--color-light-blue);
+    color: var(--cffy-theme-synthetic-a30);
 }
 
 /* MAIN CONTENT SHIFT */
@@ -140,7 +143,7 @@ body {
     border-radius: 8px;
     width: 40%;
     height: 3rem;
-    color: var(--color-light-green);
+    color: var(--cffy-theme-synthetic-a30);
     transition: transform 0.5s, opacity 0.5s;
 }
 
@@ -162,9 +165,9 @@ body {
 }
 
 .Last-Chats-Title {
-    background-color: var(--color-dark-green);
-    color: var(--color-light-green);
-    border: 2px solid var(--color-green);
+    background-color: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a40);
+    border: 2px solid var(--cffy-theme-synthetic-a30);
     cursor: pointer;
     padding: 3px;
     transition: opacity 0.5s;
@@ -178,9 +181,9 @@ body {
     top: 15px;
     left: 15px;
     z-index: 1100; 
-    background: var(--color-dark-green);
-    color: var(--color-light-blue);
-    border: 1px solid var(--color-light-blue);
+    background: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a40);
+    border: 1px solid var(--cffy-theme-synthetic-a40);
     border-radius: 6px;
     padding: 6px 12px;
     font-size: 18px;
