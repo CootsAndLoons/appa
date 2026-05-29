@@ -31,18 +31,19 @@ class AiService:
             ("QueryEvent", response.query_tasks),
         ]
 
-        tasks_with_questions = []
+        parsed_Tasks = []
         for objective, tasks in task_groups:
             for task in tasks:
-                missing_fields = []
-                for k, v in vars(task).items():
-                    if v is None:
-                        missing_fields.append(k)
                 questions = []
-                for field in missing_fields:
-                    print(field)
-                    questions.append(self.b.Clarify(field))
-                tasks_with_questions.append(
+                if objective == "CreateEvent":
+                    missing_fields = []
+                    for k, v in vars(task).items():
+                        if v is None:
+                            missing_fields.append(k)
+                    for field in missing_fields:
+                        print(field)
+                        questions.append(self.b.Clarify(field))
+                parsed_Tasks.append(
                     {
                         "Objective": objective,
                         "task": task,
@@ -50,8 +51,9 @@ class AiService:
                     }
                 )
 
-        hasQuestions = any(len(item["questions"]) > 0 for item in tasks_with_questions)
-        all_tasks = [item["task"] for item in tasks_with_questions]
+        hasQuestions = any(len(item["questions"]) > 0 for item in parsed_Tasks)
+        all_tasks = [item["task"] for item in parsed_Tasks]
+        all_objectives = [item["Objective"] for item in parsed_Tasks]
 
         if chat_reply and len(all_tasks) == 0:
             message = chat_reply
@@ -59,6 +61,7 @@ class AiService:
             message = self.b.Respond(
                 hasQuestions=hasQuestions,
                 tasks=all_tasks,
+                objectives=all_objectives,
                 chatReply=chat_reply,
             )
 
@@ -66,7 +69,7 @@ class AiService:
         history.append(Message(role="assistant", content=message))
 
         return {
-            "ParsedTasks": tasks_with_questions,
+            "ParsedTasks": parsed_Tasks,
             "message": message,
         }
 

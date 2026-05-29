@@ -85,21 +85,25 @@ function ChatReply(history: Message[], user_message: string) -> string {
   "#
 }
 
-function Respond(hasQuestions: bool, tasks: Task[], chatReply: string?) -> string {
+function Respond(hasQuestions: bool, tasks: Task[], objectives: string[], chatReply: string?) -> string {
   client CustomOllama
   prompt #"
     You are a friendly calendar assistant. Write a short, natural response to the user.
 
     {% if tasks | length > 0 %}
-    The events understood:
+    The user's intents:
     {% for task in tasks %}
-    - {{ task.what }} at {{ task.start_time }}
+    - [{{ objectives[loop.index0] }}] {{ task.what }} at {{ task.start_time }}
     {% endfor %}
 
     {% if hasQuestions %}
     Some details are missing. Let the user know you understood their intent but need a few more details before creating the event. Keep it brief and warm.
     {% else %}
-    All details are present. Confirm to the user that their event(s) have been scheduled. Mention the relevant details (what, when) naturally.
+    For each intent, respond appropriately:
+    - CreateEvent: Confirm the event has been scheduled. Mention the relevant details naturally.
+    - QueryEvent: Acknowledge you are searching for the requested events.
+    - UpdateEvent: Confirm the event has been updated.
+    - DeleteEvent: Confirm the event has been deleted.
     {% endif %}
     {% endif %}
 

@@ -14,6 +14,7 @@
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -25,6 +26,7 @@
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -35,19 +37,13 @@
     from {
         transform: rotate(0deg);
     }
+
     to {
         transform: rotate(360deg);
     }
 }
 
 
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: sans-serif;
-}
 
 html {
     height: 100%;
@@ -56,7 +52,15 @@ html {
 .container {
     max-width: 100% !important;
     padding: 0 !important;
-    margin: 0 !important;
+    margin-top: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 0 !important;
+    margin-left: 0 !important;
+    transition: margin-left 0.3s ease;
+}
+
+body.sidebar-open .container {
+    margin-left: 250px !important;
 }
 
 main {
@@ -64,9 +68,11 @@ main {
 }
 
 .chat-container {
-    height: calc(100vh - 57px);
+    height: 100vh;
+    width: 100%;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .msg-header h4 {
@@ -85,7 +91,6 @@ main {
     background: var(--color-black);
 }
 
-    /* Scrollbar styling */
     .msg-page::-webkit-scrollbar {
         width: 8px;
     }
@@ -123,12 +128,12 @@ main {
         word-wrap: break-word;
     }
 
-.received-msg-inbox.loader {
-    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><path fill="none" stroke="%2344806C" stroke-width="15" stroke-linecap="round" stroke-dasharray="300 385" stroke-dashoffset="0" d="M275 75c0 31-27 50-50 50-58 0-92-100-150-100-28 0-50 22-50 50s23 50 50 50c58 0 92-100 150-100 24 0 50 19 50 50Z"><animate attributeName="stroke-dashoffset" calcMode="spline" dur="2" values="685;-685" keySplines="0 0 1 1" repeatCount="indefinite"></animate></path></svg>');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100px;
-}
+    .received-msg-inbox.loader {
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><path fill="none" stroke="%2344806C" stroke-width="15" stroke-linecap="round" stroke-dasharray="300 385" stroke-dashoffset="0" d="M275 75c0 31-27 50-50 50-58 0-92-100-150-100-28 0-50 22-50 50s23 50 50 50c58 0 92-100 150-100 24 0 50 19 50 50Z"><animate attributeName="stroke-dashoffset" calcMode="spline" dur="2" values="685;-685" keySplines="0 0 1 1" repeatCount="indefinite"></animate></path></svg>');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 100px;
+    }
 
 .outgoing-chats {
     display: flex;
@@ -140,7 +145,6 @@ main {
     background: var(--color-dark-blue);
     padding: 10px 14px;
     border-radius: 10px 0 10px 10px;
-    
     border: 1px solid var(--color-light-blue);
 }
 
@@ -162,7 +166,7 @@ main {
 .msg-bottom {
     padding: 10px 12px;
     background: var(--color-black);
-    border-top: 1px solid var(--color-dark-blue);
+    border-top: transparent;
 }
 
 .input-group {
@@ -214,6 +218,34 @@ main {
             cursor: not-allowed;
             animation: spin 1s linear infinite;
         }
+
+/* Query result cards */
+.query-results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: slideInDown 0.3s ease-out;
+}
+
+.query-result-card {
+    background: var(--color-green);
+    border: 1px solid var(--color-light-green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    max-width: 75%;
+}
+
+    .query-result-card strong {
+        color: var(--color-light-blue);
+        font-size: 14px;
+    }
+
+    .query-result-card p {
+        color: #d4f0e8;
+        font-size: 13px;
+        margin: 4px 0 0;
+        line-height: 1.4;
+    }
 
 @media (max-width: 480px) {
     .chat-container {

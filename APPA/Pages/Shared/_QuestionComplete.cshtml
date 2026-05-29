@@ -1,0 +1,25 @@
+@model string
+
+<div class="received-chats">
+    <div class="received-msg">
+        <div class="received-msg-inbox">
+            <p>@Model</p>
+            <span class="time">AI Assistant</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var form = document.getElementById('chat-form');
+        form.setAttribute('hx-post', '/ChatPage?handler=Chat');
+        htmx.process(form);
+
+        var hidden = document.getElementById('fieldName');
+        if (hidden) hidden.remove();
+
+        var input = document.getElementById('myInput');
+        input.type = 'text';
+        input.placeholder = 'Type your message...';
+    })();
+</script>

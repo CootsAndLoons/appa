@@ -1,14 +1,5 @@
-﻿@model (string Query, string Result)
-
-<!-- Outgoing: user's question -->
-<div class="outgoing-chats">
-    <div class="outgoing-msg">
-        <div class="outgoing-chats-msg">
-            <p>@Model.Query</p>
-            <span class="time">You</span>
-        </div>
-    </div>
-</div>
+@using APPA.Domain
+@model (string Query, string Result, List<TaskEvent>? QueryResults)
 
 <!-- Incoming: AI response -->
 <div class="received-chats">
@@ -20,3 +11,37 @@
     </div>
 </div>
 
+@if (Model.QueryResults != null && Model.QueryResults.Count > 0)
+{
+    <div class="query-results">
+        @foreach (var task in Model.QueryResults)
+        {
+            <div class="query-result-card">
+                <strong>@task.Title</strong>
+                @if (!string.IsNullOrEmpty(task.Where))
+                {
+                    <p>@task.Where</p>
+                }
+                @if (task.StartTime.HasValue)
+                {
+                    <p>@task.StartTime.Value.ToString("MMM dd, yyyy h:mm tt") - @task.EndTime?.ToString("h:mm tt")</p>
+                }
+                @if (task.Who != null && task.Who.Count > 0)
+                {
+                    <p>@string.Join(", ", task.Who)</p>
+                }
+            </div>
+        }
+    </div>
+}
+else if (Model.QueryResults != null && Model.QueryResults.Count == 0)
+{
+    <div class="received-chats">
+        <div class="received-msg">
+            <div class="received-msg-inbox">
+                <p>I couldn't find any matching events.</p>
+                <span class="time">AI Assistant</span>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,33 @@
+@model APPA.Pages.QuestionPromptModel
+
+<div class="received-chats">
+    <div class="received-msg">
+        <div class="received-msg-inbox">
+            <p>@Model.QuestionText</p>
+            <span class="time">AI Assistant</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var form = document.getElementById('chat-form');
+        form.setAttribute('hx-post', '/ChatPage?handler=Answer');
+        htmx.process(form);
+
+        var hidden = document.getElementById('fieldName');
+        if (!hidden) {
+            hidden = document.createElement('input');
+            hidden.type = 'hidden';
+            hidden.id = 'fieldName';
+            hidden.name = 'FieldName';
+            form.appendChild(hidden);
+        }
+        hidden.value = '@Model.FieldName';
+        hidden.defaultValue = '@Model.FieldName';
+
+        var input = document.getElementById('myInput');
+        input.type = '@Model.InputType';
+        input.placeholder = '@Model.Placeholder';
+    })();
+</script>

@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,17 +14,18 @@
     @await RenderSectionAsync("Styles", required: false)
 
 </head>
+
 <body>
-    <header>
+    <!--<header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark navbar-custom border-bottom box-shadow">
-            <div class="container">
+            <div class="container" id="main">
                 <button id="menuBtn" class="btn btn-outline-light me-2">
                     ☰
                 </button>
 
                 <a class="navbar-brand" asp-area="" asp-page="/LandingPage">APPA</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
@@ -33,59 +35,87 @@
                 </div>
             </div>
         </nav>
-    </header>
+    </header>-->
+
+    <button id="menuBtn" class="menu-toggle-btn">☰</button>
+
     <div id="sidebar" class="sidebar">
 
-        <button id="closeSidebar" class="close-btn">
-            ✗
-        </button>
+        <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
 
         <a asp-page="/LandingPage">Home</a>
         <a asp-page="/ChatPage">Chat</a>
         <a asp-page="/Calendar">Calendar</a>
 
-        <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
+        
         <div id="Last-Chats">
             <h5 class="Last-Chats-Title"> Meeting in Australia</h5>
         </div>
-        <div class="Sidebar-User-Account">
+        <!--<div class="Sidebar-User-Account">
             <h4> Jose Garcia Acosta </h4>
+        </div>-->
+
+        <div class="sidebar-bottom">
+            <a asp-page="/Settings">Settings</a>
+            <button id="logout" type="button" class="nav-link btn btn-link text-dark border-0"
+                    onclick="handleLogout()">Logout</button>
         </div>
+
     </div>
-    <div class="container">
+
+ 
+    <div class="container main-content">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
     
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 
     <script>
         function NewChat() {
-            const lastChatsOnChat = document.querySelectorAll(".outgoing-chats")
+        const lastChatsOnChat = document.querySelectorAll(".outgoing-chats")
         const receivedChatsOnChat = document.querySelectorAll(".received-chats")
 
-            console.log(lastChatsOnChat.length)
+        console.log(lastChatsOnChat.length)
 
-            if (lastChatsOnChat.length === 0) {
-            return
-            }
-            const LastChats = document.getElementById("Last-Chats")
-            const newChat = document.createElement("h5")
-            newChat.classList.add("Last-Chats-Title")
-            newChat.textContent = "AI Title"
-            LastChats.appendChild(newChat)
-            lastChatsOnChat.forEach(Chats => {
-                Chats.remove()
-            })
-            receivedChatsOnChat.forEach(Chats => {
-            Chats.remove()
-            })
+        if (lastChatsOnChat.length === 0) {
+        return
+        }
+        const LastChats = document.getElementById("Last-Chats")
+        const newChat = document.createElement("h5")
+        newChat.classList.add("Last-Chats-Title")
+        newChat.textContent = "AI Title"
+        LastChats.appendChild(newChat)
+        lastChatsOnChat.forEach(Chats => {
+        Chats.remove()
+        })
+        receivedChatsOnChat.forEach(Chats => {
+        Chats.remove()
+        })
+        }
+
+        function handleLogout() {
+        // Call the logout endpoint
+        fetch('/Identity/Account/Logout', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        }
+        }).then(() => {
+        // Redirect to landing page after logout
+        window.location.href = '/LandingPage';
+        }).catch(error => {
+        console.error('Logout failed:', error);
+        // Redirect anyway in case of error
+        window.location.href = '/LandingPage';
+        });
         }
     </script>
-
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>

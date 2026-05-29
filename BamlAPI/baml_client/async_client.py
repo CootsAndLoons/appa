@@ -127,19 +127,19 @@ class BamlAsyncClient:
                 "history": history,"user_message": user_message,"today": today,
             })
             return typing.cast(types.Result, __result__.cast_to(types, types, stream_types, False, __runtime__))
-    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> str:
         # Check if on_tick is provided
         if 'on_tick' in baml_options:
             # Use streaming internally when on_tick is provided
-            __stream__ = self.stream.Respond(hasQuestions=hasQuestions,tasks=tasks,chatReply=chatReply,
+            __stream__ = self.stream.Respond(hasQuestions=hasQuestions,tasks=tasks,objectives=objectives,chatReply=chatReply,
                 baml_options=baml_options)
             return await __stream__.get_final_response()
         else:
             # Original non-streaming code
             __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="Respond", args={
-                "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+                "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
             })
             return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
     async def RunAgent(self, history: str,
@@ -202,11 +202,11 @@ class BamlStreamClient:
           lambda x: typing.cast(types.Result, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
-    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlStream[str, str]:
         __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         })
         return baml_py.BamlStream[str, str](
           __result__,
@@ -255,11 +255,11 @@ class BamlHttpRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="request")
         return __result__
-    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         }, mode="request")
         return __result__
     async def RunAgent(self, history: str,
@@ -298,11 +298,11 @@ class BamlHttpStreamRequestClient:
             "history": history,"user_message": user_message,"today": today,
         }, mode="stream")
         return __result__
-    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],chatReply: typing.Optional[str] = None,
+    async def Respond(self, hasQuestions: bool,tasks: typing.List["types.Task"],objectives: typing.List[str],chatReply: typing.Optional[str] = None,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Respond", args={
-            "hasQuestions": hasQuestions,"tasks": tasks,"chatReply": chatReply,
+            "hasQuestions": hasQuestions,"tasks": tasks,"objectives": objectives,"chatReply": chatReply,
         }, mode="stream")
         return __result__
     async def RunAgent(self, history: str,
