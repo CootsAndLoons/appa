@@ -45,8 +45,6 @@
     <div id="sidebar" class="sidebar">
 
         <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
-
-        <a asp-page="/LandingPage">Home</a>
         <a asp-page="/ChatPage">Chat</a>
         <a asp-page="/Calendar">Calendar</a>
 
@@ -54,14 +52,17 @@
         <div id="Last-Chats">
             <h5 class="Last-Chats-Title"> Meeting in Australia</h5>
         </div>
-        <!--<div class="Sidebar-User-Account">
-            <h4> Jose Garcia Acosta </h4>
-        </div>-->
+        
 
         <div class="sidebar-bottom">
-            <a asp-page="/Settings">Settings</a>
-            <button id="logout" type="button" class="nav-link btn btn-link text-dark border-0"
-                    onclick="handleLogout()">Logout</button>
+            <a asp-page="/Settings" class="sidebar-action">Settings</a>
+
+            <button id="logout"
+                    type="button"
+                    class="sidebar-action logout-btn"
+                    onclick="handleLogout()">
+                Logout
+            </button>
         </div>
 
     </div>

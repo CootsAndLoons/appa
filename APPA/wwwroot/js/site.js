@@ -4,18 +4,21 @@
 // Write your JavaScript code.
 document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("menuBtn");
-    const closeBtn = document.getElementById("closeSidebar");
     const sidebar = document.getElementById("sidebar");
-    const main = document.getElementById("main"); 
 
-    
     sidebar.classList.add("open");
+    document.body.classList.add("sidebar-open")
 
     btn.addEventListener("click", function () {
         sidebar.classList.toggle("open");
+        document.body.classList.toggle("sidebar-open");
     });
 
-    closeBtn.addEventListener("click", function () {
-        sidebar.classList.remove("open");
-    });
+    const closeBtn = document.getElementById("closeSidebar");
+    if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+            sidebar.classList.remove("open");
+            document.body.classList.remove("sidebar-open");
+        });
+    }
 });

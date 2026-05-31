@@ -7,7 +7,7 @@
 }
 
 body {
-    background: rgba(37, 49, 63);
+    background: var(--cffy-theme-synthetic-a0);
 }
 
 /* Animation keyframes */
@@ -42,25 +42,25 @@ body {
 
 .form-control, .form-select {
     background-color: white !important;
-    color: var(--color-black) !important;
-    border-color: var(--color-dark-blue) !important;
+    color: var(--cffy-theme-synthetic-a0) !important;
+    border-color: var(--cffy-theme-synthetic-a30) !important;
 }
 
 .form-floating label {
-    color: var(--color-light-green);
+    color: var(--cffy-theme-synthetic-a40);
 }
 
 .form-control:focus, .form-select:focus {
     background-color: white !important;
-    color: var(--color-black) !important;
-    border-color: var(--color-dark-blue) !important;
-    box-shadow: 0 0 0 0.2rem var(--color-purple) !important;
+    color: var(--cffy-theme-synthetic-a0) !important;
+    border-color: var(--cffy-theme-synthetic-a30) !important;
+    box-shadow: 0 0 0 0.2rem var(--cffy-theme-synthetic-a40) !important;
 }
 }
 
 .form-control:-webkit-autofill {
     -webkit-box-shadow: 0 0 0px 1000px white inset !important;
-    -webkit-text-fill-color: var(--color-black) !important;
+    -webkit-text-fill-color: var(--cffy-theme-synthetic-a0) !important;
 }
 
 

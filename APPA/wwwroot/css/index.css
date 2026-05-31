@@ -56,12 +56,12 @@ html {
     margin-top: 0 !important;
     margin-right: 0 !important;
     margin-bottom: 0 !important;
-    margin-left: 0 !important;
     transition: margin-left 0.3s ease;
 }
 
 body.sidebar-open .container {
     margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
 }
 
 main {

@@ -130,11 +130,14 @@ body {
 /* MAIN CONTENT SHIFT */
 .main-content {
     margin-left: 0;
+    padding-left: 70px;
+    padding-top: 20px;
     transition: margin-left 0.3s ease;
 }
 
 .sidebar.open ~ .main-content {
     margin-left: 250px;
+    padding-left: 20px;
 }
 
 .New-Chat-Button {
@@ -195,5 +198,33 @@ body {
 .sidebar.open ~ .menu-toggle-btn {
     opacity: 0;
     visibility: hidden;
+}
+
+.sidebar-bottom {
+    margin-top: auto; /* pushes it to the bottom */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.sidebar-action {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    text-align: left;
+    text-decoration: none;
+    background: none;
+    border: none;
+    color: var(--cffy-theme-synthetic-a30);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+    .sidebar-action:hover {
+        color: var(--cffy-theme-synthetic-a40);
+    }
+
+.logout-btn {
+    text-align: left;
 }
 

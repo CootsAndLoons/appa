@@ -67,8 +67,9 @@ body {
 
 .btn-primary {
     background: var(--cffy-theme-synthetic-a30);
-    color: var(--cffy-theme-synthetic-a40);
+    color: var(--cffy-theme-synthetic-a0);
     border-color: transparent;
+    text-decoration: none;
 }
 
     .btn-primary:hover {
@@ -80,6 +81,7 @@ body {
     background: transparent;
     color: var(--cffy-theme-synthetic-a30);
     border-color: var(--cffy-theme-synthetic-a30);
+    text-decoration: none;
 }
 
     .btn-secondary:hover {
