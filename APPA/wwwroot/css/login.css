@@ -56,20 +56,20 @@ h2 {
 
 /* Button styling to match registration */
 .btn-primary {
-  background-color: var(--cffy-theme-synthetic-a0);
-  border-color: var(--cffy-theme-synthetic-a0);
-  color: var(--cffy-theme-synthetic-a0);
+  background-color: var(--cffy-theme-synthetic-a40);
+  border-color: var(--cffy-theme-synthetic-a10);
+  color: var(--cffy-theme-synthetic-a0);    
 }
 
 .btn-primary:hover {
-  background-color: var(--cffy-theme-synthetic-a10);
-  border-color: var(--cffy-theme-synthetic-a10);
+  background-color: var(--cffy-theme-synthetic-a30);
+  border-color: var(--cffy-theme-synthetic-a20);
   color: var(--cffy-theme-synthetic-a0);
 }
 
 /* Link styling */
 a {
-    color: #818486;
+    color: var(--cffy-theme-synthetic-a30);
     text-decoration: none;
 }
 
@@ -96,6 +96,11 @@ hr {
 }
 
 .form-check-input:checked {
-    background-color: #818486;
+    background-color: var(--cffy-theme-synthetic-a30);
     border-color: #BEB6B2;
+}
+
+.form-check-input:focus {
+    box-shadow: none;
+    outline: none;
 }
