@@ -7,7 +7,7 @@
 }
 
 body {
-    background: var(--cffy-theme-synthetic-a0);
+    background: var(--cffy-theme-synthetic-a40);
 }
 
 /* Animation keyframes */
@@ -56,7 +56,6 @@ body {
     border-color: var(--cffy-theme-synthetic-a30) !important;
     box-shadow: 0 0 0 0.2rem var(--cffy-theme-synthetic-a40) !important;
 }
-}
 
 .form-control:-webkit-autofill {
     -webkit-box-shadow: 0 0 0px 1000px white inset !important;
@@ -66,13 +65,21 @@ body {
 
 .box1 {
     background-color: transparent;
-    color: transparent;
+    margin-top: 20px;
     opacity: 0.5;
-    float: left;
-}
-
-.box2 {
-    float: right;
+    margin: 0 auto;
 
 }
 
+.h1{
+    color: var(--cffy-theme-synthetic-a0);
+    align-content:center;
+}
+
+.h3 {
+    color: var(--cffy-theme-synthetic-a10)
+}
+
+.col-md-3 {
+    margin-top: 60px;
+}
