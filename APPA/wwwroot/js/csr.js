@@ -61,7 +61,7 @@ function onBeforeChat(form) {
   msgPage.appendChild(loader);
 }
 
-function onAfterChat(form) {
+function onAfterChat(event) {
   document.getElementById("myBtn").disabled = false;
   document.getElementById("myInput").disabled = false;
   document.getElementById("myInput").style.opacity = 1;

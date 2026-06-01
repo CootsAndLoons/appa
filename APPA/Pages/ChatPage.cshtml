@@ -20,7 +20,7 @@
     <!-- Input Bar -->
     <div class="msg-bottom">
         <form id="chat-form" hx-post="/ChatPage?handler=Chat" hx-target="#msg-page" hx-swap="beforeend"
-              hx-on::before-request="onBeforeChat(this)" hx-on::after-request="onAfterChat(this)">
+              hx-on::before-request="onBeforeChat(this)" hx-on::after-request="onAfterChat(event)">
             @Html.AntiForgeryToken()
             <input type="hidden" id="sessionId" name="SessionId" value="@Model.SessionId" />
             <div class="input-group">

@@ -77,13 +77,10 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var sessionInput = document.getElementById("sessionId");
-            if (sessionInput) {
-                loadSessions();
-                if (sessionInput.value) {
-                    switchSession(sessionInput.value);
-                }
-            }
+        var sessionInput = document.getElementById("sessionId");
+        if (sessionInput) {
+        loadSessions();
+        }
         });
     </script>
 </body>

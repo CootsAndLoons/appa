@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   btn.addEventListener("click", function () {
     sidebar.classList.toggle("open");
-    //loadSessions();
   });
 
   closeBtn.addEventListener("click", function () {

@@ -68,15 +68,9 @@ public class ChatPageModel : PageModel
     [BindProperty]
     public string? FieldName { get; set; }
 
-    public async Task OnGet()
+    public void OnGet()
     {
-        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (userId != null)
-        {
-            var sessions = await _chatSessionRepository.GetByUserIdAsync(userId);
-            if (sessions.Count > 0)
-                SessionId = sessions[0].Id;
-        }
+
     }
 
     public async Task<IActionResult> OnPostNewSession()
