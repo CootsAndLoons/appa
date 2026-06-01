@@ -12,7 +12,12 @@ document.addEventListener("DOMContentLoaded", function () {
     btn.addEventListener("click", function () {
         sidebar.classList.toggle("open");
         document.body.classList.toggle("sidebar-open");
+
+        setTimeout(() => {
+            if (window.calendar) calendar.updateSize();
+        }, 310);
     });
+   
 
     const closeBtn = document.getElementById("closeSidebar");
     if (closeBtn) {
