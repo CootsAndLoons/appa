@@ -40,6 +40,9 @@ public class TaskEventService
             {
                 session = await _chatSessionRepository.CreateAsync(userId);
             }
+            Console.WriteLine("-------------------------------------------");
+            Console.WriteLine($"This is the sesssion: {session.Messages}");
+            Console.WriteLine("-------------------------------------------");
 
             var requestBody = new AiRequest { Prompt = input, History = session.Messages };
             var response = await _httpClient.PostAsJsonAsync("Parse/", requestBody);

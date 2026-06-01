@@ -1,29 +1,32 @@
-﻿document.getElementById('msg-page').addEventListener('htmx:afterSwap', function () {
+﻿document
+  .getElementById("msg-page")
+  .addEventListener("htmx:afterSwap", function () {
     setTimeout(() => {
-        this.scrollTop = this.scrollHeight;
+      this.scrollTop = this.scrollHeight;
     }, 0);
 
     document.addEventListener("htmx:configRequest", (e) => {
-        e.detail.headers["RequestVerificationToken"] =
-            document.querySelector('input[name="__RequestVerificationToken"]').value;
+      e.detail.headers["RequestVerificationToken"] = document.querySelector(
+        'input[name="__RequestVerificationToken"]',
+      ).value;
     });
 
     var input = document.getElementById("myInput");
     input.addEventListener("keypress", function (event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            document.getElementById("myBtn").click();
-        }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        document.getElementById("myBtn").click();
+      }
     });
-});
+  });
 
 function onBeforeChat(form) {
-    var msgPage = document.getElementById('msg-page');
-    var input = document.getElementById('myInput');
+  var msgPage = document.getElementById("msg-page");
+  var input = document.getElementById("myInput");
 
-    var userBubble = document.createElement('div');
-    userBubble.className = 'outgoing-chats';
-    userBubble.innerHTML = `
+  var userBubble = document.createElement("div");
+  userBubble.className = "outgoing-chats";
+  userBubble.innerHTML = `
         <div class="outgoing-msg">
             <div class="outgoing-chats-msg">
                 <p>${input.value}</p>
@@ -31,16 +34,16 @@ function onBeforeChat(form) {
             </div>
         </div>
     `;
-    msgPage.appendChild(userBubble);
+  msgPage.appendChild(userBubble);
 
-    document.getElementById('myBtn').disabled = true;
-    input.disabled = true;
-    input.style.opacity = 0.5;
+  document.getElementById("myBtn").disabled = true;
+  input.disabled = true;
+  input.style.opacity = 0.5;
 
-    var loader = document.createElement('div');
-    loader.id = 'chat-loader';
-    loader.className = 'received-chats';
-    loader.innerHTML = `
+  var loader = document.createElement("div");
+  loader.id = "chat-loader";
+  loader.className = "received-chats";
+  loader.innerHTML = `
         <div class="received-msg">
             <div class="received-msg-inbox">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="48" height="24">
@@ -55,21 +58,21 @@ function onBeforeChat(form) {
             </div>
         </div>
     `;
-    msgPage.appendChild(loader);
+  msgPage.appendChild(loader);
 }
 
 function onAfterChat(form) {
-    document.getElementById('myBtn').disabled = false;
-    document.getElementById('myInput').disabled = false;
-    document.getElementById('myInput').style.opacity = 1;
-    const loader = document.getElementById('chat-loader');
-    if (loader) loader.remove();
+  document.getElementById("myBtn").disabled = false;
+  document.getElementById("myInput").disabled = false;
+  document.getElementById("myInput").style.opacity = 1;
+  const loader = document.getElementById("chat-loader");
+  if (loader) loader.remove();
 
-    var sessionId = event.detail.xhr.getResponseHeader('X-Session-Id');
-    if (sessionId) {
-        document.getElementById('sessionId').value = sessionId;
-    }
+  var sessionId = event.detail.xhr.getResponseHeader("X-Session-Id");
+  if (sessionId) {
+    document.getElementById("sessionId").value = sessionId;
+    loadSessions();
+  }
 
-    document.getElementById('myInput').value = '';
+  document.getElementById("myInput").value = "";
 }
-

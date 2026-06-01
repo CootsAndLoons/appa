@@ -79,6 +79,52 @@ public class ChatPageModel : PageModel
         }
     }
 
+    public async Task<IActionResult> OnPostNewSession()
+    {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userId == null)
+            return Unauthorized();
+
+        var session = await _chatSessionRepository.CreateAsync(userId);
+        return new JsonResult(new { sessionId = session.Id });
+    }
+
+    public async Task<IActionResult> OnGetSessions()
+    {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userId == null)
+            return Unauthorized();
+
+        var sessions = await _chatSessionRepository.GetByUserIdAsync(userId);
+        var result = sessions.Select(s => new
+        {
+            id = s.Id,
+            title = s.Title ?? (s.Messages.Count > 0 ? Truncate(s.Messages[0].Content, 30) : "New Chat"),
+            updatedAt = s.UpdatedAt
+        });
+        return new JsonResult(result);
+    }
+
+    public async Task<IActionResult> OnGetSession(Guid sessionId)
+    {
+        var session = await _chatSessionRepository.GetByIdAsync(sessionId);
+        if (session == null)
+            return NotFound();
+
+        var messages = session.Messages.Select(m => new
+        {
+            role = m.Role,
+            content = m.Content
+        });
+        return new JsonResult(new { sessionId = session.Id, messages });
+    }
+
+    private static string Truncate(string? text, int maxLength)
+    {
+        if (string.IsNullOrEmpty(text)) return "New Chat";
+        return text.Length <= maxLength ? text : text[..maxLength] + "...";
+    }
+
     public async Task<IActionResult> OnPostChat()
     {
         if (string.IsNullOrEmpty(Query))

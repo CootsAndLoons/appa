@@ -173,6 +173,26 @@ body {
     .Last-Chats-Title:hover {
         opacity: 0.75;
     }
+
+.session-item {
+    background-color: var(--color-dark-green);
+    color: var(--color-light-green);
+    border: 2px solid var(--color-green);
+    cursor: pointer;
+    padding: 3px;
+    transition: opacity 0.5s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+    .session-item:hover {
+        opacity: 0.75;
+    }
+
+    .session-item.active {
+        border-color: var(--color-light-blue);
+    }
 .menu-toggle-btn {
     position: fixed;
     top: 15px;

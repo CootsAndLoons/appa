@@ -13,6 +13,8 @@ public class ChatSession
     [ForeignKey("UserId")]
     public ApplicationUser? User { get; set; }
 
+    public string? Title { get; set; }
+
     public List<Message> Messages { get; set; } = new();
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
