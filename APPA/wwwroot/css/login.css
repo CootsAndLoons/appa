@@ -7,18 +7,18 @@
 }
 
 body {
-  background-image: url("/images/login-background.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  min-height: 100vh;
+    background-color: #131C28;
+}
+
+.col-md-4 {
+    background-color: #131C28;
+    min-height: 100vh;
 }
 
 .form-box {
-  background-color: transparent;
-  padding: 25px;
-  border-radius: 10px;
+    background-color: #303438;
+    padding: 25px;
+    border-radius: 10px;
 }
 
 h1 {
@@ -69,7 +69,8 @@ h2 {
 
 /* Link styling */
 a {
-  color: var(--cffy-theme-synthetic-a30);
+    color: #818486;
+    text-decoration: none;
 }
 
 a:hover {
@@ -84,4 +85,17 @@ a:hover {
 hr {
   border-color: var(--cffy-theme-synthetic-a40);
   opacity: 0.5;
+}
+
+.col-md-4 {
+    padding-top: 50px;
+}
+
+.form-label {
+    color: #BEB6B2;
+}
+
+.form-check-input:checked {
+    background-color: #818486;
+    border-color: #BEB6B2;
 }

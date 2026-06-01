@@ -76,7 +76,7 @@ app.UseRouting();
 
 app.MapGet("/", context =>
 {
-    context.Response.Redirect("/LandingPage");
+    context.Response.Redirect("/Identity/Account/Login");
     return Task.CompletedTask;
 });
 
