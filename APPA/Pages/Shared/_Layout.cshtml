@@ -49,9 +49,9 @@
         <a asp-page="/Calendar">Calendar</a>
 
         
-        <div id="Last-Chats">
+        <!--<div id="Last-Chats">
             <h5 class="Last-Chats-Title"> Meeting in Australia</h5>
-        </div>
+        </div>-->
         
 
         <div class="sidebar-bottom">
@@ -112,11 +112,11 @@
         }
         }).then(() => {
         // Redirect to landing page after logout
-        window.location.href = '/LandingPage';
+        window.location.href = '/Identity/Account/Login';
         }).catch(error => {
         console.error('Logout failed:', error);
         // Redirect anyway in case of error
-        window.location.href = '/LandingPage';
+        window.location.href = '/Identity/Account/Login';
         });
         }
     </script>
