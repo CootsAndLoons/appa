@@ -5,6 +5,7 @@ using APPA.DAL;
 using APPA.Domain;
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
@@ -48,7 +49,7 @@ public class QuestionPromptModel
         }
     }
 }
-
+[Authorize]
 public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
