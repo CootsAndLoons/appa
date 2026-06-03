@@ -44,6 +44,9 @@
     <button id="menuBtn" class="menu-toggle-btn">☰</button>
 
     <div id="sidebar" class="sidebar">
+        <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post">
+            @Html.AntiForgeryToken()
+        </form>
 
         <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
         <a asp-page="/ChatPage">Chat</a>
@@ -52,17 +55,16 @@
         
         <div id="Last-Chats">
         </div>
-        <!--<div class="Sidebar-User-Account">
-            <h4> Jose Garcia Acosta </h4>
-        </div>-->
 
         
         <div class="sidebar-bottom">
             <a asp-page="/Settings" class="sidebar-action">Settings</a>
 
-            <button id="logout" type="button" class="sidebar-action logout-btn" onclick="handleLogout()">
-                Logout
-            </button>
+            <form asp-area="Identity" class="sidebar-logout" asp-page="/Account/Logout" method="post">
+                <button type="submit" class="sidebar-action logout-btn">
+                    Logout
+                </button>
+            </form>
         </div>
 
     </div>
@@ -82,10 +84,10 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            var sessionInput = document.getElementById("sessionId");
-            if (sessionInput) {
-                loadSessions();
-            }
+        var sessionInput = document.getElementById("sessionId");
+        if (sessionInput) {
+        loadSessions();
+        }
         });
     </script>
 </body>

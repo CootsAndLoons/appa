@@ -76,6 +76,8 @@ app.UseStaticFiles();
 app.MapStaticAssets();
 
 app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/", context =>
 {
@@ -83,8 +85,6 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
-app.UseAuthentication();
-app.UseAuthorization();
 app.MapRazorPages()
    .WithStaticAssets();
 

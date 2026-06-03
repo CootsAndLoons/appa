@@ -107,22 +107,3 @@ async function switchSession(sessionId) {
   msgPage.scrollTop = msgPage.scrollHeight;
   loadSessions();
 }
-
-function handleLogout() {
-  // Call the logout endpoint
-  fetch("/Identity/Account/Logout", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  })
-    .then(() => {
-      // Redirect to landing page after logout
-      window.location.href = "/LandingPage";
-    })
-    .catch((error) => {
-      console.error("Logout failed:", error);
-      // Redirect anyway in case of error
-      window.location.href = "/LandingPage";
-    });
-}

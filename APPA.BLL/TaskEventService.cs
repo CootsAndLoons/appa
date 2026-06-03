@@ -133,9 +133,9 @@ public class TaskEventService
         await _taskEventRepository.AddAsync(newtask);
     }
 
-    public async Task<List<TaskEvent>> GetTaskEvents()
+    public async Task<List<TaskEvent>> GetTasksForCalendar(string userId)
     {
-        return await _taskEventRepository.GetTasksForCalendar();
+        return await _taskEventRepository.GetTasksForCalendar(userId);
     }
 
     // Session management

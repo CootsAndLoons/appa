@@ -4,6 +4,7 @@ using APPA.BLL;
 using APPA.Domain;
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
