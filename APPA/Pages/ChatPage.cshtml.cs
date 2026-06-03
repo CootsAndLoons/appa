@@ -80,10 +80,13 @@ public class ChatPageModel : PageModel
 
     public async Task<IActionResult> OnPostChat()
     {
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (userId == null)
+            return Unauthorized();
+
         if (string.IsNullOrEmpty(Query))
             return BadRequest();
 
-        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         var (message, sessionId, pendingTasks, queryResults) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
         Result = message;
         SessionId = sessionId;
@@ -94,6 +97,9 @@ public class ChatPageModel : PageModel
             TempData["PendingTasks"] = JsonSerializer.Serialize(pendingTasks);
             TempData["CurrentTaskIndex"] = 0;
             TempData["CurrentQuestionIndex"] = 0;
+
+            if (queryResults != null)
+                TempData["DeferredQueryResults"] = JsonSerializer.Serialize(queryResults);
 
             var model = _questionFlowService.BuildPromptModel(pendingTasks[0].Questions[0]);
             return Partial("_QuestionPrompt", model);
@@ -145,6 +151,13 @@ public class ChatPageModel : PageModel
                 summary += $" with {string.Join(", ", task.Who)}";
 
             await _taskEventService.AppendToSession(SessionId.Value, "assistant", summary);
+        }
+
+        var deferredJson = TempData["DeferredQueryResults"] as string;
+        if (!string.IsNullOrEmpty(deferredJson))
+        {
+            var queryResults = JsonSerializer.Deserialize<List<TaskEvent>>(deferredJson);
+            return Partial("_ChatMessage", ("", "Your event has been created successfully!", queryResults));
         }
 
         return Partial("_QuestionComplete", "Your event has been created successfully!");

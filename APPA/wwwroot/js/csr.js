@@ -74,5 +74,8 @@ function onAfterChat(event) {
     loadSessions();
   }
 
-  document.getElementById("myInput").value = "";
+  var input = document.getElementById("myInput");
+  input.value = "";
+  input.type = "text";
+  input.placeholder = "Type your message...";
 }
