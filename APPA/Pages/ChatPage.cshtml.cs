@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
+[Authorize]
 public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
