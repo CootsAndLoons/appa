@@ -30,9 +30,10 @@ public class TaskEventRepository
         return (NpgsqlTsVector)result!;
     }
 
-    public async Task<List<TaskEvent>> GetTasksForCalendar()
+    public async Task<List<TaskEvent>> GetTasksForCalendar(string userId)
     {
         return await _appaContext.TaskEvent
+            .Where(t => t.UserId == userId)
             .Select(t => new TaskEvent
             {
                 Id = t.Id,
