@@ -36,42 +36,6 @@
                     </div>
                 </div>
 
-                
-                <div class="settings-section">
-                    <h3 class="section-title">Profile Information</h3>
-
-                    <div class="form-floating mb-3">
-                        <input asp-for="Input.Name" class="form-control" placeholder="Your Name" />
-                        <label asp-for="Input.Name">Name</label>
-                        <span asp-validation-for="Input.Name" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-floating mb-3">
-                        <input asp-for="Input.City" class="form-control" placeholder="Your City" />
-                        <label asp-for="Input.City">City</label>
-                        <span asp-validation-for="Input.City" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-floating mb-3">
-                        <select asp-for="Input.Gender" class="form-select">
-                            <option value="">Select Gender</option>
-                            <option value="Male" selected="@(Model.Input?.Gender == "Male")">Male</option>
-                            <option value="Female" selected="@(Model.Input?.Gender == "Female")">Female</option>
-                            <option value="Other" selected="@(Model.Input?.Gender == "Other")">Other</option>
-                            <option value="Prefer not to say" selected="@(Model.Input?.Gender == "Prefer not to say")">Prefer not to say</option>
-                        </select>
-                        <label asp-for="Input.Gender">Gender</label>
-                        <span asp-validation-for="Input.Gender" class="text-danger"></span>
-                    </div>
-
-                    <div class="form-floating mb-3">
-                        <input asp-for="Input.Birthday" class="form-control" type="date" />
-                        <label asp-for="Input.Birthday">Birthday</label>
-                        <span asp-validation-for="Input.Birthday" class="text-danger"></span>
-                    </div>
-                </div>
-
-                
                 <div class="settings-section">
                     <h3 class="section-title">Change Password</h3>
                     <p class="section-description">Leave blank if you don't want to change your password</p>

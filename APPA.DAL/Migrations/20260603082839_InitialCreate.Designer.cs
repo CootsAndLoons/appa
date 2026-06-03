@@ -14,8 +14,8 @@ using NpgsqlTypes;
 namespace APPA.DAL.Migrations
 {
     [DbContext(typeof(AppaContext))]
-    [Migration("20260519131003_AddSearchVector")]
-    partial class AddSearchVector
+    [Migration("20260603082839_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -35,13 +35,6 @@ namespace APPA.DAL.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
-                    b.Property<DateOnly>("Birthday")
-                        .HasColumnType("date");
-
-                    b.Property<string>("City")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("text");
@@ -53,18 +46,11 @@ namespace APPA.DAL.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("Gender")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("boolean");
 
                     b.Property<DateTimeOffset?>("LockoutEnd")
                         .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("Name")
-                        .HasColumnType("text");
 
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
@@ -103,6 +89,29 @@ namespace APPA.DAL.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("APPA.Domain.ChatSession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("ChatSessions");
                 });
 
             modelBuilder.Entity("APPA.Domain.TaskEvent", b =>
@@ -283,6 +292,46 @@ namespace APPA.DAL.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("APPA.Domain.ChatSession", b =>
+                {
+                    b.HasOne("APPA.Domain.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.OwnsMany("APPA.Domain.Message", "Messages", b1 =>
+                        {
+                            b1.Property<Guid>("ChatSessionId");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd();
+
+                            b1.Property<string>("Content")
+                                .IsRequired()
+                                .HasJsonPropertyName("content");
+
+                            b1.Property<string>("Role")
+                                .IsRequired()
+                                .HasJsonPropertyName("role");
+
+                            b1.HasKey("ChatSessionId", "__synthesizedOrdinal");
+
+                            b1.ToTable("ChatSessions");
+
+                            b1
+                                .ToJson("Messages")
+                                .HasColumnType("jsonb");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ChatSessionId");
+                        });
+
+                    b.Navigation("Messages");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("APPA.Domain.TaskEvent", b =>
