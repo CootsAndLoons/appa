@@ -79,8 +79,8 @@ public class TaskEventService
                             break;
 
                         case "QueryEvent":
-                            List<TaskEvent> ragResults = await _taskEventRepository.GetTasks(parsed.Task);
-                            List<TaskEvent> tfidfResults = await _taskEventRepository.GetTasksByTextRank(parsed.Task);
+                            List<TaskEvent> ragResults = await _taskEventRepository.GetTasks(parsed.Task, userId);
+                            List<TaskEvent> tfidfResults = await _taskEventRepository.GetTasksByTextRank(parsed.Task, userId);
 
                             double k = 0.60;
                             double threshold = 0.0325;

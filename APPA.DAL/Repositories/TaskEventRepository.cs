@@ -1,11 +1,12 @@
 using APPA;
 using APPA.Domain;
+using APPA.Domain;
+using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using NpgsqlTypes;
 using Pgvector;
-using APPA.Domain;
-using Microsoft.EntityFrameworkCore;
 using System;
+using System.Security.Claims;
 
 namespace APPA.DAL;
 
@@ -49,10 +50,10 @@ public class TaskEventRepository
         await _appaContext.SaveChangesAsync();
     }
 
-    public async Task<List<TaskEvent>> GetTasks(TaskItem taskItem)
+    public async Task<List<TaskEvent>> GetTasks(TaskItem taskItem, string userId)
     {
         var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
-                FROM ""TaskEvent"" e WHERE 1=1";
+                FROM ""TaskEvent"" e WHERE 1=1 AND e.""UserId"" = @userId";
 
         string[]? whoArray = taskItem.Who?
             .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -139,10 +140,12 @@ public class TaskEventRepository
                 parts.Add(timeText);
             }
 
+            
             var embeddingText = string.Join(" ", parts);
 
             var embeddingArray = await _embeddingEngine.Embed(embeddingText);
             cmd.Parameters.AddWithValue("embedding", new Vector(embeddingArray)).DataTypeName = "vector";
+            cmd.Parameters.AddWithValue("userId", userId);
         }
 
         var results = new List<TaskEvent>();
@@ -170,10 +173,10 @@ public class TaskEventRepository
         return results;
     }
 
-    public async Task<List<TaskEvent>> GetTasksByTextRank(TaskItem taskItem)
+    public async Task<List<TaskEvent>> GetTasksByTextRank(TaskItem taskItem, string userId)
     {
         var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
-                FROM ""TaskEvent"" e WHERE 1=1";
+                FROM ""TaskEvent"" e WHERE 1=1 AND e.""UserId"" = @userId";
 
         string[]? whoArray = taskItem.Who?
             .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -197,7 +200,10 @@ public class TaskEventRepository
             sql += @" AND e.""StartTime"" <= @endTime ";
 
         sql += @" ORDER BY ts_rank(COALESCE(e.""SearchVector"", ''::tsvector), plainto_tsquery('english', @searchText)) DESC";
-        sql += " LIMIT 3";
+        if(!string.IsNullOrWhiteSpace(taskItem.What))
+        {
+            sql += " LIMIT 3";
+        }
 
         await using var connection = await _dataSource.OpenConnectionAsync();
         await using var cmd = new NpgsqlCommand(sql, connection);
@@ -250,6 +256,7 @@ public class TaskEventRepository
 
         var searchText = string.Join(" ", parts);
         cmd.Parameters.AddWithValue("searchText", searchText);
+        cmd.Parameters.AddWithValue("userId", userId);
 
         var results = new List<TaskEvent>();
         await using var reader = await cmd.ExecuteReaderAsync();
