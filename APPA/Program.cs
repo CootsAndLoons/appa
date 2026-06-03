@@ -74,14 +74,16 @@ app.MapStaticAssets();
 
 app.UseRouting();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapGet("/", context =>
 {
-    context.Response.Redirect("/Identity/Account/Login");
+    context.Response.Redirect("/LandingPage");
     return Task.CompletedTask;
 });
 
-app.UseAuthentication();
-app.UseAuthorization();
+
 app.MapRazorPages()
    .WithStaticAssets();
 

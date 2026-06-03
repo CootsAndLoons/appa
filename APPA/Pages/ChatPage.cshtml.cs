@@ -5,6 +5,7 @@ using APPA.DAL;
 using APPA.Domain;
 using System.Security.Claims;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
@@ -49,6 +50,8 @@ public class QuestionPromptModel
     }
 }
 
+[Authorize]
+
 public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
@@ -70,6 +73,14 @@ public class ChatPageModel : PageModel
 
     public async Task OnGet()
     {
+        var debug = new
+        {
+            IsAuth = User.Identity?.IsAuthenticated,
+            Name = User.Identity?.Name,
+            Id = User.FindFirst(ClaimTypes.NameIdentifier)?.Value
+        };
+
+        Console.WriteLine(JsonSerializer.Serialize(debug));
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId != null)
         {

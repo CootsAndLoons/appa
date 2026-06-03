@@ -1,9 +1,11 @@
 using APPA.BLL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace APPA.Pages
 {
+    [Authorize]
     public class CalendarModel : PageModel
     {
         private readonly TaskEventService _taskEventService;

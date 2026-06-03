@@ -103,21 +103,18 @@
         })
         }
 
-        function handleLogout() {
+        async function handleLogout() {
         // Call the logout endpoint
-        fetch('/Identity/Account/Logout', {
-        method: 'POST',
-        headers: {
-        'Content-Type': 'application/json'
+        console.log('Logging out...')
+        const response = await fetch('/Identity/Account/Logout');
+        if (response.ok) {
+            // Redirect to landing page after logout
+            window.location.href = '/Identity/Account/Login';
+        } else {
+            console.error('Logout failed:', response.statusText);
+            // Redirect anyway in case of error
+            window.location.href = '/Identity/Account/Login?message=Logout-failed';
         }
-        }).then(() => {
-        // Redirect to landing page after logout
-        window.location.href = '/Identity/Account/Login';
-        }).catch(error => {
-        console.error('Logout failed:', error);
-        // Redirect anyway in case of error
-        window.location.href = '/Identity/Account/Login';
-        });
         }
     </script>
 </body>
