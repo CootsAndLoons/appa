@@ -165,6 +165,7 @@ namespace APPA.DAL.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     UserId = table.Column<string>(type: "text", nullable: false),
+                    Title = table.Column<string>(type: "text", nullable: true),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     Messages = table.Column<string>(type: "jsonb", nullable: true)
@@ -181,7 +182,7 @@ namespace APPA.DAL.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Taskitems",
+                name: "TaskEvent",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -199,9 +200,9 @@ namespace APPA.DAL.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Taskitems", x => x.Id);
+                    table.PrimaryKey("PK_TaskEvent", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Taskitems_AspNetUsers_UserId",
+                        name: "FK_TaskEvent_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id");
@@ -250,8 +251,8 @@ namespace APPA.DAL.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Taskitems_UserId",
-                table: "Taskitems",
+                name: "IX_TaskEvent_UserId",
+                table: "TaskEvent",
                 column: "UserId");
         }
 
@@ -277,7 +278,7 @@ namespace APPA.DAL.Migrations
                 name: "ChatSessions");
 
             migrationBuilder.DropTable(
-                name: "Taskitems");
+                name: "TaskEvent");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");

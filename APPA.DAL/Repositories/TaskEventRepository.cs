@@ -31,7 +31,7 @@ public class TaskEventRepository
 
     public async Task<List<TaskEvent>> GetTasksForCalendar()
     {
-        return await _appaContext.Taskitems
+        return await _appaContext.TaskEvent
             .Select(t => new TaskEvent
             {
                 Id = t.Id,
@@ -52,7 +52,7 @@ public class TaskEventRepository
     public async Task<List<TaskEvent>> GetTasks(TaskItem taskItem)
     {
         var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
-                FROM ""Taskitems"" e WHERE 1=1";
+                FROM ""TaskEvent"" e WHERE 1=1";
 
         string[]? whoArray = taskItem.Who?
             .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -173,7 +173,7 @@ public class TaskEventRepository
     public async Task<List<TaskEvent>> GetTasksByTextRank(TaskItem taskItem)
     {
         var sql = @"SELECT ""Id"", ""UserId"", ""Title"", ""Objective"", ""Who"", ""Where"", ""StartTime"", ""EndTime"", ""IsCompleted""
-                FROM ""Taskitems"" e WHERE 1=1";
+                FROM ""TaskEvent"" e WHERE 1=1";
 
         string[]? whoArray = taskItem.Who?
             .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -276,7 +276,7 @@ public class TaskEventRepository
 
     public async Task UpdateAsync(TaskEvent taskEvent)
     {
-        var existing = await _appaContext.Taskitems.FindAsync(taskEvent.Id);
+        var existing = await _appaContext.TaskEvent.FindAsync(taskEvent.Id);
 
         if (existing == null)
             return;
@@ -297,7 +297,7 @@ public class TaskEventRepository
 
     public async Task DeleteAsync(int id)
     {
-        var entity = await _appaContext.Taskitems.FindAsync(id);
+        var entity = await _appaContext.TaskEvent.FindAsync(id);
 
         if (entity == null)
             return;

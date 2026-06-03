@@ -159,7 +159,7 @@ namespace APPA.DAL.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Taskitems");
+                    b.ToTable("TaskEvent");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

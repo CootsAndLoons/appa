@@ -15,7 +15,7 @@ public partial class AppaContext : IdentityDbContext<ApplicationUser>
     {
     }
 
-    public virtual DbSet<TaskEvent> Taskitems { get; set; }
+    public virtual DbSet<TaskEvent> TaskEvent { get; set; }
     public virtual DbSet<ApplicationUser> ApplicationUsers { get; set; }
     public virtual DbSet<ChatSession> ChatSessions { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
