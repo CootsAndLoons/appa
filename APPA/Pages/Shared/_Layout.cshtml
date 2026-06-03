@@ -82,37 +82,10 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-        var sessionInput = document.getElementById("sessionId");
-        if (sessionInput) {
-        loadSessions();
-        }
-        const LastChats = document.getElementById("Last-Chats")
-        const newChat = document.createElement("h5")
-        newChat.classList.add("Last-Chats-Title")
-        newChat.textContent = "AI Title"
-        LastChats.appendChild(newChat)
-        lastChatsOnChat.forEach(Chats => {
-        Chats.remove()
-        })
-        receivedChatsOnChat.forEach(Chats => {
-        Chats.remove()
-        })
-        }
-
-        function handleLogout() {
-        // Call the logout endpoint
-        fetch('/Identity/Account/Logout', {
-        method: 'POST',
-        headers: {
-        'Content-Type': 'application/json'
-        }
-        }).then(() => {
-        // Redirect to landing page after logout
-        window.location.href = '/Identity/Account/Login';
-        }).catch(error => {
-        console.error('Logout failed:', error);
-        // Redirect anyway in case of error
-        window.location.href = '/Identity/Account/Login';
+            var sessionInput = document.getElementById("sessionId");
+            if (sessionInput) {
+                loadSessions();
+            }
         });
     </script>
 </body>

@@ -135,6 +135,16 @@ public class ChatPageModel : PageModel
             return Partial("_QuestionPrompt", model);
         }
 
+        if (SessionId.HasValue && state.CompletedTask != null)
+        {
+            var task = state.CompletedTask.Task;
+            var summary = $"Created event: {task.What} at {task.Where}, {task.StartTime:yyyy-MM-dd HH:mm} - {task.EndTime:yyyy-MM-dd HH:mm}";
+            if (task.Who != null && task.Who.Count > 0)
+                summary += $" with {string.Join(", ", task.Who)}";
+
+            await _taskEventService.AppendToSession(SessionId.Value, "assistant", summary);
+        }
+
         return Partial("_QuestionComplete", "Your event has been created successfully!");
     }
 }

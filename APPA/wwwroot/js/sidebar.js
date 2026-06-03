@@ -61,8 +61,8 @@ async function switchSession(sessionId) {
   msgPage.innerHTML = "";
 
   data.messages.forEach((msg) => {
-    const bubble = document.createElement("div");
     if (msg.role === "user") {
+      const bubble = document.createElement("div");
       bubble.className = "outgoing-chats";
       bubble.innerHTML = `
         <div class="outgoing-msg">
@@ -71,17 +71,37 @@ async function switchSession(sessionId) {
             <span class="time">You</span>
           </div>
         </div>`;
+      msgPage.appendChild(bubble);
     } else {
-      bubble.className = "received-chats";
-      bubble.innerHTML = `
-        <div class="received-msg">
-          <div class="received-msg-inbox">
-            <p>${msg.content}</p>
-            <span class="time">AI Assistant</span>
-          </div>
-        </div>`;
+      let parsed = null;
+      try { parsed = JSON.parse(msg.content); } catch {}
+
+      if (parsed && parsed.type === "query_results") {
+        const container = document.createElement("div");
+        container.className = "query-results";
+        parsed.events.forEach(e => {
+          const card = document.createElement("div");
+          card.className = "query-result-card";
+          card.innerHTML = `<strong>${e.title || ""}</strong>`;
+          if (e.where_) card.innerHTML += `<p>${e.where_}</p>`;
+          if (e.startTime) card.innerHTML += `<p>${e.startTime}${e.endTime ? " - " + e.endTime : ""}</p>`;
+          if (e.who && e.who.length > 0) card.innerHTML += `<p>${e.who.join(", ")}</p>`;
+          container.appendChild(card);
+        });
+        msgPage.appendChild(container);
+      } else {
+        const bubble = document.createElement("div");
+        bubble.className = "received-chats";
+        bubble.innerHTML = `
+          <div class="received-msg">
+            <div class="received-msg-inbox">
+              <p>${msg.content}</p>
+              <span class="time">AI Assistant</span>
+            </div>
+          </div>`;
+        msgPage.appendChild(bubble);
+      }
     }
-    msgPage.appendChild(bubble);
   });
 
   msgPage.scrollTop = msgPage.scrollHeight;

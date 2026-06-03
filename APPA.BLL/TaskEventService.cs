@@ -79,6 +79,24 @@ public class TaskEventService
 
             session.Messages.Add(new Message { Role = "user", Content = input });
             session.Messages.Add(new Message { Role = "assistant", Content = assistantMessage });
+
+            if (queryResults != null && queryResults.Count > 0)
+            {
+                var payload = new
+                {
+                    type = "query_results",
+                    events = queryResults.Select(e => new
+                    {
+                        title = e.Title,
+                        where_ = e.Where,
+                        who = e.Who,
+                        startTime = e.StartTime?.ToString("MMM dd, yyyy h:mm tt"),
+                        endTime = e.EndTime?.ToString("h:mm tt")
+                    })
+                };
+                session.Messages.Add(new Message { Role = "assistant", Content = JsonSerializer.Serialize(payload) });
+            }
+
             await _chatSessionRepository.UpdateAsync(session);
 
             return (assistantMessage, session.Id, pendingTasks, queryResults);
@@ -134,6 +152,16 @@ public class TaskEventService
     public async Task<ChatSession?> GetSession(Guid sessionId)
     {
         return await _chatSessionRepository.GetByIdAsync(sessionId);
+    }
+
+    public async Task AppendToSession(Guid sessionId, string role, string content)
+    {
+        var session = await _chatSessionRepository.GetByIdAsync(sessionId);
+        if (session == null)
+            return;
+
+        session.Messages.Add(new Message { Role = role, Content = content });
+        await _chatSessionRepository.UpdateAsync(session);
     }
 
     private static string BuildSearchText(TaskItem task)
