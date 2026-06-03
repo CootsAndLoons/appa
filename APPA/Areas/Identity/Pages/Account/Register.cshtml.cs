@@ -100,23 +100,6 @@ namespace APPA.Areas.Identity.Pages.Account
             [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
             public string ConfirmPassword { get; set; }
 
-            [Display(Name = "Name")]
-            [StringLength(100)]
-            public string Name { get; set; }
-
-            
-            [Display(Name = "City")]
-            [StringLength(100)]
-            public string City { get; set; }
-
-            
-            [Display(Name = "Gender")]
-            public string Gender { get; set; }
-
-            
-            [Display(Name = "Birthday")]
-            [DataType(DataType.Date)]
-            public DateOnly Birthday { get; set; }
         }
 
 
@@ -136,12 +119,6 @@ namespace APPA.Areas.Identity.Pages.Account
 
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
-
-                // Set the additional ApplicationUser properties
-                user.Name = Input.Name;
-                user.City = Input.City;
-                user.Gender = Input.Gender;
-                user.Birthday = Input.Birthday;
 
                 var result = await _userManager.CreateAsync(user, Input.Password);
 

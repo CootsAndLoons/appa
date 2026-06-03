@@ -11,6 +11,10 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/APPA.styles.css" asp-append-version="true" />
     <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
     @await RenderSectionAsync("Styles", required: false)
 
 </head>
@@ -42,8 +46,6 @@
     <div id="sidebar" class="sidebar">
 
         <button onclick="NewChat()" class="New-Chat-Button" type="button"> New Chat </button>
-
-        <a asp-page="/LandingPage">Home</a>
         <a asp-page="/ChatPage">Chat</a>
         <a asp-page="/Calendar">Calendar</a>
 
@@ -54,10 +56,13 @@
             <h4> Jose Garcia Acosta </h4>
         </div>-->
 
+        
         <div class="sidebar-bottom">
-            <a asp-page="/Settings">Settings</a>
-            <button id="logout" type="button" class="nav-link btn btn-link text-dark border-0"
-                    onclick="handleLogout()">Logout</button>
+            <a asp-page="/Settings" class="sidebar-action">Settings</a>
+
+            <button id="logout" type="button" class="sidebar-action logout-btn" onclick="handleLogout()">
+                Logout
+            </button>
         </div>
 
     </div>
@@ -81,6 +86,33 @@
         if (sessionInput) {
         loadSessions();
         }
+        const LastChats = document.getElementById("Last-Chats")
+        const newChat = document.createElement("h5")
+        newChat.classList.add("Last-Chats-Title")
+        newChat.textContent = "AI Title"
+        LastChats.appendChild(newChat)
+        lastChatsOnChat.forEach(Chats => {
+        Chats.remove()
+        })
+        receivedChatsOnChat.forEach(Chats => {
+        Chats.remove()
+        })
+        }
+
+        function handleLogout() {
+        // Call the logout endpoint
+        fetch('/Identity/Account/Logout', {
+        method: 'POST',
+        headers: {
+        'Content-Type': 'application/json'
+        }
+        }).then(() => {
+        // Redirect to landing page after logout
+        window.location.href = '/Identity/Account/Login';
+        }).catch(error => {
+        console.error('Logout failed:', error);
+        // Redirect anyway in case of error
+        window.location.href = '/Identity/Account/Login';
         });
     </script>
 </body>

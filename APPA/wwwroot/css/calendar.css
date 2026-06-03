@@ -1,4 +1,4 @@
-﻿html,
+﻿﻿html,
 body {
     height: 100%;
     margin: 0;
@@ -8,10 +8,18 @@ body {
     overflow: hidden;
 }
 
+
+.calendar-container {
+    max-width: 100%;
+    margin: 40px auto;
+    padding: 0 15px;
+}
+
 h2 {
     color: white;
     margin: 20px;
     font-size: 28px;
+    text-align: center;
 }
 
 #calendar {
@@ -21,6 +29,13 @@ h2 {
     background: #131C28;
     border-radius: 18px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 0 1px rgba(255,255,255,0.05);
+    transition: margin-left 0.3s ease, width 0.3s ease;
+    width: calc(100% - 40px);
+}
+
+body.sidebar-open #calendar {
+    margin-left: 270px;
+    width: calc(100% - 290px);
 }
 
 .fc {

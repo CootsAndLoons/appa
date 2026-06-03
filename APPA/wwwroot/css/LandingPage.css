@@ -1,11 +1,9 @@
 ﻿:root {
-    --color-black: #030117;
-    --color-purple: #1D013C;
-    --color-dark-green: #07282D;
-    --color-green: #0F4341;
-    --color-light-green: #44806C;
-    --color-dark-blue: #12648A;
-    --color-light-blue: #3CB0D7;
+    --cffy-theme-synthetic-a0: #131C28;
+    --cffy-theme-synthetic-a10: #303438;
+    --cffy-theme-synthetic-a20: #454A4E;
+    --cffy-theme-synthetic-a30: #818486;
+    --cffy-theme-synthetic-a40: #BEB6B2;
 }
 
 html {
@@ -16,7 +14,7 @@ html {
 body {
     width: 100%;
     min-height: 100vh;
-    background: var(--color-black);
+    background: var(--cffy-theme-synthetic-a0);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -39,7 +37,7 @@ body {
     .container h1 {
         font-size: 26px;
         letter-spacing: 0;
-        color: var(--color-light-blue);
+        color: var(--cffy-theme-synthetic-a40);
         margin-bottom: 0.5rem;
     }
 
@@ -68,23 +66,25 @@ body {
 }
 
 .btn-primary {
-    background: var(--color-dark-blue);
-    color: var(--color-light-blue);
+    background: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a0);
     border-color: transparent;
+    text-decoration: none;
 }
 
     .btn-primary:hover {
-        background: var(--color-light-blue);
-        color: var(--color-black);
+        background: var(--cffy-theme-synthetic-a40);
+        color: var(--cffy-theme-synthetic-a0);
     }
 
 .btn-secondary {
     background: transparent;
-    color: var(--color-light-green);
-    border-color: var(--color-light-green);
+    color: var(--cffy-theme-synthetic-a30);
+    border-color: var(--cffy-theme-synthetic-a30);
+    text-decoration: none;
 }
 
     .btn-secondary:hover {
-        background: var(--color-light-green);
-        color: var(--color-black);
+        background: var(--cffy-theme-synthetic-a30);
+        color: var(--cffy-theme-synthetic-a0);
     }

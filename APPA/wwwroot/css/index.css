@@ -1,11 +1,9 @@
 ﻿:root {
-    --color-black: #030117;
-    --color-purple: #1D013C;
-    --color-dark-green: #07282D;
-    --color-green: #0F4341;
-    --color-light-green: #44806C;
-    --color-dark-blue: #12648A;
-    --color-light-blue: #3CB0D7;
+    --cffy-theme-synthetic-a0: #131C28;
+    --cffy-theme-synthetic-a10: #303438;
+    --cffy-theme-synthetic-a20: #454A4E;
+    --cffy-theme-synthetic-a30: #818486;
+    --cffy-theme-synthetic-a40: #BEB6B2;
 }
 
 /* Animation keyframes */
@@ -43,6 +41,9 @@
     }
 }
 
+body{
+    background-color: var(--cffy-theme-synthetic-a0)
+}
 
 
 html {
@@ -55,12 +56,12 @@ html {
     margin-top: 0 !important;
     margin-right: 0 !important;
     margin-bottom: 0 !important;
-    margin-left: 0 !important;
     transition: margin-left 0.3s ease;
 }
 
 body.sidebar-open .container {
     margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
 }
 
 main {
@@ -76,7 +77,7 @@ main {
 }
 
 .msg-header h4 {
-    color: var(--color-light-blue);
+    color: var(--cffy-theme-synthetic-a30);
     font-size: 16px;
     font-weight: 500;
 }
@@ -88,7 +89,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: var(--color-black);
+    background: var(--cffy-theme-synthetic-a0);
 }
 
     .msg-page::-webkit-scrollbar {
@@ -100,12 +101,12 @@ main {
     }
 
     .msg-page::-webkit-scrollbar-thumb {
-        background: var(--color-light-green);
+        background: var(--cffy-theme-synthetic-a30);
         border-radius: 4px;
     }
 
         .msg-page::-webkit-scrollbar-thumb:hover {
-            background: var(--color-light-blue);
+            background: var(--cffy-theme-synthetic-a40);
         }
 
 .received-chats {
@@ -114,16 +115,16 @@ main {
 }
 
 .received-msg-inbox {
-    background: var(--color-green);
+    background: var(--cffy-theme-synthetic-a20);
     padding: 10px 14px;
     border-radius: 0 10px 10px 10px;
     max-width: 75%;
-    border: 1px solid var(--color-light-green);
+    border: 1px solid var(--cffy-theme-synthetic-a30);
 }
 
     .received-msg-inbox p {
         font-size: 14px;
-        color: #d4f0e8;
+        color: var(--cffy-theme-synthetic-a40);
         line-height: 1.5;
         word-wrap: break-word;
     }
@@ -142,15 +143,15 @@ main {
 }
 
 .outgoing-chats-msg {
-    background: var(--color-dark-blue);
+    background: var(--cffy-theme-synthetic-a20);
     padding: 10px 14px;
     border-radius: 10px 0 10px 10px;
-    border: 1px solid var(--color-light-blue);
+    border: 1px solid var(--cffy-theme-synthetic-a30);
 }
 
     .outgoing-chats-msg p {
         font-size: 14px;
-        color: #cce9f5;
+        color: var(--cffy-theme-synthetic-a40);
         line-height: 1.5;
         word-wrap: break-word;
     }
@@ -158,14 +159,14 @@ main {
 .time {
     display: block;
     font-size: 11px;
-    color: var(--color-light-green);
+    color: var(--cffy-theme-synthetic-a30);
     margin-top: 4px;
     text-align: right;
 }
 
 .msg-bottom {
     padding: 10px 12px;
-    background: var(--color-black);
+    background: var(--cffy-theme-synthetic-a0);
     border-top: transparent;
 }
 
@@ -173,10 +174,10 @@ main {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: var(--color-purple);
+    background: var(--cffy-theme-synthetic-a20);
     border-radius: 24px;
     padding: 6px 12px;
-    border: 1px solid var(--color-dark-blue);
+    border: 1px solid var(--cffy-theme-synthetic-a30);
 }
 
     .input-group input {
@@ -185,17 +186,17 @@ main {
         outline: none;
         font-size: 14px;
         background: transparent;
-        color: #d4f0e8;
+        color: var(--cffy-theme-synthetic-a40);
     }
 
         .input-group input::placeholder {
-            color: var(--color-light-green);
+            color: var(--cffy-theme-synthetic-a30);
             opacity: 0.7;
         }
 
     .input-group button {
         background: none;
-        color: var(--color-light-blue);
+        color: var(--cffy-theme-synthetic-a40);
         border: none;
         border-radius: 50%;
         width: 36px;
@@ -210,7 +211,7 @@ main {
 
         .input-group button:hover {
             background: none;
-            color: var(--color-dark-blue);
+            color: var(--cffy-theme-synthetic-a40);
         }
 
         .input-group button:disabled {
@@ -228,20 +229,20 @@ main {
 }
 
 .query-result-card {
-    background: var(--color-green);
-    border: 1px solid var(--color-light-green);
+    background: var(--cffy-theme-synthetic-a20);
+    border: 1px solid var(--cffy-theme-synthetic-a30);
     border-radius: 10px;
     padding: 12px 16px;
     max-width: 75%;
 }
 
     .query-result-card strong {
-        color: var(--color-light-blue);
+        color: var(--cffy-theme-synthetic-a30);
         font-size: 14px;
     }
 
     .query-result-card p {
-        color: #d4f0e8;
+        color: var(--cffy-theme-synthetic-a10);
         font-size: 13px;
         margin: 4px 0 0;
         line-height: 1.4;

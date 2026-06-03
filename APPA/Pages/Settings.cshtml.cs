@@ -28,24 +28,6 @@ namespace APPA.Pages
 
         public class InputModel
         {
-            [Display(Name = "Name")]
-            [StringLength(100)]
-            public string Name { get; set; }
-
-            [Required]
-            [Display(Name = "City")]
-            [StringLength(100)]
-            public string City { get; set; }
-
-            [Required]
-            [Display(Name = "Gender")]
-            public string Gender { get; set; }
-
-            [Required]
-            [Display(Name = "Birthday")]
-            [DataType(DataType.Date)]
-            public DateOnly Birthday { get; set; }
-
             [DataType(DataType.Password)]
             [Display(Name = "New Password")]
             [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
@@ -72,13 +54,7 @@ namespace APPA.Pages
             }
 
             Email = user.Email;
-            Input = new InputModel
-            {
-                Name = user.Name,
-                City = user.City,
-                Gender = user.Gender,
-                Birthday = user.Birthday
-            };
+            Input = new InputModel();
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -101,12 +77,6 @@ namespace APPA.Pages
                 Email = user.Email;
                 return Page();
             }
-
-           
-            user.Name = Input.Name;
-            user.City = Input.City;
-            user.Gender = Input.Gender;
-            user.Birthday = Input.Birthday;
 
             if (!string.IsNullOrEmpty(Input.NewPassword))
             {
@@ -138,13 +108,7 @@ namespace APPA.Pages
                 await _signInManager.RefreshSignInAsync(user);
                 SuccessMessage = "Your profile has been updated successfully!";
                 Email = user.Email;
-                Input = new InputModel
-                {
-                    Name = user.Name,
-                    City = user.City,
-                    Gender = user.Gender,
-                    Birthday = user.Birthday
-                };
+                Input = new InputModel();
                 return Page();
             }
 

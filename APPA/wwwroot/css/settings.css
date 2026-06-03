@@ -1,15 +1,13 @@
 :root {
-    --color-black: #030117;
-    --color-purple: #1D013C;
-    --color-dark-green: #07282D;
-    --color-green: #0F4341;
-    --color-light-green: #44806C;
-    --color-dark-blue: #12648A;
-    --color-light-blue: #3CB0D7;
+    --cffy-theme-synthetic-a0: #131C28;
+    --cffy-theme-synthetic-a10: #303438;
+    --cffy-theme-synthetic-a20: #454A4E;
+    --cffy-theme-synthetic-a30: #818486;
+    --cffy-theme-synthetic-a40: #BEB6B2;
 }
 
 body {
-    background: var(--color-black)
+    background: var(--cffy-theme-synthetic-a0);
 }
 
 .settings-container {
@@ -24,14 +22,14 @@ body {
 }
 
     .settings-header h1 {
-        color: var(--color-light-green);
+        color: var(--cffy-theme-synthetic-a40);
         font-weight: 600;
         font-size: 2.5rem;
         margin-bottom: 10px;
     }
 
 .settings-subtitle {
-    color: var(--color-green);
+    color: var(--cffy-theme-synthetic-a30);
     font-size: 1.1rem;
     margin: 0;
 }
@@ -57,7 +55,7 @@ body {
     }
 
 .section-title {
-    color: var(--color-light-blue);
+    color: var(--cffy-theme-synthetic-a40);
     font-size: 1.3rem;
     font-weight: 600;
     margin-bottom: 20px;
@@ -67,7 +65,7 @@ body {
 
 
 .section-description {
-    color: var(--color-dark-blue);
+    color: var(--cffy-theme-synthetic-a30);
     font-size: 0.95rem;
     margin-bottom: 15px;
     font-style: italic;
@@ -77,30 +75,30 @@ body {
 .form-floating > .form-control,
 .form-floating > .form-select {
     background-color: rgba(255, 255, 255, 0.95);
-    border: 2px solid var(--color-light-green);
-    color: var(--color-black);
+    border: 2px solid var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a40);
     transition: all 0.3s ease;
 }
 
     .form-floating > .form-control:focus,
     .form-floating > .form-select:focus {
         background-color: rgba(255, 255, 255, 1);
-        border-color: var(--color-light-blue);
+        border-color: var(--cffy-theme-synthetic-a30);
         box-shadow: 0 0 0 0.25rem rgba(60, 176, 215, 0.25);
-        color: var(--color-black);
+        color: var(--cffy-theme-synthetic-a40);
     }
 
 .form-floating > label {
-    color: var(--color-dark-green);
+    color: var(--cffy-theme-synthetic-a30);
 }
 
 .form-floating > .form-control::placeholder {
-    color: var(--color-light-green);
+    color: var(--cffy-theme-synthetic-a30);
 }
 
 .form-floating > .form-control-plaintext {
     padding: 1.625rem 0.75rem 0.625rem;
-    border: 1px solid var(--color-light-green);
+    border: 1px solid var(--cffy-theme-synthetic-a30);
     background-color: rgba(255, 255, 255, 0.7);
     border-radius: 4px;
 }
@@ -108,8 +106,8 @@ body {
 .form-floating > .form-control:disabled,
 .form-floating > .form-control[disabled] {
     background-color: #f0f0f0;
-    border-color: var(--color-light-green);
-    color: var(--color-dark-green);
+    border-color: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a30);
 }
 
 
@@ -129,13 +127,13 @@ body {
 .alert-success {
     background-color: rgba(25, 135, 84, 0.1);
     border-color: #198754;
-    color: #0a3622;
+    color: #198754;
 }
 
 .alert-danger {
     background-color: rgba(220, 53, 69, 0.1);
     border-color: #dc3545;
-    color: #842029;
+    color: rgba(220, 53, 69, 0.1);
 }
 
     .alert-danger ul {
@@ -156,43 +154,43 @@ body {
 }
 
 .btn-primary {
-    background-color: var(--color-light-blue);
-    border-color: var(--color-light-blue);
-    color: white;
+    background-color: var(--cffy-theme-synthetic-a30);
+    border-color: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a40);
     font-weight: 500;
     transition: all 0.3s ease;
 }
 
     .btn-primary:hover {
-        background-color: var(--color-dark-blue);
-        border-color: var(--color-dark-blue);
+        background-color: var(--cffy-theme-synthetic-a40);
+        border-color: var(--cffy-theme-synthetic-a40);
         transform: translateY(-2px);
         
     }
 
     .btn-primary:focus {
-        background-color: var(--color-dark-blue);
-        border-color: var(--color-dark-blue);
+        background-color: var(--cffy-theme-synthetic-a40);
+        border-color: var(--cffy-theme-synthetic-a40);
         box-shadow: 0 0 0 0.25rem rgba(60, 176, 215, 0.5);
     }
 
 .btn-secondary {
-    background-color: var(--color-light-green);
-    border-color: var(--color-light-green);
-    color: white;
+    background-color: var(--cffy-theme-synthetic-a30);
+    border-color: var(--cffy-theme-synthetic-a30);
+    color: var(--cffy-theme-synthetic-a40);
     font-weight: 500;
     transition: all 0.3s ease;
 }
 
     .btn-secondary:hover {
-        background-color: var(--color-green);
-        border-color: var(--color-green);
+        background-color: var(--cffy-theme-synthetic-a40);
+        border-color: var(--cffy-theme-synthetic-a40);
         transform: translateY(-2px);
     }
 
     .btn-secondary:focus {
-        background-color: var(--color-green);
-        border-color: var(--color-green);
+        background-color: var(--cffy-theme-synthetic-a40);
+        border-color: var(--cffy-theme-synthetic-a40);
         box-shadow: 0 0 0 0.25rem rgba(68, 128, 108, 0.5);
     }
 
