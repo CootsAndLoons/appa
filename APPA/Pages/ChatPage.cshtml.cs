@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using APPA.BLL;
-using APPA.DAL;
 using APPA.Domain;
 using System.Security.Claims;
 using System.Text.Json;
@@ -9,56 +8,15 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
-public class QuestionPromptModel
-{
-    public string QuestionText { get; set; }
-    public string FieldName { get; set; }
-    public string InputType { get; set; }
-    public string Placeholder { get; set; }
-
-    public static string GetInputType(string fieldName)
-    {
-        switch (fieldName)
-        {
-            case "start_time":
-                return "datetime-local";
-            case "end_time":
-                return "datetime-local";
-            default:
-                return "text";
-        }
-    }
-
-    public static string GetPlaceholder(string fieldName)
-    {
-        switch (fieldName)
-        {
-            case "start_time":
-                return "Select start date and time";
-            case "end_time":
-                return "Select end date and time";
-            case "what":
-                return "Describe the event";
-            case "where":
-                return "Enter location";
-            case "who":
-                return "Enter participants (comma-separated)";
-            default:
-                return "Enter your answer";
-
-        }
-    }
-}
-[Authorize]
 public class ChatPageModel : PageModel
 {
     private readonly TaskEventService _taskEventService;
-    private readonly ChatSessionRepository _chatSessionRepository;
+    private readonly QuestionFlowService _questionFlowService;
 
-    public ChatPageModel(TaskEventService taskEventService, ChatSessionRepository chatSessionRepository)
+    public ChatPageModel(TaskEventService taskEventService, QuestionFlowService questionFlowService)
     {
         _taskEventService = taskEventService;
-        _chatSessionRepository = chatSessionRepository;
+        _questionFlowService = questionFlowService;
     }
 
     [BindProperty]
@@ -71,7 +29,6 @@ public class ChatPageModel : PageModel
 
     public void OnGet()
     {
-
     }
 
     public async Task<IActionResult> OnPostNewSession()
@@ -80,7 +37,7 @@ public class ChatPageModel : PageModel
         if (userId == null)
             return Unauthorized();
 
-        var session = await _chatSessionRepository.CreateAsync(userId);
+        var session = await _taskEventService.CreateSession(userId);
         return new JsonResult(new { sessionId = session.Id });
     }
 
@@ -90,7 +47,7 @@ public class ChatPageModel : PageModel
         if (userId == null)
             return Unauthorized();
 
-        var sessions = await _chatSessionRepository.GetByUserIdAsync(userId);
+        var sessions = await _taskEventService.GetSessionsByUser(userId);
         var result = sessions.Select(s => new
         {
             id = s.Id,
@@ -102,7 +59,7 @@ public class ChatPageModel : PageModel
 
     public async Task<IActionResult> OnGetSession(Guid sessionId)
     {
-        var session = await _chatSessionRepository.GetByIdAsync(sessionId);
+        var session = await _taskEventService.GetSession(sessionId);
         if (session == null)
             return NotFound();
 
@@ -137,14 +94,7 @@ public class ChatPageModel : PageModel
             TempData["CurrentTaskIndex"] = 0;
             TempData["CurrentQuestionIndex"] = 0;
 
-            var firstQuestion = pendingTasks[0].Questions[0];
-            var model = new QuestionPromptModel
-            {
-                QuestionText = firstQuestion.Message,
-                FieldName = firstQuestion.Field,
-                InputType = QuestionPromptModel.GetInputType(firstQuestion.Field),
-                Placeholder = QuestionPromptModel.GetPlaceholder(firstQuestion.Field)
-            };
+            var model = _questionFlowService.BuildPromptModel(pendingTasks[0].Questions[0]);
             return Partial("_QuestionPrompt", model);
         }
 
@@ -165,75 +115,27 @@ public class ChatPageModel : PageModel
         var questionIndex = Convert.ToInt32(TempData["CurrentQuestionIndex"] ?? 0);
 
         var currentTask = pendingTasks[taskIndex];
-        ApplyAnswer(currentTask.Task, FieldName, Query);
+        _questionFlowService.ApplyAnswer(currentTask.Task, FieldName, Query);
 
-        questionIndex++;
+        var state = _questionFlowService.AdvanceQuestion(pendingTasks, taskIndex, questionIndex);
 
-        if (questionIndex < currentTask.Questions.Count)
+        if (state.CompletedTask != null)
         {
-            TempData["PendingTasks"] = JsonSerializer.Serialize(pendingTasks);
-            TempData["CurrentTaskIndex"] = taskIndex;
-            TempData["CurrentQuestionIndex"] = questionIndex;
-
-            var nextQuestion = currentTask.Questions[questionIndex];
-            return Partial("_QuestionPrompt", new QuestionPromptModel
-            {
-                QuestionText = nextQuestion.Message,
-                FieldName = nextQuestion.Field,
-                InputType = QuestionPromptModel.GetInputType(nextQuestion.Field),
-                Placeholder = QuestionPromptModel.GetPlaceholder(nextQuestion.Field)
-            });
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (state.CompletedTask.Objective == "CreateEvent")
+                await _taskEventService.CreateEventFromTask(state.CompletedTask.Task, userId);
         }
 
-        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (currentTask.Objective == "CreateEvent")
-        {
-            await _taskEventService.CreateEventFromTask(currentTask.Task, userId);
-        }
-
-        taskIndex++;
-
-        if (taskIndex < pendingTasks.Count)
+        if (!state.IsComplete)
         {
             TempData["PendingTasks"] = JsonSerializer.Serialize(pendingTasks);
-            TempData["CurrentTaskIndex"] = taskIndex;
-            TempData["CurrentQuestionIndex"] = 0;
+            TempData["CurrentTaskIndex"] = state.TaskIndex;
+            TempData["CurrentQuestionIndex"] = state.QuestionIndex;
 
-            var nextTask = pendingTasks[taskIndex];
-            var nextQuestion = nextTask.Questions[0];
-            return Partial("_QuestionPrompt", new QuestionPromptModel
-            {
-                QuestionText = nextQuestion.Message,
-                FieldName = nextQuestion.Field,
-                InputType = QuestionPromptModel.GetInputType(nextQuestion.Field),
-                Placeholder = QuestionPromptModel.GetPlaceholder(nextQuestion.Field)
-            });
+            var model = _questionFlowService.BuildPromptModel(state.NextQuestion);
+            return Partial("_QuestionPrompt", model);
         }
 
         return Partial("_QuestionComplete", "Your event has been created successfully!");
-    }
-
-    private static void ApplyAnswer(TaskItem task, string fieldName, string answer)
-    {
-        switch (fieldName)
-        {
-            case "what":
-                task.What = answer;
-                break;
-            case "where":
-                task.Where = answer;
-                break;
-            case "who":
-                task.Who = answer.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToList();
-                break;
-            case "start_time":
-                if (DateTime.TryParse(answer, out var start))
-                    task.StartTime = start;
-                break;
-            case "end_time":
-                if (DateTime.TryParse(answer, out var end))
-                    task.EndTime = end;
-                break;
-        }
     }
 }

@@ -145,12 +145,17 @@ namespace APPA.Areas.Identity.Pages.Account
                     else
                     {
                         await _signInManager.SignInAsync(user, isPersistent: false);
+                        if (string.IsNullOrEmpty(returnUrl) || returnUrl == Url.Content("~/") || returnUrl == "/")
+                        {
+                            return RedirectToPage("/ChatPage");
+                        }
                         return LocalRedirect(returnUrl);
                     }
                 }
-                foreach (var error in result.Errors)
+                else
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    ModelState.AddModelError(string.Empty, "Invalid register attempt.");
+                    return Page();
                 }
             }
 

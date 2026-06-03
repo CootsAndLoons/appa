@@ -1,24 +1,49 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 :root {
-    --cffy-theme-synthetic-a0: #131C28;
-    --cffy-theme-synthetic-a10: #303438;
-    --cffy-theme-synthetic-a20: #454A4E;
-    --cffy-theme-synthetic-a30: #818486;
-    --cffy-theme-synthetic-a40: #BEB6B2;
+  --cffy-theme-synthetic-a0: #131c28;
+  --cffy-theme-synthetic-a10: #303438;
+  --cffy-theme-synthetic-a20: #454a4e;
+  --cffy-theme-synthetic-a30: #818486;
+  --cffy-theme-synthetic-a40: #beb6b2;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0.2;
+  z-index: 0;
 }
 
 body {
-    background-color: #131C28;
-}
-
-.col-md-4 {
-    background-color: #131C28;
-    min-height: 100vh;
+  background-color: var(--cffy-theme-synthetic-a0);
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
 .form-box {
-    background-color: #303438;
-    padding: 25px;
-    border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  background-color: var(--cffy-theme-synthetic-a10);
+  padding-top: 25px;
+  padding-left: 25px;
+  padding-right: 25px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 450px;
 }
 
 h1 {
@@ -58,7 +83,7 @@ h2 {
 .btn-primary {
   background-color: var(--cffy-theme-synthetic-a40);
   border-color: var(--cffy-theme-synthetic-a10);
-  color: var(--cffy-theme-synthetic-a0);    
+  color: var(--cffy-theme-synthetic-a0);
 }
 
 .btn-primary:hover {
@@ -69,8 +94,8 @@ h2 {
 
 /* Link styling */
 a {
-    color: var(--cffy-theme-synthetic-a30);
-    text-decoration: none;
+  color: var(--cffy-theme-synthetic-a30);
+  text-decoration: none;
 }
 
 a:hover {
@@ -87,20 +112,16 @@ hr {
   opacity: 0.5;
 }
 
-.col-md-4 {
-    padding-top: 50px;
-}
-
 .form-label {
-    color: #BEB6B2;
+  color: #beb6b2;
 }
 
 .form-check-input:checked {
-    background-color: var(--cffy-theme-synthetic-a30);
-    border-color: #BEB6B2;
+  background-color: var(--cffy-theme-synthetic-a30);
+  border-color: #beb6b2;
 }
 
 .form-check-input:focus {
-    box-shadow: none;
-    outline: none;
+  box-shadow: none;
+  outline: none;
 }

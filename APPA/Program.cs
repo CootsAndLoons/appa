@@ -45,14 +45,17 @@ builder.Services.AddHttpClient("BamlAPI", client =>
 builder.Services.AddScoped<TaskEventRepository>();
 builder.Services.AddScoped<ChatSessionRepository>();
 builder.Services.AddScoped<EmbeddingEngine>();
+builder.Services.AddScoped<RankingService>();
+builder.Services.AddScoped<QuestionFlowService>();
 builder.Services.AddScoped<TaskEventService>(provider =>
 {
     var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
     var repository = provider.GetRequiredService<TaskEventRepository>();
     var chatSessionRepository = provider.GetRequiredService<ChatSessionRepository>();
     var embedding = provider.GetRequiredService<EmbeddingEngine>();
+    var rankingService = provider.GetRequiredService<RankingService>();
     var httpClient = httpClientFactory.CreateClient("BamlAPI");
-    return new TaskEventService(repository, chatSessionRepository, httpClient, embedding);
+    return new TaskEventService(repository, chatSessionRepository, httpClient, embedding, rankingService);
 });
 
 // Add services to the container.
