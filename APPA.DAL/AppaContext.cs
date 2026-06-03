@@ -21,6 +21,7 @@ public partial class AppaContext : IdentityDbContext<ApplicationUser>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.HasPostgresExtension("vector");
         builder.Entity<TaskEvent>()
             .HasOne(e => e.User);
 

@@ -14,7 +14,7 @@ var dataSource = dataSourceBuilder.Build();
 builder.Services.AddSingleton(dataSource);
 
 builder.Services.AddDbContext<AppaContext>(options =>
-    options.UseNpgsql(dataSource));
+    options.UseNpgsql(dataSource, o => o.UseVector()));
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 {

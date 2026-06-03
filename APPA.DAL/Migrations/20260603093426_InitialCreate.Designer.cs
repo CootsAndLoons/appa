@@ -8,13 +8,14 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using NpgsqlTypes;
+using Pgvector;
 
 #nullable disable
 
 namespace APPA.DAL.Migrations
 {
     [DbContext(typeof(AppaContext))]
-    [Migration("20260603085246_InitialCreate")]
+    [Migration("20260603093426_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -25,6 +26,7 @@ namespace APPA.DAL.Migrations
                 .HasAnnotation("ProductVersion", "10.0.8")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
+            NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("APPA.Domain.ApplicationUser", b =>
@@ -125,8 +127,8 @@ namespace APPA.DAL.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.PrimitiveCollection<float[]>("Embedding")
-                        .HasColumnType("real[]");
+                    b.Property<Vector>("Embedding")
+                        .HasColumnType("vector");
 
                     b.Property<DateTime?>("EndTime")
                         .HasColumnType("timestamp with time zone");

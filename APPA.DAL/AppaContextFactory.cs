@@ -23,7 +23,7 @@ namespace APPA.DAL
             // Read the connection string from appsettings.json
             var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-            optionsBuilder.UseNpgsql(connectionString);
+            optionsBuilder.UseNpgsql(connectionString, o => o.UseVector());
 
             return new AppaContext(optionsBuilder.Options);
         }

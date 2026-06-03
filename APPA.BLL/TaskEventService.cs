@@ -149,7 +149,7 @@ public class TaskEventService
             StartTime = task.StartTime.HasValue ? DateTime.SpecifyKind(task.StartTime.Value, DateTimeKind.Utc) : DateTime.UtcNow,
             EndTime = task.EndTime.HasValue ? DateTime.SpecifyKind(task.EndTime.Value, DateTimeKind.Utc) : DateTime.UtcNow.AddHours(2),
             IsCompleted = false,
-            Embedding = await _embeddingEngine.Embed(searchText),
+            Embedding = new Pgvector.Vector(await _embeddingEngine.Embed(searchText)),
             SearchVector = await _taskEventRepository.ComputeSearchVectorAsync(searchText)
         };
         await _taskEventRepository.AddAsync(newtask);
