@@ -1,9 +1,9 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-const SQUARE_SIZE = 20;
+const SQUARE_SIZE = 15;
 const GAP = 6;
-const CYCLE_DURATION = 5000;
+const CYCLE_DURATION = 6000;
 
 let squares = [];
 
@@ -47,7 +47,7 @@ function animate(time) {
 
   const cx = canvas.width / 2;
   const cy = canvas.height / 2;
-  const radius = Math.sqrt(cx * cx + cy * cy) * 0.6;
+  const radius = Math.sqrt(cx * cx + cy * cy) * 0.8;
   const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
   gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
   gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
