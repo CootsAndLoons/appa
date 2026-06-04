@@ -1,0 +1,24 @@
+@using APPA.Domain
+@model TaskEvent
+
+<div class="delete-confirm-card">
+    <div class="query-result-card">
+        <strong>@Model.Title</strong>
+        @if (!string.IsNullOrEmpty(Model.Where))
+        {
+            <p>@Model.Where</p>
+        }
+        @if (Model.StartTime.HasValue)
+        {
+            <p>@Model.StartTime.Value.ToString("MMM dd, yyyy h:mm tt") - @Model.EndTime?.ToString("h:mm tt")</p>
+        }
+        @if (Model.Who != null && Model.Who.Count > 0)
+        {
+            <p>@string.Join(", ", Model.Who)</p>
+        }
+    </div>
+    <div class="delete-confirm-actions">
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete(@Model.Id)">Yes, delete</button>
+        <button class="btn btn-secondary btn-sm" onclick="cancelDelete(this)">Cancel</button>
+    </div>
+</div>

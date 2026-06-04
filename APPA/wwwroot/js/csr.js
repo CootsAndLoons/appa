@@ -61,6 +61,47 @@ function onBeforeChat(form) {
   msgPage.appendChild(loader);
 }
 
+async function confirmDelete(eventId) {
+  const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+  const sessionId = document.getElementById("sessionId")?.value;
+  const body = `DeleteEventId=${eventId}` + (sessionId ? `&SessionId=${sessionId}` : "");
+
+  const response = await fetch("/ChatPage?handler=ConfirmDelete", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "RequestVerificationToken": token
+    },
+    body: body
+  });
+
+  if (response.ok) {
+    const html = await response.text();
+    const card = document.querySelector(".delete-confirm-card");
+    if (card) {
+      card.insertAdjacentHTML("afterend", html);
+      card.remove();
+    }
+  }
+}
+
+function cancelDelete(btn) {
+  const card = btn.closest(".delete-confirm-card");
+  if (card) {
+    const bubble = document.createElement("div");
+    bubble.className = "received-chats";
+    bubble.innerHTML = `
+      <div class="received-msg">
+        <div class="received-msg-inbox">
+          <p>Deletion cancelled.</p>
+          <span class="time">AI Assistant</span>
+        </div>
+      </div>`;
+    card.insertAdjacentElement("afterend", bubble);
+    card.remove();
+  }
+}
+
 function onAfterChat(event) {
   document.getElementById("myBtn").disabled = false;
   document.getElementById("myInput").disabled = false;
@@ -74,8 +115,5 @@ function onAfterChat(event) {
     loadSessions();
   }
 
-  var input = document.getElementById("myInput");
-  input.value = "";
-  input.type = "text";
-  input.placeholder = "Type your message...";
+  document.getElementById("myInput").value = "";
 }
