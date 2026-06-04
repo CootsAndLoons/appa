@@ -1,3 +1,5 @@
+using System.Net.Http.Json;
+using System.Text.Json;
 using APPA.Domain;
 
 namespace APPA.BLL;
@@ -43,8 +45,19 @@ public class QuestionFlowState
 
 public class QuestionFlowService
 {
-    public void ApplyAnswer(TaskItem task, string fieldName, string answer)
+    private static readonly HashSet<string> TextFields = new() { "what", "where", "who" };
+    private readonly HttpClient _httpClient;
+
+    public QuestionFlowService(HttpClient httpClient)
     {
+        _httpClient = httpClient;
+    }
+
+    public async Task ApplyAnswerAsync(TaskItem task, string fieldName, string answer)
+    {
+        if (TextFields.Contains(fieldName))
+            answer = await CleanAnswer(fieldName, answer);
+
         switch (fieldName)
         {
             case "what":
@@ -65,6 +78,24 @@ public class QuestionFlowService
                     task.EndTime = end;
                 break;
         }
+    }
+
+    private async Task<string> CleanAnswer(string field, string rawInput)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync("CleanAnswer/", new { field, raw_input = rawInput });
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                using var doc = JsonDocument.Parse(json);
+                var cleaned = doc.RootElement.GetProperty("value").GetString();
+                if (!string.IsNullOrWhiteSpace(cleaned))
+                    return cleaned;
+            }
+        }
+        catch { }
+        return rawInput;
     }
 
     public QuestionFlowState AdvanceQuestion(

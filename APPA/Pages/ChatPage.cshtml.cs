@@ -148,7 +148,7 @@ public class ChatPageModel : PageModel
         var questionIndex = Convert.ToInt32(TempData["CurrentQuestionIndex"] ?? 0);
 
         var currentTask = pendingTasks[taskIndex];
-        _questionFlowService.ApplyAnswer(currentTask.Task, FieldName, Query);
+        await _questionFlowService.ApplyAnswerAsync(currentTask.Task, FieldName, Query);
 
         var state = _questionFlowService.AdvanceQuestion(pendingTasks, taskIndex, questionIndex);
 

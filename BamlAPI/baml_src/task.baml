@@ -85,6 +85,28 @@ function ChatReply(history: Message[], user_message: string) -> string {
   "#
 }
 
+function CleanAnswer(field: string, raw_input: string) -> string {
+  client CustomOllama
+  prompt #"
+    The user was asked to provide a value for the field "{{ field }}" in a calendar event.
+    They replied conversationally. Extract ONLY the actual value — no filler words, no conversational text.
+
+    Examples:
+    - field: "where", input: "Oh, it's in Eindhoven" → "Eindhoven"
+    - field: "where", input: "at McDonald's I think" → "McDonald's"
+    - field: "who", input: "It'll be me and Ivan and Sarah" → "Ivan, Sarah"
+    - field: "who", input: "with my friend John" → "John"
+    - field: "what", input: "Oh it's a dentist appointment" → "dentist appointment"
+
+    field: {{ field }}
+    input: {{ raw_input }}
+
+    Return ONLY the extracted value, nothing else.
+
+    {{ ctx.output_format }}
+  "#
+}
+
 function Respond(hasQuestions: bool, tasks: Task[], objectives: string[], chatReply: string?) -> string {
   client CustomOllama
   prompt #"

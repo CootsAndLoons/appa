@@ -112,6 +112,21 @@ class BamlAsyncClient:
                 "field": field,
             })
             return typing.cast(types.Question, __result__.cast_to(types, types, stream_types, False, __runtime__))
+    async def CleanAnswer(self, field: str,raw_input: str,
+        baml_options: BamlCallOptions = {},
+    ) -> str:
+        # Check if on_tick is provided
+        if 'on_tick' in baml_options:
+            # Use streaming internally when on_tick is provided
+            __stream__ = self.stream.CleanAnswer(field=field,raw_input=raw_input,
+                baml_options=baml_options)
+            return await __stream__.get_final_response()
+        else:
+            # Original non-streaming code
+            __result__ = await self.__options.merge_options(baml_options).call_function_async(function_name="CleanAnswer", args={
+                "field": field,"raw_input": raw_input,
+            })
+            return typing.cast(str, __result__.cast_to(types, types, stream_types, False, __runtime__))
     async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> types.Result:
@@ -190,6 +205,18 @@ class BamlStreamClient:
           lambda x: typing.cast(types.Question, x.cast_to(types, types, stream_types, False, __runtime__)),
           __ctx__,
         )
+    def CleanAnswer(self, field: str,raw_input: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.BamlStream[str, str]:
+        __ctx__, __result__ = self.__options.merge_options(baml_options).create_async_stream(function_name="CleanAnswer", args={
+            "field": field,"raw_input": raw_input,
+        })
+        return baml_py.BamlStream[str, str](
+          __result__,
+          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, True, __runtime__)),
+          lambda x: typing.cast(str, x.cast_to(types, types, stream_types, False, __runtime__)),
+          __ctx__,
+        )
     def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.BamlStream[stream_types.Result, types.Result]:
@@ -248,6 +275,13 @@ class BamlHttpRequestClient:
             "field": field,
         }, mode="request")
         return __result__
+    async def CleanAnswer(self, field: str,raw_input: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="CleanAnswer", args={
+            "field": field,"raw_input": raw_input,
+        }, mode="request")
+        return __result__
     async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,
         baml_options: BamlCallOptions = {},
     ) -> baml_py.baml_py.HTTPRequest:
@@ -289,6 +323,13 @@ class BamlHttpStreamRequestClient:
     ) -> baml_py.baml_py.HTTPRequest:
         __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="Clarify", args={
             "field": field,
+        }, mode="stream")
+        return __result__
+    async def CleanAnswer(self, field: str,raw_input: str,
+        baml_options: BamlCallOptions = {},
+    ) -> baml_py.baml_py.HTTPRequest:
+        __result__ = await self.__options.merge_options(baml_options).create_http_request_async(function_name="CleanAnswer", args={
+            "field": field,"raw_input": raw_input,
         }, mode="stream")
         return __result__
     async def Extract(self, history: typing.List["types.Message"],user_message: str,today: str,

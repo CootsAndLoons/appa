@@ -10,6 +10,11 @@ class ClientModel(BaseModel):
     history: list[Message] = []
 
 
+class CleanAnswerModel(BaseModel):
+    field: str
+    raw_input: str
+
+
 class AiService:
     def __init__(self, baml_client):
         self.b = baml_client
@@ -85,3 +90,9 @@ async def aicreate(client: ClientModel):
     today = date.today().isoformat()
     response = baml.Parse(client.prompt, today, client.history)
     return {"answer": response}
+
+
+@app.post("/CleanAnswer/")
+async def clean_answer(request: CleanAnswerModel):
+    result = b.CleanAnswer(field=request.field, raw_input=request.raw_input)
+    return {"value": result}

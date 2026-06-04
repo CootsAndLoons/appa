@@ -46,7 +46,12 @@ builder.Services.AddScoped<TaskEventRepository>();
 builder.Services.AddScoped<ChatSessionRepository>();
 builder.Services.AddScoped<EmbeddingEngine>();
 builder.Services.AddScoped<RankingService>();
-builder.Services.AddScoped<QuestionFlowService>();
+builder.Services.AddScoped<QuestionFlowService>(provider =>
+{
+    var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
+    var httpClient = httpClientFactory.CreateClient("BamlAPI");
+    return new QuestionFlowService(httpClient);
+});
 builder.Services.AddScoped<TaskEventService>(provider =>
 {
     var httpClientFactory = provider.GetRequiredService<IHttpClientFactory>();
