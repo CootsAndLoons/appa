@@ -20,7 +20,7 @@
 <body>
     <canvas id="canvas"></canvas>
     <div class="form-box">
-        <form id="account" method="post">
+        <form id="account" method="post" autocomplete="off">
             <h2>Log in using your account</h2>
             <hr />
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
@@ -31,8 +31,8 @@
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
-                <input asp-for="Input.Password" class="form-control" autocomplete="current-password"
-                       aria-required="true" placeholder="password" />
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true"
+                       placeholder="password" />
                 <label asp-for="Input.Password" class="form-label">Password</label>
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>

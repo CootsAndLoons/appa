@@ -241,6 +241,11 @@ public class TaskEventService
         return await _chatSessionRepository.GetByIdAsync(sessionId);
     }
 
+    public async Task DeleteSession(Guid sessionId)
+    {
+        await _chatSessionRepository.DeleteAsync(sessionId);
+    }
+
     public async Task AppendToSession(Guid sessionId, string role, string content)
     {
         var session = await _chatSessionRepository.GetByIdAsync(sessionId);

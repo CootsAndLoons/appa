@@ -62,6 +62,12 @@ public class ChatPageModel : PageModel
         return new JsonResult(new { sessionId = session.Id });
     }
 
+    public async Task<IActionResult> OnPostDeleteSession(Guid sessionId)
+    {
+        await _taskEventService.DeleteSession(sessionId);
+        return new JsonResult(new { success = true });
+    }
+
     public async Task<IActionResult> OnGetSessions()
     {
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -72,7 +78,7 @@ public class ChatPageModel : PageModel
         var result = sessions.Select(s => new
         {
             id = s.Id,
-            title = s.Title ?? (s.Messages.Count > 0 ? Truncate(s.Messages[0].Content, 30) : "New Chat"),
+            title = s.Title ?? (s.Messages.Count > 0 ? Truncate(s.Messages[0].Content, 22) : "New Chat"),
             updatedAt = s.UpdatedAt
         });
         return new JsonResult(result);

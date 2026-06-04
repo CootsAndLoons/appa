@@ -237,16 +237,21 @@ main {
 }
 
     .query-result-card strong {
-        color: var(--cffy-theme-synthetic-a30);
+        color: var(--cffy-theme-synthetic-a40);
         font-size: 14px;
     }
 
     .query-result-card p {
-        color: var(--cffy-theme-synthetic-a10);
+        color: var(--cffy-theme-synthetic-a40);
         font-size: 13px;
         margin: 4px 0 0;
         line-height: 1.4;
     }
+
+.operation-label {
+    color: var(--cffy-theme-synthetic-a40);
+    font-size: 14px;
+}
 
 @media (max-width: 480px) {
     .chat-container {

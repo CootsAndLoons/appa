@@ -181,15 +181,16 @@ body {
     }
 
 .session-item {
-    background-color: var(--color-dark-green);
-    color: var(--color-light-green);
-    border: 2px solid var(--color-green);
+    background-color: var(--cffy-theme-synthetic-a10);
+    color: var(--cffy-theme-synthetic-a30);
+    border: 1px solid var(--cffy-theme-synthetic-a20);
     cursor: pointer;
-    padding: 3px;
+    padding: 3px 6px;
     transition: opacity 0.5s;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
 }
 
     .session-item:hover {
@@ -197,8 +198,36 @@ body {
     }
 
     .session-item.active {
-        border-color: var(--color-light-blue);
+        border-color: var(--cffy-theme-synthetic-a40);
     }
+
+.session-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+.session-delete-btn {
+    background: none;
+    border: none;
+    color: var(--cffy-theme-synthetic-a30);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+}
+
+.session-item:hover .session-delete-btn {
+    opacity: 1;
+}
+
+.session-delete-btn:hover {
+    color: var(--cffy-theme-synthetic-a40);
+}
 .menu-toggle-btn {
     position: fixed;
     top: 15px;

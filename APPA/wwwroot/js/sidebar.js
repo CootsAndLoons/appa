@@ -41,10 +41,43 @@ async function loadSessions() {
     const item = document.createElement("div");
     item.className =
       "session-item" + (session.id === activeId ? " active" : "");
-    item.textContent = session.title;
-    item.addEventListener("click", () => switchSession(session.id));
+
+    const title = document.createElement("span");
+    title.className = "session-title";
+    title.textContent = session.title;
+    title.addEventListener("click", () => switchSession(session.id));
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "session-delete-btn";
+    deleteBtn.innerHTML = "&times;";
+    deleteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      deleteSession(session.id);
+    });
+
+    item.appendChild(title);
+    item.appendChild(deleteBtn);
     container.appendChild(item);
   });
+}
+
+async function deleteSession(sessionId) {
+  const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+  const response = await fetch(`/ChatPage?handler=DeleteSession&sessionId=${sessionId}`, {
+    method: "POST",
+    headers: {
+      "RequestVerificationToken": token
+    }
+  });
+  if (!response.ok) return;
+
+  const activeId = document.getElementById("sessionId")?.value;
+  if (sessionId === activeId) {
+    const msgPage = document.getElementById("msg-page");
+    if (msgPage) msgPage.innerHTML = "";
+    document.getElementById("sessionId").value = "";
+  }
+  loadSessions();
 }
 
 async function switchSession(sessionId) {

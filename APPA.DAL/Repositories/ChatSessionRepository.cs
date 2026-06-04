@@ -39,4 +39,14 @@ public class ChatSessionRepository
             .OrderByDescending(s => s.UpdatedAt)
             .ToListAsync();
     }
+
+    public async Task DeleteAsync(Guid id)
+    {
+        var session = await _appaContext.ChatSessions.FindAsync(id);
+        if (session == null)
+            return;
+
+        _appaContext.ChatSessions.Remove(session);
+        await _appaContext.SaveChangesAsync();
+    }
 }
