@@ -35,8 +35,8 @@ public class TaskEventRepository
             {
                 Id = t.Id,
                 Title = t.Title,
-                StartTime = t.StartTime,
-                EndTime = t.EndTime,
+                StartTime = (t.StartTime - TimeSpan.FromHours(2)),
+                EndTime = (t.EndTime - TimeSpan.FromHours(2)),
                 Who = t.Who,
                 Where = t.Where,
             })
