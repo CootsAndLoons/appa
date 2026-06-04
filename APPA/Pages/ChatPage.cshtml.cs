@@ -8,6 +8,24 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace APPA.Pages;
 
+public class DeferredResultDto
+{
+    public string Objective { get; set; }
+    public string Message { get; set; }
+    public List<DeferredEventDto>? Events { get; set; }
+    public bool IsDeleteCandidate { get; set; }
+}
+
+public class DeferredEventDto
+{
+    public int Id { get; set; }
+    public string? Title { get; set; }
+    public string? Where { get; set; }
+    public List<string?>? Who { get; set; }
+    public DateTime? StartTime { get; set; }
+    public DateTime? EndTime { get; set; }
+}
+
 [Authorize]
 public class ChatPageModel : PageModel
 {
@@ -27,6 +45,8 @@ public class ChatPageModel : PageModel
     public Guid? SessionId { get; set; }
     [BindProperty]
     public string? FieldName { get; set; }
+    [BindProperty]
+    public int? DeleteEventId { get; set; }
 
     public void OnGet()
     {
@@ -87,7 +107,7 @@ public class ChatPageModel : PageModel
         if (string.IsNullOrEmpty(Query))
             return BadRequest();
 
-        var (message, sessionId, pendingTasks, queryResults) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
+        var (message, sessionId, pendingTasks, results) = await _taskEventService.HandleUserInput(Query, userId, SessionId);
         Result = message;
         SessionId = sessionId;
         Response.Headers["X-Session-Id"] = sessionId.ToString();
@@ -98,14 +118,14 @@ public class ChatPageModel : PageModel
             TempData["CurrentTaskIndex"] = 0;
             TempData["CurrentQuestionIndex"] = 0;
 
-            if (queryResults != null)
-                TempData["DeferredQueryResults"] = JsonSerializer.Serialize(queryResults);
+            if (results.Count > 0)
+                TempData["DeferredResults"] = JsonSerializer.Serialize(ToDeferredDtos(results));
 
             var model = _questionFlowService.BuildPromptModel(pendingTasks[0].Questions[0]);
             return Partial("_QuestionPrompt", model);
         }
 
-        return Partial("_ChatMessage", (Query, Result, queryResults));
+        return Partial("_ChatMessage", (Query, Result, results));
     }
 
     public async Task<IActionResult> OnPostAnswer()
@@ -153,13 +173,76 @@ public class ChatPageModel : PageModel
             await _taskEventService.AppendToSession(SessionId.Value, "assistant", summary);
         }
 
-        var deferredJson = TempData["DeferredQueryResults"] as string;
+        var deferredJson = TempData["DeferredResults"] as string;
         if (!string.IsNullOrEmpty(deferredJson))
         {
-            var queryResults = JsonSerializer.Deserialize<List<TaskEvent>>(deferredJson);
-            return Partial("_ChatMessage", ("", "Your event has been created successfully!", queryResults));
+            var dtos = JsonSerializer.Deserialize<List<DeferredResultDto>>(deferredJson);
+            var results = FromDeferredDtos(dtos);
+            return Partial("_ChatMessage", ("", "Your event has been created successfully!", results));
         }
 
         return Partial("_QuestionComplete", "Your event has been created successfully!");
+    }
+
+    public async Task<IActionResult> OnPostConfirmDelete()
+    {
+        if (!DeleteEventId.HasValue)
+            return BadRequest();
+
+        await _taskEventService.ConfirmDelete(DeleteEventId.Value);
+
+        if (SessionId.HasValue)
+            await _taskEventService.AppendToSession(SessionId.Value, "assistant", "Event deleted successfully.");
+
+        return Partial("_QuestionComplete", "Event deleted successfully.");
+    }
+
+    private static List<DeferredResultDto> ToDeferredDtos(List<OperationResult> results)
+    {
+        return results.Select(r =>
+        {
+            var events = (r.MatchedEvents ?? r.DeleteCandidates)?
+                .Select(e => new DeferredEventDto
+                {
+                    Id = e.Id,
+                    Title = e.Title,
+                    Where = e.Where,
+                    Who = e.Who,
+                    StartTime = e.StartTime,
+                    EndTime = e.EndTime
+                }).ToList();
+
+            return new DeferredResultDto
+            {
+                Objective = r.Objective,
+                Message = r.Message,
+                Events = events,
+                IsDeleteCandidate = r.DeleteCandidates != null
+            };
+        }).ToList();
+    }
+
+    private static List<OperationResult> FromDeferredDtos(List<DeferredResultDto> dtos)
+    {
+        return dtos.Select(d =>
+        {
+            var events = d.Events?.Select(e => new TaskEvent
+            {
+                Id = e.Id,
+                Title = e.Title,
+                Where = e.Where,
+                Who = e.Who ?? new List<string?>(),
+                StartTime = e.StartTime,
+                EndTime = e.EndTime
+            }).ToList();
+
+            return new OperationResult
+            {
+                Objective = d.Objective,
+                Message = d.Message,
+                MatchedEvents = d.IsDeleteCandidate ? null : events,
+                DeleteCandidates = d.IsDeleteCandidate ? events : null
+            };
+        }).ToList();
     }
 }

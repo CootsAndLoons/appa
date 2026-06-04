@@ -212,8 +212,8 @@ public class TaskEventRepository
         existing.StartTime = taskEvent.StartTime;
         existing.EndTime = taskEvent.EndTime;
         existing.IsCompleted = taskEvent.IsCompleted;
-
-        //recalc the vector before saving
+        existing.Embedding = taskEvent.Embedding;
+        existing.SearchVector = taskEvent.SearchVector;
 
         await _appaContext.SaveChangesAsync();
     }

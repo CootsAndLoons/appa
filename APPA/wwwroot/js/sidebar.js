@@ -76,7 +76,41 @@ async function switchSession(sessionId) {
       let parsed = null;
       try { parsed = JSON.parse(msg.content); } catch {}
 
-      if (parsed && parsed.type === "query_results") {
+      if (parsed && parsed.type === "operation_results") {
+        parsed.results.forEach(r => {
+          if ((r.objective === "QueryEvent" || r.objective === "UpdateEvent") && r.events && r.events.length > 0) {
+            if (r.objective === "UpdateEvent") {
+              const label = document.createElement("p");
+              label.className = "operation-label";
+              label.textContent = "Updated:";
+              msgPage.appendChild(label);
+            }
+            const container = document.createElement("div");
+            container.className = "query-results";
+            r.events.forEach(e => {
+              const card = document.createElement("div");
+              card.className = "query-result-card";
+              card.innerHTML = `<strong>${e.title || ""}</strong>`;
+              if (e.where_) card.innerHTML += `<p>${e.where_}</p>`;
+              if (e.startTime) card.innerHTML += `<p>${e.startTime}${e.endTime ? " - " + e.endTime : ""}</p>`;
+              if (e.who && e.who.length > 0) card.innerHTML += `<p>${e.who.join(", ")}</p>`;
+              container.appendChild(card);
+            });
+            msgPage.appendChild(container);
+          } else if (r.objective === "DeleteEvent") {
+            const bubble = document.createElement("div");
+            bubble.className = "received-chats";
+            bubble.innerHTML = `
+              <div class="received-msg">
+                <div class="received-msg-inbox">
+                  <p>${r.message}</p>
+                  <span class="time">AI Assistant</span>
+                </div>
+              </div>`;
+            msgPage.appendChild(bubble);
+          }
+        });
+      } else if (parsed && parsed.type === "query_results") {
         const container = document.createElement("div");
         container.className = "query-results";
         parsed.events.forEach(e => {
